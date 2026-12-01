@@ -11,7 +11,7 @@ function startTour(kind,notes,confirmText){
  }else el('hint').textContent='3D preview unavailable. Explore the options using the selector.';
  function block(x,y,z,w,h,d,color,round=false){
   const g=round?new T.CylinderGeometry(w/2,w/2,h,32):new T.BoxGeometry(w,h,d);
-  const m=new T.Mesh(g,new T.MeshStandardMaterial({color}));m.position.set(x,y,z);scene.add(m);objects.push(m);return m;
+  const m=new T.Mesh(g,new T.MeshStandardMaterial({color}));m.material.color.convertSRGBToLinear();m.position.set(x,y,z);scene.add(m);objects.push(m);return m;
  }
  const wood=0xb48c61,green=0x5b756a,clay=0xac6952;
  function table(x,z,w,d,height,color,round=false){block(x,height,z,w,.16,d,color,round);for(const dx of [-1,1])for(const dz of [-1,1])block(x+dx*w*.34,height/2,z+dz*d*.34,.13,height,.13,0x594a40);}

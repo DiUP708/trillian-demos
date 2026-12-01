@@ -12,7 +12,7 @@ function experienceScene(canvas, automotive) {
   const light=new T.DirectionalLight(0xffe6c6,1.25);light.position.set(-5,9,5);scene.add(light);
   function shape(geo,color,x,y,z,parent=scene){
     const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({color,roughness:.52}));
-    mesh.position.set(x,y,z);parent.add(mesh);return mesh;
+    mesh.material.color.convertSRGBToLinear();mesh.position.set(x,y,z);parent.add(mesh);return mesh;
   }
   const box=(w,h,d,col,x,y,z,parent)=>shape(new T.BoxGeometry(w,h,d),col,x,y,z,parent);
   const drum=(r,h,col,x,y,z,parent)=>shape(new T.CylinderGeometry(r,r,h,40),col,x,y,z,parent);
@@ -40,6 +40,24 @@ function experienceScene(canvas, automotive) {
     }
     for(let x=-8;x<10;x+=4){drum(.55,.14,0xa78447,x,3.8,0);drum(.025,1.2,0x5c5144,x,4.4,0);}
     box(5,1.1,1.1,0x526554,0,.55,6);
+    box(5.3,.14,1.3,0x77563f,0,1.16,6);
+    for(let i=0;i<7;i++){
+      const x=-2.2+i*.68;
+      drum(.09,.34,i%2?0x4c603e:0x9b653b,x,1.41,6);
+      drum(.045,.15,0x485039,x,1.64,6);
+    }
+    for(const x of [-7,7])for(const z of [-5,5]){
+      drum(.41,.69,0xb16f4a,x,.35,z);drum(.09,1.65,0x795b40,x,1.24,z);
+      for(let j=0;j<7;j++){
+        const a=j*2.4;const leaf=shape(new T.SphereGeometry(.52,10,8),j%2?0x537248:0x3f6344,x+.34*Math.cos(a),1.85+.17*j,z+.34*Math.sin(a));
+        leaf.scale.set(.85,1.35,.8);
+      }
+    }
+    for(const x of [-5,0,5]){
+      box(2.4,1.8,.12,0x785a40,x,2.25,7.82);
+      box(2.2,1.6,.14,0xd7b98c,x,2.25,7.72);
+      for(let j=0;j<4;j++)box(.36,.6+j*.19,.16,[0x804d39,0x586952,0x3c5143,0xb27b51][j],x-.76+j*.5,2.12,7.59);
+    }
   }else{
     drum(4,.13,0x303b40,0,0,0);
     function profile(points,width,col){
@@ -50,7 +68,10 @@ function experienceScene(canvas, automotive) {
     paint.push(profile([[-2.25,.48],[-2.24,.8],[-1.85,1.03],[-.65,1.12],[1.39,1.12],[2.12,.93],[2.24,.73],[2.12,.45]],1.54,0x527a68));
     profile([[-1.02,1.08],[-.49,1.63],[.62,1.64],[1.32,1.09]],1.23,0x263e48);
     paint.push(box(1.13,.09,1.28,0x527a68,.08,1.72,0));
+    for(const panel of paint){panel.material.metalness=.32;panel.material.roughness=.28;}
     for(const z of [-.84,.84]){
+      box(.28,.055,.05,0x434d52,.54,.97,z);
+      box(3.75,.035,.04,0xb5b3a5,0,.55,z*1.04);
       trim.push(box(3,.08,.08,0x55595b,0,.46,z));
       box(.09,.42,.055,0x30363b,.22,1.35,z*.79);
       for(const x of [-1.4,1.4]){
@@ -79,6 +100,6 @@ function experienceScene(canvas, automotive) {
   canvas.onpointermove=e=>{if(!drag)return;angle-=(e.clientX-drag[0])*.009;pitch=Math.max(-1,Math.min(1,pitch+(e.clientY-drag[1])*.007));drag=[e.clientX,e.clientY];render();};
   canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
   new ResizeObserver(render).observe(canvas);render();
-  return {turn(delta){angle+=delta;render();},place(i){table=i;angle=0;pitch=0;render();},
-    options(color,wheel,sport,room){paint.forEach(o=>o.material.color.set(color));rims.forEach(o=>o.material.color.set(wheel));trim.forEach(o=>o.material.color.set(sport?'#d29654':'#4c565a'));if(room!==showroom){angle=room?-1:.72;pitch=0;}showroom=room;render();}};
+  return {turn(delta){angle+=delta;render();},place(i){table=i;angle=Math.atan2(-positions[i][0],positions[i][1]+1.55);pitch=-.65;render();},
+    options(color,wheel,sport,room){paint.forEach(o=>o.material.color.set(color).convertSRGBToLinear());rims.forEach(o=>o.material.color.set(wheel).convertSRGBToLinear());trim.forEach(o=>o.material.color.set(sport?'#d29654':'#4c565a').convertSRGBToLinear());if(room!==showroom){angle=room?-1:.72;pitch=0;}showroom=room;render();}};
 }
