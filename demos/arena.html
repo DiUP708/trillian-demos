@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ziemeļu arēna PRO · TRILLIAN</title>
+<meta name="description" content="Interaktīva 3D arēnas biļešu demonstrācija — izvēlies vietu, skaties no sēdvietas, salīdzini un simulē pirkumu. Ilustratīvs TRILLIAN prototips.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--bg:#070b10;--bg2:#0e151d;--line:#223041;--fg:#eaf1f6;--mut:#8fa3b5;--a1:#5ad1c0;--a2:#f0c674;--a3:#e0663e;--vip:#e8c36a;--prem:#4aa3a0;--std:#6f86a0;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Inter",system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.02em;line-height:1.05}
+a{color:var(--a1)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,4vw,30px);border-bottom:1px solid var(--line);background:rgba(7,11,16,.8);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+.top .b{font-family:"Space Grotesk";font-weight:700;letter-spacing:.14em;font-size:1rem}
+.top .b small{color:var(--mut);font-weight:500;letter-spacing:.2em}
+.badge{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--a2);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.back{font-size:.85rem;text-decoration:none;color:var(--mut)}
+.stage-wrap{position:relative;width:100%;height:min(66vh,620px);min-height:380px;background:radial-gradient(70% 90% at 50% 0,#13202c,#060a0e);touch-action:none}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#view:active{cursor:grabbing}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:.9rem;z-index:3}
+.hud{position:absolute;left:14px;top:14px;z-index:4;display:flex;flex-direction:column;gap:8px;max-width:min(42vw,230px)}
+.chip{font-size:.7rem;letter-spacing:.04em;color:var(--fg);background:rgba(7,11,16,.62);border:1px solid var(--line);padding:7px 10px;border-radius:8px;backdrop-filter:blur(6px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.legend span{display:inline-flex;align-items:center;gap:5px;font-size:.66rem;color:var(--mut)}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.modes{position:absolute;right:14px;top:14px;z-index:4;display:flex;gap:6px}
+.modes button{font:inherit;font-size:.78rem;cursor:pointer;color:var(--fg);background:rgba(7,11,16,.62);border:1px solid var(--line);padding:8px 13px;border-radius:999px;backdrop-filter:blur(6px)}
+.modes button[aria-pressed="true"]{border-color:var(--a1);color:#06130f;background:var(--a1);font-weight:600}
+.hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:4;font-size:.68rem;color:var(--mut);background:rgba(7,11,16,.55);border:1px solid var(--line);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.backbtn{position:absolute;left:14px;bottom:12px;z-index:5;font:inherit;font-size:.78rem;cursor:pointer;color:#06130f;background:var(--a2);border:0;padding:9px 15px;border-radius:999px;font-weight:600;display:none}
+main{max-width:1180px;margin:auto;padding:clamp(16px,4vw,36px)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.eyebrow{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--a1);font-weight:600}
+.selrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.selrow label{flex:1;min-width:90px;font-size:.72rem;color:var(--mut)}
+select{width:100%;margin-top:5px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--fg);background:#0b1218}
+.price{font-family:"Space Grotesk";font-size:2rem;margin-top:16px;display:flex;align-items:baseline;gap:10px}
+.price .cat{font-size:.8rem;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.vis{margin-top:4px;font-size:.84rem}
+.vis b{color:var(--a1)}
+.vis.warn b{color:var(--a3)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btns button{font:inherit;font-size:.9rem;cursor:pointer;color:var(--fg);background:#0b1218;border:1px solid var(--line);border-radius:9px;padding:11px 15px}
+.btns button.primary{color:#06130f;background:var(--a1);border-color:var(--a1);font-weight:600}
+.btns button.gold{color:#1c1405;background:var(--a2);border-color:var(--a2);font-weight:600}
+.btns button:disabled{opacity:.45;cursor:not-allowed}
+output{display:block;margin-top:12px;min-height:1.4em;font-size:.85rem;color:var(--a2)}
+.cart h3{font-size:1.05rem;margin-bottom:4px}
+.cart .empty{color:var(--mut);font-size:.88rem}
+.titem{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.titem small{color:var(--mut);display:block;font-size:.76rem}
+.titem .x{cursor:pointer;color:var(--mut);background:none;border:0;font:inherit;font-size:1.1rem;padding:0 4px}
+.titem .go{cursor:pointer;color:var(--a1);background:none;border:0;font:inherit;font-size:.78rem}
+.total{display:flex;justify-content:space-between;font-family:"Space Grotesk";font-size:1.2rem;margin-top:14px}
+.disc{margin:26px auto 40px;max-width:1180px;padding:0 clamp(16px,4vw,36px);color:var(--mut);font-size:.82rem}
+.disc b{color:var(--fg)}
+.co{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(4,7,10,.72);backdrop-filter:blur(4px);padding:20px}
+.co.open{display:grid}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;max-width:440px;width:100%;padding:24px}
+.card h2{font-size:1.4rem}
+.card input{width:100%;margin-top:10px;font:inherit;padding:11px;border:1px solid var(--line);border-radius:8px;color:var(--fg);background:#0b1218}
+.card .row{display:flex;gap:10px;margin-top:18px}
+.card .row button{flex:1;font:inherit;cursor:pointer;border-radius:9px;padding:12px;border:1px solid var(--line);background:#0b1218;color:var(--fg)}
+.card .row button.primary{background:var(--a1);color:#06130f;border-color:var(--a1);font-weight:600}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="index.html">← TRILLIAN demonstrācijas</a>
+  <span class="b">ZIEMEĻU ARĒNA <small>PRO</small></span>
+  <span class="badge">Ilustratīvs prototips</span>
+</div>
+
+<div class="stage-wrap" id="wrap">
+  <canvas id="view"></canvas>
+  <div class="loading" id="loading">Ielādē 3D arēnu…</div>
+  <div class="hud">
+    <div class="chip" id="selChip">Izvēlies sēdvietu — klikšķini krēslu 3D skatā</div>
+    <div class="chip legend">
+      <span><i class="dot" style="background:var(--vip)"></i>VIP</span>
+      <span><i class="dot" style="background:var(--prem)"></i>Premium</span>
+      <span><i class="dot" style="background:var(--std)"></i>Standarta</span>
+      <span><i class="dot" style="background:#3a444b"></i>Aizņemts</span>
+    </div>
+  </div>
+  <div class="modes">
+    <button id="mSport" aria-pressed="true">Basketbols</button>
+    <button id="mConcert" aria-pressed="false">Koncerts</button>
+  </div>
+  <div class="hint" id="hint">Velc — griez · ritini — tuvini · klikšķini vietu</div>
+  <button class="backbtn" id="backOverview">← Kopskats</button>
+</div>
+
+<main>
+  <div class="grid">
+    <div class="panel">
+      <div class="eyebrow">Sēdvietas izvēle</div>
+      <div class="selrow">
+        <label>Sektors<select id="sector"></select></label>
+        <label>Rinda<select id="row"></select></label>
+        <label>Vieta<select id="seat"></select></label>
+      </div>
+      <div class="price"><span id="priceVal">—</span><span class="cat" id="priceCat"></span></div>
+      <div class="vis" id="vis"></div>
+      <div class="btns">
+        <button class="primary" id="eye">Skats no sēdvietas</button>
+        <button id="compare">Pievienot salīdzinājumam</button>
+        <button class="gold" id="add">Pievienot grozam</button>
+      </div>
+      <output id="msg" aria-live="polite"></output>
+    </div>
+
+    <div class="panel cart">
+      <h3>Grozs un salīdzinājums</h3>
+      <div id="cart"><p class="empty">Pievieno līdz 3 vietām — salīdzini cenu un redzamību, tad simulē pirkumu.</p></div>
+      <div class="total" id="totalRow" hidden><span>Kopā</span><span id="total">0 €</span></div>
+      <div class="btns" id="cartBtns" hidden><button class="primary" id="checkout">Simulēt pirkumu</button></div>
+    </div>
+  </div>
+</main>
+
+<div class="disc">
+  <b>Atruna:</b> šī ir oriģināla TRILLIAN demonstrācija ar izdomātu arēnu un sintētiskiem datiem.
+  Tas <b>nav</b> oficiāls Xiaomi Arēnas vai kāda biļešu tirgotāja produkts. Sēdvietu skati, cenas un
+  pieejamība ir ilustratīvi. Reālai biļešu pārdošanai nepieciešami autorizēti arēnas 3D/rasējumu dati
+  un biļešu tirgotāja API ar sadarbības līgumu.
+</div>
+
+<div class="co" id="co">
+  <div class="card">
+    <h2>Simulēts pirkums</h2>
+    <p style="color:var(--mut);font-size:.88rem" id="coSummary"></p>
+    <input id="coName" placeholder="Vārds Uzvārds (demo)" autocomplete="off">
+    <input id="coEmail" placeholder="e-pasts (demo)" autocomplete="off">
+    <div class="row">
+      <button id="coCancel">Atcelt</button>
+      <button class="primary" id="coPay">Apstiprināt (demo)</button>
+    </div>
+    <p style="color:var(--mut);font-size:.74rem;margin-top:12px">Maksājums netiek veikts. Dati netiek nosūtīti.</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+var T=window.THREE, byId=function(i){return document.getElementById(i);};
+var SECTORS=8, ROWS=6, SEATS=8, LETTERS=['A','B','C','D','E','F','G','H'];
+var catOf=function(sector,row){return sector%4===1?'VIP':(row<2?'Premium':'Standarta');};
+var sold=function(s,r,n){return (s*131+r*17+n*7)%100<22;};
+var mode='sport';
+var selected=null;      // {s,r,n}
+var cart=[];            // list of {s,r,n,cat,price}
+var compared=[];        // mirror for compare (we merge cart+compare into one list visually)
+
+// ---------- scene ----------
+var wrap=byId('wrap'), canvas=byId('view');
+var renderer=new T.WebGLRenderer({canvas:canvas,antialias:true});
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+renderer.setClearColor(0x060a0e,1);
+var scene=new T.Scene();
+scene.fog=new T.Fog(0x060a0e,120,260);
+var camera=new T.PerspectiveCamera(55,1,0.1,1000);
+
+// lights
+var amb=new T.AmbientLight(0x9fb8c8,0.55);
+var hemi=new T.HemisphereLight(0xbfe0ea,0x0a1016,0.6);
+var houseLight=new T.DirectionalLight(0xffffff,0.9); houseLight.position.set(30,80,20);
+scene.add(amb,hemi,houseLight);
+
+// --- geometry helpers ---
+var OVALX=1.3;                       // x stretch
+function rowRadius(r){return 15+r*2.4;}
+function terraceY(r){return 0.5+r*1.35;}
+function seatAngle(s,n){var span=(Math.PI/4)*0.82, start=s*(Math.PI/4)+((Math.PI/4)-span)/2; return start+((n+0.5)/SEATS)*span;}
+function seatPos(s,r,n){var R=rowRadius(r),a=seatAngle(s,n);return new T.Vector3(OVALX*R*Math.cos(a), terraceY(r)+0.45, R*Math.sin(a));}
+
+// terraces (stepped concrete bowl)
+var concrete=new T.MeshStandardMaterial({color:0x1b2733,roughness:0.95,metalness:0.0});
+for(var r=0;r<ROWS+1;r++){
+  var R=rowRadius(r);
+  var ring=new T.Mesh(new T.RingGeometry(R-1.1,R+1.5,96,1),concrete);
+  ring.rotation.x=-Math.PI/2; ring.scale.x=OVALX; ring.position.y=terraceY(r)-0.02;
+  scene.add(ring);
+}
+// riser faces (vertical steps) via cylinders
+var riserMat=new T.MeshStandardMaterial({color:0x141d27,roughness:1});
+for(var r2=0;r2<ROWS;r2++){
+  var Rr=rowRadius(r2)+1.5;
+  var cyl=new T.Mesh(new T.CylinderGeometry(Rr,Rr,1.35,96,1,true),riserMat);
+  cyl.scale.x=OVALX; cyl.position.y=terraceY(r2)+0.65; scene.add(cyl);
+}
+// outer wall
+var wall=new T.Mesh(new T.CylinderGeometry(rowRadius(ROWS)+4,rowRadius(ROWS)+4,16,96,1,true),
+  new T.MeshStandardMaterial({color:0x0c141c,roughness:1,side:T.BackSide}));
+wall.scale.x=OVALX; wall.position.y=7; scene.add(wall);
+
+// aisle stairs between sectors
+var stairMat=new T.MeshStandardMaterial({color:0x26323f,roughness:1});
+for(var s3=0;s3<SECTORS;s3++){
+  var ang=s3*(Math.PI/4);
+  for(var r3=0;r3<ROWS;r3++){
+    var R3=rowRadius(r3);
+    var st=new T.Mesh(new T.BoxGeometry(1.0,0.3,2.0),stairMat);
+    st.position.set(OVALX*R3*Math.cos(ang),terraceY(r3)+0.15,R3*Math.sin(ang));
+    st.rotation.y=-ang; scene.add(st);
+  }
+}
+
+// ---- seats (instanced individual chairs) ----
+var seatPad=new T.BoxGeometry(0.62,0.12,0.6);
+var seatBack=new T.BoxGeometry(0.62,0.5,0.1); seatBack.translate(0,0.3,0.26);
+var seatMat=new T.MeshStandardMaterial({color:0xffffff,roughness:0.6,metalness:0.05});
+var backMat=new T.MeshStandardMaterial({color:0xffffff,roughness:0.6,metalness:0.05});
+var N=SECTORS*ROWS*SEATS;
+var padMesh=new T.InstancedMesh(seatPad,seatMat,N);
+var backMesh=new T.InstancedMesh(seatBack,backMat,N);
+padMesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(N*3),3);
+backMesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(N*3),3);
+var idx=function(s,r,n){return (s*ROWS+r)*SEATS+n;};
+var seatData=[]; // per index
+var _m=new T.Matrix4(), _q=new T.Quaternion(), _e=new T.Euler(), _s=new T.Vector3(1,1,1), _c=new T.Color();
+var COL={VIP:0xe8c36a,Premium:0x4aa3a0,Standarta:0x6f86a0,sold:0x3a444b,sel:0xfdf06b,cmp:0x5ad1c0};
+function baseColor(s,r,n){if(sold(s,r,n))return COL.sold;var c=catOf(s,r);return c==='VIP'?COL.VIP:c==='Premium'?COL.Premium:COL.Standarta;}
+for(var s=0;s<SECTORS;s++)for(var r=0;r<ROWS;r++)for(var n=0;n<SEATS;n++){
+  var i=idx(s,r,n), p=seatPos(s,r,n), yaw=Math.atan2(p.x,p.z);
+  _e.set(0,yaw,0); _q.setFromEuler(_e); _m.compose(p,_q,_s);
+  padMesh.setMatrixAt(i,_m); backMesh.setMatrixAt(i,_m);
+  _c.setHex(baseColor(s,r,n)); padMesh.setColorAt(i,_c); backMesh.setColorAt(i,_c);
+  seatData[i]={s:s,r:r,n:n,p:p,yaw:yaw};
+}
+padMesh.instanceColor.needsUpdate=true; backMesh.instanceColor.needsUpdate=true;
+scene.add(padMesh,backMesh);
+
+// decorative upper tier (non-interactive)
+(function(){
+  var rows=5, perSector=10, total=SECTORS*rows*perSector;
+  var dm=new T.InstancedMesh(seatPad,new T.MeshStandardMaterial({color:0x33424f,roughness:0.9}),total);
+  var k=0;
+  for(var s=0;s<SECTORS;s++)for(var r=0;r<rows;r++)for(var n=0;n<perSector;n++){
+    var R=rowRadius(ROWS+0.6)+r*2.3, span=(Math.PI/4)*0.86, start=s*(Math.PI/4)+((Math.PI/4)-span)/2;
+    var a=start+((n+0.5)/perSector)*span, y=terraceY(ROWS)+1.6+r*1.45;
+    var p=new T.Vector3(OVALX*R*Math.cos(a),y,R*Math.sin(a));
+    _e.set(0,Math.atan2(p.x,p.z),0);_q.setFromEuler(_e);_m.compose(p,_q,_s);dm.setMatrixAt(k++,_m);
+  }
+  scene.add(dm);
+})();
+
+// ---- court (sport) and stage (concert) ----
+var courtGroup=new T.Group(), stageGroup=new T.Group();
+scene.add(courtGroup,stageGroup);
+// court
+(function(){
+  var cv=document.createElement('canvas');cv.width=512;cv.height=256;var x=cv.getContext('2d');
+  x.fillStyle='#b5793f';x.fillRect(0,0,512,256);x.strokeStyle='rgba(255,245,220,.85)';x.lineWidth=4;
+  x.strokeRect(10,10,492,236);x.beginPath();x.moveTo(256,10);x.lineTo(256,246);x.stroke();
+  x.beginPath();x.arc(256,128,42,0,7);x.stroke();
+  var tex=new T.CanvasTexture(cv);
+  var floor=new T.Mesh(new T.BoxGeometry(30,0.4,17),new T.MeshStandardMaterial({map:tex,roughness:0.7}));
+  floor.position.y=0.2; courtGroup.add(floor);
+  [-13,13].forEach(function(hx){
+    var board=new T.Mesh(new T.BoxGeometry(0.2,1.1,1.8),new T.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:0.85}));
+    board.position.set(hx,3.4,0);
+    var hoop=new T.Mesh(new T.TorusGeometry(0.42,0.05,8,20),new T.MeshStandardMaterial({color:0xe0663e}));
+    hoop.rotation.x=Math.PI/2;hoop.position.set(hx+(hx>0?-0.5:0.5),2.9,0);
+    var post=new T.Mesh(new T.BoxGeometry(0.25,3.6,0.25),new T.MeshStandardMaterial({color:0x222}));
+    post.position.set(hx+(hx>0?0.4:-0.4),1.8,0);
+    courtGroup.add(board,hoop,post);
+  });
+})();
+// stage
+var stageLights=[];
+(function(){
+  var deck=new T.Mesh(new T.BoxGeometry(26,1.5,11),new T.MeshStandardMaterial({color:0x14181d,roughness:0.8}));
+  deck.position.set(0,0.75,-11); stageGroup.add(deck);
+  var screen=new T.Mesh(new T.PlaneGeometry(22,9),new T.MeshBasicMaterial({color:0x2a1b4d}));
+  screen.position.set(0,6,-16.4); stageGroup.add(screen);
+  // emissive panel to fake a LED wall
+  var led=new T.Mesh(new T.PlaneGeometry(21,8),new T.MeshStandardMaterial({color:0x120a28,emissive:0x6a3cff,emissiveIntensity:0.6}));
+  led.position.set(0,6,-16.3); stageGroup.add(led);
+  // truss towers + top
+  var tr=new T.MeshStandardMaterial({color:0x2b2b30,metalness:0.6,roughness:0.5});
+  [-12,12].forEach(function(tx){var tow=new T.Mesh(new T.BoxGeometry(0.5,14,0.5),tr);tow.position.set(tx,7,-16);stageGroup.add(tow);});
+  var top=new T.Mesh(new T.BoxGeometry(25,0.5,0.5),tr);top.position.set(0,14,-16);stageGroup.add(top);
+  // colored spotlights
+  var cols=[0xff2eb0,0x2ec8ff,0xffb020,0x8a5cff];
+  cols.forEach(function(col,i){
+    var sl=new T.SpotLight(col,0,70,Math.PI/7,0.6,1);
+    sl.position.set(-9+i*6,13,-14); sl.target.position.set(-9+i*5,1,-6);
+    stageGroup.add(sl,sl.target); stageLights.push(sl);
+    var glow=new T.Mesh(new T.SphereGeometry(0.4,10,10),new T.MeshBasicMaterial({color:col}));
+    glow.position.copy(sl.position); stageGroup.add(glow);
+  });
+})();
+
+// ---------- camera control ----------
+var ctrl={az:Math.PI*0.5, pol:0.85, rad:95, target:new T.Vector3(0,3,0)};
+var camMode='orbit';            // 'orbit' | 'seat'
+var seatYaw=0, seatPitch=0, seatEye=new T.Vector3();
+var anim=null;                   // transition state
+
+function applyOrbit(){
+  var sp=Math.sin(ctrl.pol),cp=Math.cos(ctrl.pol);
+  camera.position.set(ctrl.target.x+ctrl.rad*sp*Math.cos(ctrl.az),
+                      ctrl.target.y+ctrl.rad*cp,
+                      ctrl.target.z+ctrl.rad*sp*Math.sin(ctrl.az));
+  camera.lookAt(ctrl.target);
+}
+function applySeat(){
+  camera.position.copy(seatEye);
+  var cp=Math.cos(seatPitch);
+  var dir=new T.Vector3(Math.sin(seatYaw)*cp, Math.sin(seatPitch), Math.cos(seatYaw)*cp);
+  camera.lookAt(seatEye.x+dir.x, seatEye.y+dir.y, seatEye.z+dir.z);
+}
+
+function flyToSeat(sd){
+  var eye=sd.p.clone(); eye.y+=1.15;
+  var tgt=(mode==='concert')?new T.Vector3(0,4,-11):new T.Vector3(0,1.5,0);
+  var dir=tgt.clone().sub(eye); seatYaw=Math.atan2(dir.x,dir.z); seatPitch=Math.atan2(dir.y,Math.hypot(dir.x,dir.z));
+  seatEye.copy(eye);
+  anim={t:0,from:camera.position.clone(),to:eye,look0:ctrl.target.clone(),look1:tgt,after:'seat'};
+  camMode='transition';
+  byId('backOverview').style.display='block';
+}
+function toOverview(){
+  anim={t:0,from:camera.position.clone(),to:null,look0:null,look1:null,after:'orbit'};
+  camMode='transition';
+  byId('backOverview').style.display='none';
+}
+
+// pointer
+var drag=false,moved=0,px=0,py=0,pinch=0;
+canvas.addEventListener('pointerdown',function(e){drag=true;moved=0;px=e.clientX;py=e.clientY;canvas.setPointerCapture&&canvas.setPointerCapture(e.pointerId);});
+window.addEventListener('pointerup',function(e){if(drag&&moved<6)tryPick(e);drag=false;});
+window.addEventListener('pointermove',function(e){
+  if(!drag)return;var dx=e.clientX-px,dy=e.clientY-py;moved+=Math.abs(dx)+Math.abs(dy);px=e.clientX;py=e.clientY;
+  if(camMode==='seat'){seatYaw-=dx*0.004;seatPitch=Math.max(-0.6,Math.min(0.5,seatPitch-dy*0.004));}
+  else if(camMode==='orbit'){ctrl.az-=dx*0.005;ctrl.pol=Math.max(0.18,Math.min(1.45,ctrl.pol-dy*0.005));}
+});
+canvas.addEventListener('wheel',function(e){if(camMode!=='orbit')return;e.preventDefault();ctrl.rad=Math.max(32,Math.min(150,ctrl.rad*(1+e.deltaY*0.0012)));},{passive:false});
+// touch pinch
+canvas.addEventListener('touchmove',function(e){
+  if(e.touches.length===2&&camMode==='orbit'){
+    var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    if(pinch)ctrl.rad=Math.max(32,Math.min(150,ctrl.rad*(pinch/d)));pinch=d;e.preventDefault();
+  }
+},{passive:false});
+canvas.addEventListener('touchend',function(){pinch=0;});
+
+var raycaster=new T.Raycaster();
+function tryPick(e){
+  var rect=canvas.getBoundingClientRect();
+  var m=new T.Vector2(((e.clientX-rect.left)/rect.width)*2-1, -((e.clientY-rect.top)/rect.height)*2+1);
+  raycaster.setFromCamera(m,camera);
+  var hit=raycaster.intersectObject(padMesh);
+  if(!hit.length){var h2=raycaster.intersectObject(backMesh);if(h2.length)hit=h2;}
+  if(!hit.length)return;
+  var i=hit[0].instanceId; var sd=seatData[i];
+  if(sold(sd.s,sd.r,sd.n)){flash('Šī vieta ir aizņemta.');return;}
+  select(sd.s,sd.r,sd.n);
+}
+
+// ---------- selection + UI ----------
+function price(s,r){var c=catOf(s,r);var base={VIP:95,Premium:62,Standarta:38}[c];return base+(mode==='concert'?12:0);}
+function visInfo(s,r,n){
+  var c=catOf(s,r);
+  if(c==='VIP')return{t:'Teicama redzamība · VIP zona',w:false};
+  if(r<=1)return{t:'Teicama redzamība · tuvu laukumam',w:false};
+  // side sectors relative to stage (concert): sectors near stage angle get side view
+  if(mode==='concert'){
+    var a=seatAngle(s,n); var sideness=Math.abs(Math.cos(a)); // near ±x = side of stage(-z)
+    if(sideness>0.8)return{t:'Daļēji sānskats uz skatuvi (ilustratīvi)',w:true};
+  }
+  if(r>=4)return{t:'Laba redzamība · augšējā rinda',w:false};
+  return{t:'Laba redzamība',w:false};
+}
+function paintSeat(i,hex){_c.setHex(hex);padMesh.setColorAt(i,_c);backMesh.setColorAt(i,_c);padMesh.instanceColor.needsUpdate=true;backMesh.instanceColor.needsUpdate=true;}
+function recolorAll(){for(var i=0;i<N;i++){var d=seatData[i];var hex=baseColor(d.s,d.r,d.n);
+  if(selected&&d.s===selected.s&&d.r===selected.r&&d.n===selected.n)hex=COL.sel;
+  else if(cart.some(function(x){return x.s===d.s&&x.r===d.r&&x.n===d.n;}))hex=COL.cmp;
+  paintSeat(i,hex);} }
+
+function select(s,r,n){
+  selected={s:s,r:r,n:n};
+  byId('sector').value=s;byId('row').value=r;byId('seat').value=n;
+  var c=catOf(s,r),pr=price(s,r),vi=visInfo(s,r,n);
+  byId('priceVal').textContent=pr+' €';
+  byId('priceCat').textContent=c;
+  var v=byId('vis');v.innerHTML='Redzamība: <b>'+vi.t+'</b>';v.className='vis'+(vi.w?' warn':'');
+  byId('selChip').textContent='Izvēlēts: '+LETTERS[s]+(s%4===1?' · VIP':'')+' / rinda '+(r+1)+' / vieta '+(n+1);
+  byId('add').disabled=cart.some(function(x){return x.s===s&&x.r===r&&x.n===n;});
+  byId('compare').disabled=cart.length>=3||cart.some(function(x){return x.s===s&&x.r===r&&x.n===n;});
+  recolorAll();
+}
+function flash(t){var m=byId('msg');m.textContent=t;clearTimeout(flash._);flash._=setTimeout(function(){m.textContent='';},3200);}
+
+// selectors
+function fill(id,arr){var el=byId(id);el.innerHTML='';arr.forEach(function(v,i){el.add(new Option(v,i));});}
+fill('sector',LETTERS.map(function(l,i){return 'Sektors '+l+(i%4===1?' · VIP':'');}));
+fill('row',[1,2,3,4,5,6]); fill('seat',[1,2,3,4,5,6,7,8]);
+['sector','row','seat'].forEach(function(id){byId(id).onchange=function(){select(+byId('sector').value,+byId('row').value,+byId('seat').value);};});
+
+byId('eye').onclick=function(){if(!selected){flash('Vispirms izvēlies sēdvietu.');return;}flyToSeat(seatData[idx(selected.s,selected.r,selected.n)]);};
+byId('backOverview').onclick=toOverview;
+byId('compare').onclick=function(){if(!selected)return;addCart(selected,true);};
+byId('add').onclick=function(){if(!selected)return;addCart(selected,false);};
+
+function addCart(sel,isCompare){
+  if(cart.length>=3){flash('Vari salīdzināt līdz 3 vietām.');return;}
+  if(cart.some(function(x){return x.s===sel.s&&x.r===sel.r&&x.n===sel.n;}))return;
+  cart.push({s:sel.s,r:sel.r,n:sel.n,cat:catOf(sel.s,sel.r),price:price(sel.s,sel.r)});
+  renderCart();recolorAll();select(sel.s,sel.r,sel.n);
+}
+function renderCart(){
+  var el=byId('cart');el.innerHTML='';
+  if(!cart.length){el.innerHTML='<p class="empty">Pievieno līdz 3 vietām — salīdzini cenu un redzamību, tad simulē pirkumu.</p>';
+    byId('totalRow').hidden=true;byId('cartBtns').hidden=true;return;}
+  cart.forEach(function(it,k){
+    var vi=visInfo(it.s,it.r,it.n);
+    var row=document.createElement('div');row.className='titem';
+    row.innerHTML='<div><b>'+LETTERS[it.s]+' / '+(it.r+1)+' / '+(it.n+1)+'</b> · '+it.cat+
+      '<small>'+vi.t+'</small></div><div style="text-align:right"><div>'+it.price+' €</div>'+
+      '<button class="go" data-k="'+k+'">Rādīt skatu</button> <button class="x" data-x="'+k+'">×</button></div>';
+    el.appendChild(row);
+  });
+  el.querySelectorAll('.x').forEach(function(b){b.onclick=function(){cart.splice(+b.dataset.x,1);renderCart();recolorAll();};});
+  el.querySelectorAll('.go').forEach(function(b){b.onclick=function(){var it=cart[+b.dataset.k];select(it.s,it.r,it.n);flyToSeat(seatData[idx(it.s,it.r,it.n)]);};});
+  var total=cart.reduce(function(a,b){return a+b.price;},0);
+  byId('total').textContent=total+' €';byId('totalRow').hidden=false;byId('cartBtns').hidden=false;
+}
+byId('checkout').onclick=function(){
+  byId('coSummary').textContent=cart.length+' biļetes · kopā '+cart.reduce(function(a,b){return a+b.price;},0)+' € (demo)';
+  byId('co').classList.add('open');
+};
+byId('coCancel').onclick=function(){byId('co').classList.remove('open');};
+byId('coPay').onclick=function(){byId('co').classList.remove('open');flash('✓ Simulēts pirkums apstiprināts — maksājums NAV veikts. Reālai pārdošanai vajadzīgs biļešu tirgotāja API.');cart=[];renderCart();recolorAll();};
+
+// mode
+function setMode(m){
+  mode=m;
+  byId('mSport').setAttribute('aria-pressed',m==='sport');
+  byId('mConcert').setAttribute('aria-pressed',m==='concert');
+  courtGroup.visible=(m==='sport'); stageGroup.visible=(m==='concert');
+  if(m==='concert'){amb.intensity=0.22;hemi.intensity=0.25;houseLight.intensity=0.25;ctrl.target.set(0,4,-4);}
+  else{amb.intensity=0.55;hemi.intensity=0.6;houseLight.intensity=0.9;ctrl.target.set(0,3,0);}
+  // re-price + refresh
+  if(selected)select(selected.s,selected.r,selected.n);
+  cart.forEach(function(it){it.price=price(it.s,it.r);});renderCart();
+}
+byId('mSport').onclick=function(){setMode('sport');};
+byId('mConcert').onclick=function(){setMode('concert');};
+
+// resize
+function resize(){var w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);resize();
+
+// render loop
+var clock=new T.Clock();
+function render(){
+  requestAnimationFrame(render);
+  var t=clock.getElapsedTime();
+  if(mode==='concert'){for(var i=0;i<stageLights.length;i++){var sl=stageLights[i];sl.intensity=2.2+Math.sin(t*2+i)*1.4;sl.target.position.x=-9+i*5+Math.sin(t*0.8+i)*5;}}
+  if(camMode==='transition'&&anim){
+    anim.t=Math.min(1,anim.t+0.022);var e=anim.t<0.5?2*anim.t*anim.t:1-Math.pow(-2*anim.t+2,2)/2;
+    if(anim.after==='seat'){
+      camera.position.lerpVectors(anim.from,anim.to,e);
+      var lp=new T.Vector3().lerpVectors(anim.look0,anim.look1,e);camera.lookAt(lp);
+      if(anim.t>=1){camMode='seat';anim=null;}
+    }else{ // back to orbit
+      var sp=Math.sin(ctrl.pol),cp=Math.cos(ctrl.pol);
+      var orbitPos=new T.Vector3(ctrl.target.x+ctrl.rad*sp*Math.cos(ctrl.az),ctrl.target.y+ctrl.rad*cp,ctrl.target.z+ctrl.rad*sp*Math.sin(ctrl.az));
+      camera.position.lerpVectors(anim.from,orbitPos,e);camera.lookAt(ctrl.target);
+      if(anim.t>=1){camMode='orbit';anim=null;}
+    }
+  } else if(camMode==='seat'){applySeat();}
+  else {applyOrbit();}
+  renderer.render(scene,camera);
+}
+setMode('sport');
+byId('loading').style.display='none';
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TRILLIAN — Immersive Web Demos</title>
+<meta name="description" content="Live demo websites built by TRILLIAN — immersive, animated, interactive. Motion, 3D and AI, running in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap">
+<style>
+:root{--ink:#07070c;--ink2:#0e0e18;--line:#1d1d2b;--fg:#f3f2fb;--mut:#9a99b5;--a1:#5eead4;--a2:#a78bfa;--a3:#f0abfc;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:"Space Grotesk","Inter",sans-serif;margin:0;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+a{color:inherit}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.grad{background:linear-gradient(100deg,var(--a1),var(--a2) 55%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-family:"Space Grotesk",sans-serif;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--a1);font-weight:600}
+header{position:relative;padding-top:clamp(70px,14vw,130px);padding-bottom:clamp(40px,8vw,70px);overflow:hidden}
+header::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(60% 60% at 20% 0,rgba(94,234,212,.12),transparent 60%),radial-gradient(60% 60% at 90% 20%,rgba(167,139,250,.14),transparent 60%)}
+header .wrap{position:relative;z-index:1}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:700;margin-top:18px}
+.lede{margin-top:20px;max-width:46ch;color:var(--mut);font-size:clamp(1rem,2.4vw,1.2rem)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.02em;font-size:1.05rem}
+.mark{width:24px;height:24px;border-radius:7px;background:radial-gradient(120% 120% at 20% 10%,var(--a1),transparent 50%),radial-gradient(120% 120% at 90% 90%,var(--a3),var(--a2))}
+.grid{padding-block:clamp(20px,5vw,40px) clamp(60px,10vw,110px);display:grid;gap:22px;grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--ink2);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.card:hover{border-color:rgba(167,139,250,.55);transform:translateY(-5px)}
+.thumb{aspect-ratio:16/11;position:relative;overflow:hidden}
+.thumb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tag{position:absolute;top:14px;left:14px;z-index:2;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;background:rgba(7,7,12,.6);border:1px solid var(--line);padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+.meta{padding:22px;display:flex;flex-direction:column;gap:8px}
+.meta h3{font-size:1.4rem}
+.meta p{color:var(--mut);font-size:.95rem;margin:0}
+.open{margin-top:6px;font-family:"Space Grotesk",sans-serif;font-size:.85rem;color:var(--a1);letter-spacing:.04em}
+.note{border-top:1px solid var(--line);padding-block:30px;color:var(--mut);font-size:.9rem}
+.note .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;border-radius:999px;padding:12px 22px;font-size:.95rem;color:var(--ink);background:linear-gradient(100deg,var(--a1),var(--a2))}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="brand"><span class="mark"></span>TRILLIAN<span style="color:var(--mut);font-weight:500">Studio</span></span>
+    <div class="eyebrow" style="margin-top:28px">Live demos · motion · 3D · AI</div>
+    <h1>Websites people<br><span class="grad">step inside.</span></h1>
+    <p class="lede">Four working concepts, built in the browser. Open one and scroll, drag, estimate — this is the kind of site we build for clients, fixed price, delivered in weeks.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <a class="card" href="./arena.html"><div class="thumb"><img src="media/arena-cover.jpg" alt="" style="width:100%;height:100%;object-fit:cover"><span class="tag">3D ticketing</span></div><div class="meta"><h3>Ziemeļu arēna PRO</h3><p>A real 3D arena — orbit the bowl, click a seat, fly to a first-person view, switch sport/concert, compare and checkout.</p><span class="open">Open demo →</span></div></a>
+    <a class="card" href="./hotel.html"><div class="thumb"><img src="img/hotel/hero.jpg" alt="" style="width:100%;height:100%;object-fit:cover"><span class="tag">Hotel · booking</span></div><div class="meta"><h3>AURELIA Aparthotel</h3><p>Premium hotel experience — cinematic hero, room catalog, 360° room tour, interactive floor plan, AI assistant and booking simulation (LV/EN).</p><span class="open">Open demo →</span></div></a>
+    <a class="card" href="./aura.html"><div class="thumb"><canvas data-art="aura"></canvas><span class="tag">Real estate · 360° tour</span></div><div class="meta"><h3>AURA Residences</h3><p>Luxury property with real photography and a walk-in 360° virtual tour — step inside and move room to room.</p><span class="open">Open demo →</span></div></a>
+    <a class="card" href="./forma.html"><div class="thumb"><canvas data-art="forma"></canvas><span class="tag">Construction · estimates</span></div><div class="meta"><h3>FORMA Build Studio</h3><p>Architectural photography, an interactive cost estimator and a scripted project assistant.</p><span class="open">Open demo →</span></div></a>
+    <a class="card" href="./studio.html"><div class="thumb"><canvas data-art="studio"></canvas><span class="tag">Premium · motion</span></div><div class="meta"><h3>TRILLIAN Studio</h3><p>An immersive, animated agency concept — scroll-driven motion and photographic project previews.</p><span class="open">Open demo →</span></div></a>
+  </div>
+<section aria-label="Video samples"><h2>Short films</h2><div class="grid"><figure><video controls playsinline preload="metadata" style="width:100%;max-height:440px" src="media/arena-preview.mp4"></video><figcaption>Arena seat views · original 3D concept</figcaption></figure><figure><video controls playsinline preload="metadata" style="width:100%;max-height:440px" src="media/interior-preview.mp4"></video><figcaption>Interior study · a single camera position</figcaption></figure></div></section>
+</main>
+
+<div class="note">
+  <div class="wrap">
+    <span>Concept demos — original work, not a client's live site.</span>
+    <a class="btn" href="/contact">Start a project →</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  function paint(cv){
+    var c=cv.getContext("2d"),w=cv.clientWidth||400,h=cv.clientHeight||300,dpr=Math.min(2,devicePixelRatio||1);
+    cv.width=w*dpr;cv.height=h*dpr;c.setTransform(dpr,0,0,dpr,0,0);
+    var k=cv.getAttribute("data-art"),g=c.createLinearGradient(0,0,w,h);
+    if(k==="aura"){g.addColorStop(0,"#2a1d12");g.addColorStop(1,"#0c0a08");c.fillStyle=g;c.fillRect(0,0,w,h);c.fillStyle="rgba(216,185,129,.4)";c.beginPath();c.arc(w*.72,h*.4,w*.09,0,6.28);c.fill();c.fillStyle="rgba(20,16,12,.9)";c.fillRect(w*.18,h*.46,w*.4,h*.54);c.fillRect(w*.6,h*.56,w*.22,h*.44);c.fillStyle="rgba(255,180,105,.8)";for(var i=0;i<12;i++)c.fillRect(w*(.2+Math.random()*.55),h*(.5+Math.random()*.4),4,6);}
+    else if(k==="forma"){g.addColorStop(0,"#1b1a13");g.addColorStop(1,"#0b0b08");c.fillStyle=g;c.fillRect(0,0,w,h);c.strokeStyle="rgba(143,176,201,.45)";c.lineWidth=1;var gap=Math.max(20,w/14);for(var x=0;x<=w;x+=gap){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke();}for(var y=0;y<=h;y+=gap){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();}c.strokeStyle="rgba(232,160,75,.7)";c.lineWidth=1.6;c.strokeRect(w*.3,h*.32,w*.4,h*.4);c.fillStyle="rgba(232,160,75,.12)";c.fillRect(w*.3,h*.32,w*.4,h*.4);}
+    else{g.addColorStop(0,"#120a22");g.addColorStop(1,"#0a0814");c.fillStyle=g;c.fillRect(0,0,w,h);c.globalCompositeOperation="lighter";for(var j=0;j<28;j++){c.strokeStyle="rgba("+(j%2?"94,234,212":"167,139,250")+","+(.06+Math.random()*.14)+")";c.lineWidth=.8+Math.random()*1.5;c.beginPath();var sy=Math.random()*h;c.moveTo(0,sy);c.bezierCurveTo(w*.3,sy+Math.sin(j)*55,w*.6,sy-Math.sin(j)*55,w,Math.random()*h);c.stroke();}c.globalCompositeOperation="source-over";}
+  }
+  var cvs=[].slice.call(document.querySelectorAll(".thumb canvas"));
+  function all(){cvs.forEach(paint);}
+  all();addEventListener("resize",function(){clearTimeout(window.__t);window.__t=setTimeout(all,180);});
+})();
+</script>
+</body>
+</html>

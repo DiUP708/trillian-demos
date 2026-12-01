@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AURELIA Aparthotel · TRILLIAN</title>
+<meta name="description" content="Premium viesnīcas digitālā pieredze — cinematic sākumlapa, numuru katalogs, 360° tūre, interaktīvs stāvu plāns, AI asistents un rezervācijas simulācija. Ilustratīva TRILLIAN demonstrācija.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#0d1311;--ink2:#141c19;--line:#263430;--fg:#f3efe6;--mut:#a8b2ab;--gold:#c9a96a;--gold2:#e4cd9c;--sea:#7fb0ad;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:"Inter",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;margin:0;font-weight:500;line-height:1.05;text-wrap:balance}
+p{margin:0}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.band{padding-block:clamp(60px,9vw,110px)}
+.it{font-style:italic;color:var(--gold2)}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:40;width:100%;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent;padding-top:env(safe-area-inset-top,0px)}
+.nav.solid{background:rgba(13,19,17,.8);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:15px}
+.brand{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.5rem;letter-spacing:.22em}
+.brand small{display:block;font-size:.42em;letter-spacing:.34em;color:var(--mut);margin-top:-5px}
+.nav nav{display:flex;gap:26px;font-size:.85rem;color:var(--mut)}
+.nav nav a:hover{color:var(--gold)}
+.navr{display:flex;align-items:center;gap:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-size:.72rem;cursor:pointer;background:none;border:0;color:var(--mut);padding:6px 11px}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--ink);font-weight:600}
+.cta{border:1px solid var(--gold);color:var(--gold);padding:9px 17px;border-radius:2px;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;background:none;font-family:inherit}
+.cta:hover{background:var(--gold);color:var(--ink)}
+@media(max-width:900px){.nav nav{display:none}}
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:ken 22s ease-in-out infinite alternate}
+@keyframes ken{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.17) translate(-2%,-1.5%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,19,17,.5),transparent 28%,transparent 48%,rgba(13,19,17,.75) 82%,rgba(13,19,17,.96))}
+.hero-c{position:absolute;inset:auto 0 0 0;z-index:2;padding-bottom:max(30px,env(safe-area-inset-bottom,0px))}
+.hero-c h1{font-size:clamp(3rem,9vw,6.6rem);margin-top:12px}
+.hero-c p{margin-top:14px;max-width:44ch;color:#ece4d4;font-size:clamp(1rem,2.4vw,1.25rem)}
+.hrow{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:500;border-radius:2px;padding:14px 26px;font-size:.95rem;cursor:pointer;border:0;font-family:inherit}
+.btn-p{color:var(--ink);background:var(--gold)}.btn-p:hover{background:var(--gold2)}
+.btn-g{color:var(--fg);border:1px solid rgba(243,239,230,.34);background:rgba(13,19,17,.2)}.btn-g:hover{border-color:var(--gold)}
+/* booking bar */
+.bookbar{position:relative;z-index:3;margin-top:26px;background:rgba(13,19,17,.6);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:end;backdrop-filter:blur(8px);max-width:760px}
+.bookbar .f{flex:1;min-width:120px}
+.bookbar label{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.bookbar input,.bookbar select{width:100%;margin-top:5px;font:inherit;padding:9px;border:1px solid var(--line);border-radius:7px;background:#0b110f;color:var(--fg)}
+/* feature strip */
+.feat{border-block:1px solid var(--line);background:var(--ink2)}
+.feat .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-block:30px}
+@media(max-width:720px){.feat .wrap{grid-template-columns:repeat(2,1fr)}}
+.feat .i{width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:"Cormorant Garamond",serif}
+.feat h3{font-size:1.2rem;margin-top:12px}.feat p{color:var(--mut);font-size:.88rem;margin-top:3px}
+/* rooms */
+.sect-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.lead{font-size:clamp(2rem,5vw,3.3rem);margin-top:10px}
+.sub{color:var(--mut);margin-top:10px;max-width:52ch}
+.rooms{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.rooms{grid-template-columns:1fr}}
+.room{border:1px solid var(--line);background:var(--ink2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.room:hover{border-color:rgba(201,169,106,.5);transform:translateY(-4px)}
+.room .ph{aspect-ratio:4/3;overflow:hidden;position:relative}
+.room .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.room:hover .ph img{transform:scale(1.06)}
+.room .badge{position:absolute;top:12px;left:12px;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(13,19,17,.7);border:1px solid var(--line);padding:5px 9px;border-radius:999px;color:var(--gold2)}
+.room .b{padding:20px;display:flex;flex-direction:column;gap:7px;flex:1}
+.room .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.room h3{font-size:1.65rem}
+.room .price{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--gold);white-space:nowrap}
+.room .price small{font-size:.5em;color:var(--mut);letter-spacing:.04em}
+.room .spec{color:var(--mut);font-size:.86rem}
+.room .am{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.room .am span{font-size:.7rem;color:var(--sea);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.room .acts{display:flex;gap:8px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+.room .acts button{flex:1;min-width:110px;font:inherit;font-size:.82rem;cursor:pointer;border-radius:8px;padding:10px;border:1px solid var(--line);background:#0b110f;color:var(--fg)}
+.room .acts button.p{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+/* tour */
+.tour{background:var(--ink2);border-block:1px solid var(--line)}
+.tour .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
+@media(max-width:900px){.tour .wrap{grid-template-columns:1fr}}
+.viz{position:relative;aspect-ratio:16/11;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b110f}
+.viz canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.viz canvas:active{cursor:grabbing}
+.ts{position:absolute;inset:0;z-index:2;display:grid;place-items:center}
+.ts img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ts::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(13,19,17,.3),rgba(13,19,17,.55))}
+.ts.hide{opacity:0;pointer-events:none;transition:opacity .5s}
+.ts button{position:relative;z-index:2}
+.thint{position:absolute;top:12px;left:12px;z-index:2;font-size:.7rem;letter-spacing:.04em;color:var(--mut);background:rgba(13,19,17,.6);border:1px solid var(--line);padding:6px 11px;border-radius:999px;max-width:72%}
+.thint b{color:var(--gold2)}
+#panoFade{position:absolute;inset:0;z-index:3;background:#0b110f;opacity:0;pointer-events:none;transition:opacity .3s}
+#panoFade.on{opacity:1}
+.roomlabel{position:absolute;left:12px;bottom:12px;z-index:2;font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:#fff;background:rgba(13,19,17,.55);border:1px solid var(--line);padding:5px 15px;border-radius:999px;backdrop-filter:blur(6px)}
+/* floor plan */
+.floor{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;margin-top:40px;align-items:start}
+@media(max-width:820px){.floor{grid-template-columns:1fr}}
+.planbox{border:1px solid var(--line);border-radius:14px;background:var(--ink2);padding:18px}
+.planbox .ctl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.planbox .ctl button{font:inherit;font-size:.8rem;cursor:pointer;border:1px solid var(--line);background:#0b110f;color:var(--fg);border-radius:999px;padding:7px 14px}
+.planbox .ctl button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2);background:rgba(201,169,106,.14)}
+#plan{width:100%;height:auto;display:block}
+#plan rect.rm{cursor:pointer;transition:opacity .15s}
+#plan rect.rm:hover{opacity:.82}
+.plegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:.72rem;color:var(--mut)}
+.plegend span{display:inline-flex;align-items:center;gap:6px}
+.pdot{width:11px;height:11px;border-radius:3px;display:inline-block}
+.roominfo{border:1px solid var(--line);border-radius:14px;background:var(--ink2);padding:22px;min-height:200px}
+.roominfo h3{font-size:1.5rem}
+.roominfo .big{font-family:"Cormorant Garamond",serif;font-size:2rem;color:var(--gold);margin:8px 0}
+.roominfo .mut{color:var(--mut);font-size:.9rem}
+.roominfo button{margin-top:16px;width:100%;font:inherit;cursor:pointer;background:var(--gold);color:var(--ink);border:0;border-radius:9px;padding:12px;font-weight:600}
+.roominfo button:disabled{opacity:.5;cursor:not-allowed}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+@media(max-width:820px){.svc{grid-template-columns:1fr}}
+.scard{position:relative;border-radius:14px;overflow:hidden;min-height:260px;display:flex;align-items:end;border:1px solid var(--line)}
+.scard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scard::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(13,19,17,.9))}
+.scard .c{position:relative;z-index:2;padding:20px}
+.scard h3{font-size:1.5rem}.scard p{color:#e7ddcb;font-size:.9rem;margin-top:4px}
+/* compare */
+.cmp{margin-top:30px;border:1px solid var(--line);border-radius:14px;background:var(--ink2);padding:20px}
+.cmp h3{font-size:1.2rem;font-family:"Inter";font-weight:600;margin-bottom:10px}
+.cmp .empty{color:var(--mut);font-size:.9rem}
+.citem{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.citem small{display:block;color:var(--mut);font-size:.78rem}
+.citem .x{cursor:pointer;background:none;border:0;color:var(--mut);font:inherit;font-size:1.1rem}
+/* assistant */
+.asst{position:fixed;right:18px;bottom:18px;z-index:45}
+.asst .fab{width:56px;height:56px;border-radius:50%;background:var(--gold);color:var(--ink);border:0;cursor:pointer;font-size:1.4rem;box-shadow:0 10px 30px -8px rgba(0,0,0,.6)}
+.asst .box{position:absolute;right:0;bottom:70px;width:min(340px,86vw);background:var(--ink2);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:none;flex-direction:column;box-shadow:0 20px 50px -12px rgba(0,0,0,.7)}
+.asst.open .box{display:flex}
+.asst .hd{background:#0b110f;padding:13px 15px;border-bottom:1px solid var(--line)}
+.asst .hd b{font-size:.95rem}.asst .hd small{display:block;color:var(--mut);font-size:.72rem}
+.asst .log{padding:14px;display:flex;flex-direction:column;gap:9px;max-height:300px;overflow:auto}
+.msg{font-size:.85rem;padding:9px 12px;border-radius:12px;max-width:85%}
+.msg.a{background:#0b110f;border:1px solid var(--line);align-self:flex-start}
+.msg.u{background:var(--gold);color:var(--ink);align-self:flex-end}
+.asst .qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px}
+.asst .qs button{font:inherit;font-size:.72rem;cursor:pointer;border:1px solid var(--line);background:#0b110f;color:var(--sea);border-radius:999px;padding:6px 10px}
+/* booking modal */
+.modal{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(6,9,8,.72);backdrop-filter:blur(4px);padding:18px}
+.modal.open{display:grid}
+.mcard{background:var(--ink2);border:1px solid var(--line);border-radius:16px;max-width:460px;width:100%;padding:24px;max-height:90vh;overflow:auto}
+.mcard h2{font-size:1.6rem}
+.mcard .fld{margin-top:12px}
+.mcard label{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.mcard input,.mcard select{width:100%;margin-top:5px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:#0b110f;color:var(--fg)}
+.ups{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.ups label{display:flex;align-items:center;gap:9px;font-size:.88rem;color:var(--fg);text-transform:none;letter-spacing:0}
+.mtotal{display:flex;justify-content:space-between;font-family:"Cormorant Garamond",serif;font-size:1.5rem;margin-top:16px;color:var(--gold)}
+.mrow{display:flex;gap:10px;margin-top:16px}
+.mrow button{flex:1;font:inherit;cursor:pointer;border-radius:9px;padding:12px;border:1px solid var(--line);background:#0b110f;color:var(--fg)}
+.mrow button.p{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
+.okmsg{color:var(--sea);font-size:.86rem;margin-top:12px;min-height:1.2em}
+/* disclaimer / footer */
+.disc{color:var(--mut);font-size:.82rem}
+.disc b{color:var(--fg)}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--mut);font-size:.84rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.reveal{opacity:0;transform:translateY(24px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important}.hero img{animation:none}}
+</style>
+</head>
+<body>
+<div class="nav" id="nav">
+  <div class="wrap">
+    <div class="brand">AURELIA<small>APARTHOTEL</small></div>
+    <nav>
+      <a href="#rooms" data-i18n="nav_rooms">Numuri</a>
+      <a href="#tour" data-i18n="nav_tour">360° tūre</a>
+      <a href="#plan" data-i18n="nav_plan">Stāvu plāns</a>
+      <a href="#services" data-i18n="nav_svc">Pakalpojumi</a>
+    </nav>
+    <div class="navr">
+      <div class="lang"><button id="lv" aria-pressed="true">LV</button><button id="en" aria-pressed="false">EN</button></div>
+      <button class="cta" data-i18n="nav_book" onclick="openBooking()">Rezervēt</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <img src="./img/hotel/hero.jpg" alt="Aparthotel at dusk with pool">
+  <div class="wrap hero-c">
+    <div class="eyebrow" data-i18n="hero_eyebrow">Jūrmala · pie jūras</div>
+    <h1 data-i18n="hero_h">Tava <span class="it">klusā</span><br>jūras oāze.</h1>
+    <p data-i18n="hero_p">Apartamenti ar jūras skatu, spa un restorānu. Izvēlies numuru, ieej tajā virtuāli un rezervē dažos soļos.</p>
+    <div class="hrow">
+      <button class="btn btn-p" onclick="document.getElementById('rooms').scrollIntoView()" data-i18n="hero_b1">Skatīt numurus →</button>
+      <button class="btn btn-g" onclick="document.getElementById('tour').scrollIntoView()" data-i18n="hero_b2">Virtuālā tūre</button>
+    </div>
+    <div class="bookbar">
+      <div class="f"><label data-i18n="bb_in">Ierašanās</label><input type="date" id="bbIn"></div>
+      <div class="f"><label data-i18n="bb_out">Izbraukšana</label><input type="date" id="bbOut"></div>
+      <div class="f"><label data-i18n="bb_g">Viesi</label><select id="bbG"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+      <div class="f"><button class="btn btn-p" style="width:100%" onclick="openBooking()" data-i18n="bb_go">Pārbaudīt</button></div>
+    </div>
+  </div>
+</header>
+
+<section class="feat">
+  <div class="wrap">
+    <div class="f"><div class="i">✦</div><h3 data-i18n="f1_h">Jūras skats</h3><p data-i18n="f1_p">Balkons un skats uz jūru.</p></div>
+    <div class="f"><div class="i">◍</div><h3 data-i18n="f2_h">Spa &amp; baseins</h3><p data-i18n="f2_p">Sauna, baseins un relaksācija.</p></div>
+    <div class="f"><div class="i">☕</div><h3 data-i18n="f3_h">Brokastis</h3><p data-i18n="f3_p">Vietējie produkti katru rītu.</p></div>
+    <div class="f"><div class="i">◆</div><h3 data-i18n="f4_h">Restorāns</h3><p data-i18n="f4_p">Sezonāla virtuve ar jūras veltēm.</p></div>
+  </div>
+</section>
+
+<section class="band wrap" id="rooms">
+  <div class="sect-h">
+    <div>
+      <div class="eyebrow" data-i18n="rooms_eyebrow">Numuri</div>
+      <h2 class="lead" data-i18n="rooms_h">Trīs veidi, kā palikt.</h2>
+    </div>
+    <p class="disc" style="max-width:34ch"><b data-i18n="demo_prices">Demo cenas</b> <span data-i18n="demo_prices_note">— ilustratīvas, nav reālas pieejamības.</span></p>
+  </div>
+  <div class="rooms" id="roomGrid"></div>
+  <div class="cmp" id="cmp">
+    <h3 data-i18n="cmp_h">Numuru salīdzinājums</h3>
+    <div id="cmpList"><p class="empty" data-i18n="cmp_empty">Pievieno līdz 3 numuriem, lai salīdzinātu cenu, platību un skatu.</p></div>
+  </div>
+</section>
+
+<section class="tour band" id="tour">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" data-i18n="tour_eyebrow">360° virtuālā tūre</div>
+      <h2 class="lead" data-i18n="tour_h">Ieej numurā pirms rezervēšanas.</h2>
+      <p class="sub" data-i18n="tour_p">Nospied “Ieej numurā” un velc, lai paskatītos apkārt — jūras skata suite ar īstu 360° panorāmu.</p>
+    </div>
+    <div class="viz" id="viz">
+      <canvas id="pano"></canvas>
+      <div id="panoFade"></div>
+      <div class="roomlabel" id="roomLabel" hidden></div>
+      <div class="thint" id="thint" hidden>Velc · <b>360°</b> · klikšķini bultas, lai ietu cauri</div>
+      <div class="ts" id="ts">
+        <img src="./img/hotel/room-suite.jpg" alt="Suite">
+        <button class="btn btn-p" id="enter" data-i18n="tour_enter">Ieej numurā →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band wrap" id="planSec">
+  <div class="eyebrow" data-i18n="plan_eyebrow">Interaktīvs stāvu plāns</div>
+  <h2 class="lead" data-i18n="plan_h">Izvēlies konkrētu numuru.</h2>
+  <p class="sub" data-i18n="plan_p">Klikšķini numuru plānā. Pieejamība ir ilustratīva — reālai rezervācijai vajadzīga viesnīcas sistēmas piekļuve.</p>
+  <div class="floor">
+    <div class="planbox">
+      <div class="ctl" id="floorCtl"></div>
+      <svg id="plan" viewBox="0 0 600 300" role="img" aria-label="Stāva plāns"></svg>
+      <div class="plegend">
+        <span><i class="pdot" style="background:var(--sea)"></i><span data-i18n="lg_free">Brīvs</span></span>
+        <span><i class="pdot" style="background:#3a4440"></i><span data-i18n="lg_taken">Aizņemts</span></span>
+        <span><i class="pdot" style="background:var(--gold)"></i><span data-i18n="lg_sel">Izvēlēts</span></span>
+      </div>
+    </div>
+    <div class="roominfo" id="roomInfo">
+      <h3 data-i18n="ri_pick">Izvēlies numuru</h3>
+      <p class="mut" data-i18n="ri_hint">Klikšķini brīvu numuru plānā, lai redzētu cenu, platību un skatu.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band wrap" id="services">
+  <div class="eyebrow" data-i18n="svc_eyebrow">Pakalpojumi</div>
+  <h2 class="lead" data-i18n="svc_h">Viss zem viena jumta.</h2>
+  <div class="svc">
+    <div class="scard"><img src="./img/hotel/restaurant.jpg" alt="Restaurant"><div class="c"><h3 data-i18n="svc_rest_h">Restorāns</h3><p data-i18n="svc_rest_p">Sezonāla virtuve, vakariņas ar jūras skatu.</p></div></div>
+    <div class="scard"><img src="./img/hotel/spa.jpg" alt="Spa"><div class="c"><h3 data-i18n="svc_spa_h">Spa</h3><p data-i18n="svc_spa_p">Sauna, masāžas un klusuma zona.</p></div></div>
+    <div class="scard"><img src="./img/hotel/pool.jpg" alt="Pool"><div class="c"><h3 data-i18n="svc_pool_h">Baseins</h3><p data-i18n="svc_pool_p">Āra baseins ar vakara apgaismojumu.</p></div></div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--ink2);border-top:1px solid var(--line)">
+  <div class="wrap disc">
+    <b>Atruna / Disclaimer:</b> <span data-i18n="disc">šī ir oriģināla TRILLIAN demonstrācija ar licencētiem (Unsplash) attēliem un izdomātu viesnīcu “AURELIA”. Tas <b>nav</b> oficiāls Aparthotel Amella vai cita uzņēmuma produkts. Numuru cenas, pieejamība un skati ir ilustratīvi. Reālai pieejamībai, cenām un rezervācijām nepieciešama viesnīcas autorizēta rezervāciju sistēma (PMS / booking engine / channel manager API) un sadarbības līgums.</span>
+  </div>
+</section>
+
+<footer><div class="wrap"><div class="brand" style="font-size:1.1rem">AURELIA</div><div data-i18n="foot">Premium viesnīcas pieredzes koncepts · TRILLIAN</div></div></footer>
+
+<!-- assistant -->
+<div class="asst" id="asst">
+  <div class="box">
+    <div class="hd"><b data-i18n="ai_h">AURELIA asistents</b><small data-i18n="ai_sub">Demo · scenārijs, ne reāls AI dialogs</small></div>
+    <div class="log" id="aiLog"></div>
+    <div class="qs" id="aiQs"></div>
+  </div>
+  <button class="fab" onclick="toggleAsst()" aria-label="Asistents">☰</button>
+</div>
+
+<!-- booking modal -->
+<div class="modal" id="modal">
+  <div class="mcard">
+    <h2 data-i18n="bk_h">Rezervācija (demo)</h2>
+    <div class="fld"><label data-i18n="bk_room">Numurs</label><select id="bkRoom"></select></div>
+    <div class="fld" style="display:flex;gap:10px"><div style="flex:1"><label data-i18n="bb_in">Ierašanās</label><input type="date" id="bkIn"></div><div style="flex:1"><label data-i18n="bb_out">Izbraukšana</label><input type="date" id="bkOut"></div></div>
+    <div class="ups">
+      <label><input type="checkbox" id="upBreak"> <span data-i18n="bk_break">Brokastis (+15 € / naktī)</span></label>
+      <label><input type="checkbox" id="upSpa"> <span data-i18n="bk_spa">Spa pakete (+30 €)</span></label>
+    </div>
+    <div class="mtotal"><span data-i18n="bk_total">Kopā (demo)</span><span id="bkTotal">—</span></div>
+    <div class="okmsg" id="bkMsg"></div>
+    <div class="mrow">
+      <button onclick="closeBooking()" data-i18n="bk_cancel">Atcelt</button>
+      <button class="p" id="bkDo" data-i18n="bk_do">Rezervēt (demo)</button>
+    </div>
+    <p class="disc" style="margin-top:12px;font-size:.72rem" data-i18n="bk_note">Maksājums netiek veikts, dati netiek nosūtīti.</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+"use strict";
+var byId=function(i){return document.getElementById(i);};
+var reduce=matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+// ---------- data ----------
+var ROOMS=[
+  {id:'std',name:{lv:'Standarta numurs',en:'Standard room'},img:'room-standard',price:95,size:24,view:{lv:'Pilsētas skats',en:'City view'},am:{lv:['1 guļamistaba','WiFi','Gaisa kondic.'],en:['1 bedroom','WiFi','AC']}},
+  {id:'dlx',name:{lv:'Deluxe jūras skats',en:'Deluxe sea view'},img:'room-deluxe',price:145,size:32,view:{lv:'Jūras skats · balkons',en:'Sea view · balcony'},am:{lv:['Balkons','Jūras skats','Minibārs'],en:['Balcony','Sea view','Minibar']}},
+  {id:'ste',name:{lv:'Suite ar viesistabu',en:'Suite with living room'},img:'room-suite',price:240,size:48,view:{lv:'Jūras skats · atsevišķa viesistaba',en:'Sea view · separate living room'},am:{lv:['2 telpas','Jūras skats','Vanna'],en:['2 rooms','Sea view','Bathtub']}}
+];
+var byRoomId=function(id){return ROOMS.filter(function(r){return r.id===id;})[0];};
+var compare=[];
+
+// ---------- i18n ----------
+var I={
+ lv:{nav_rooms:'Numuri',nav_tour:'360° tūre',nav_plan:'Stāvu plāns',nav_svc:'Pakalpojumi',nav_book:'Rezervēt',
+  hero_eyebrow:'Jūrmala · pie jūras',hero_p:'Apartamenti ar jūras skatu, spa un restorānu. Izvēlies numuru, ieej tajā virtuāli un rezervē dažos soļos.',hero_b1:'Skatīt numurus →',hero_b2:'Virtuālā tūre',
+  bb_in:'Ierašanās',bb_out:'Izbraukšana',bb_g:'Viesi',bb_go:'Pārbaudīt',
+  f1_h:'Jūras skats',f1_p:'Balkons un skats uz jūru.',f2_h:'Spa & baseins',f2_p:'Sauna, baseins un relaksācija.',f3_h:'Brokastis',f3_p:'Vietējie produkti katru rītu.',f4_h:'Restorāns',f4_p:'Sezonāla virtuve ar jūras veltēm.',
+  rooms_eyebrow:'Numuri',rooms_h:'Trīs veidi, kā palikt.',demo_prices:'Demo cenas',demo_prices_note:'— ilustratīvas, nav reālas pieejamības.',
+  cmp_h:'Numuru salīdzinājums',cmp_empty:'Pievieno līdz 3 numuriem, lai salīdzinātu cenu, platību un skatu.',
+  tour_eyebrow:'360° staigājamā tūre',tour_h:'Izstaigā numuru pirms rezervēšanas.',tour_p:'Nospied “Ieej numurā”, velc, lai skatītos apkārt, un klikšķini zelta bultas uz durvīm, lai ietu no telpas uz telpu — dzīvojamā, guļamistaba, vannasistaba un dzīvojamā ar skatu.',tour_enter:'Ieej numurā →',
+  plan_eyebrow:'Interaktīvs stāvu plāns',plan_h:'Izvēlies konkrētu numuru.',plan_p:'Klikšķini numuru plānā. Pieejamība ir ilustratīva — reālai rezervācijai vajadzīga viesnīcas sistēmas piekļuve.',
+  lg_free:'Brīvs',lg_taken:'Aizņemts',lg_sel:'Izvēlēts',ri_pick:'Izvēlies numuru',ri_hint:'Klikšķini brīvu numuru plānā, lai redzētu cenu, platību un skatu.',
+  svc_eyebrow:'Pakalpojumi',svc_h:'Viss zem viena jumta.',svc_rest_h:'Restorāns',svc_rest_p:'Sezonāla virtuve, vakariņas ar jūras skatu.',svc_spa_h:'Spa',svc_spa_p:'Sauna, masāžas un klusuma zona.',svc_pool_h:'Baseins',svc_pool_p:'Āra baseins ar vakara apgaismojumu.',
+  foot:'Premium viesnīcas pieredzes koncepts · TRILLIAN',
+  ai_h:'AURELIA asistents',ai_sub:'Demo · scenārijs, ne reāls AI dialogs',
+  bk_h:'Rezervācija (demo)',bk_room:'Numurs',bk_break:'Brokastis (+15 € / naktī)',bk_spa:'Spa pakete (+30 €)',bk_total:'Kopā (demo)',bk_cancel:'Atcelt',bk_do:'Rezervēt (demo)',bk_note:'Maksājums netiek veikts, dati netiek nosūtīti.',
+  book_view:'Skatīt 360°',book_cmp:'Salīdzināt',book_res:'Rezervēt',
+  ri_book:'Rezervēt šo numuru',night:'/ naktī',taken:'Aizņemts',
+  aiQ:['Vai iekļautas brokastis?','Vai drīkst ar suni?','Cikos check-in?','Vai ir spa?','Atcelšanas noteikumi?'],
+  aiA:{break:'Brokastis var pievienot par +15 € naktī (demo). Standarta cenā nav iekļautas.',pet:'Mājdzīvnieki atļauti Deluxe un Suite numuros par papildu maksu (demo info).',checkin:'Check-in no plkst. 15:00, check-out līdz 12:00 (demo).',spa:'Jā — spa ar saunu un baseinu. Spa paketi var pievienot rezervācijā (+30 €, demo).',cancel:'Bezmaksas atcelšana līdz 48 h pirms ierašanās (demo noteikumi).',def:'Šis ir demonstrācijas asistents ar iepriekš sagatavotām atbildēm. Reālā versijā to savieno ar viesnīcas datiem un AI.'}
+ },
+ en:{nav_rooms:'Rooms',nav_tour:'360° tour',nav_plan:'Floor plan',nav_svc:'Services',nav_book:'Book',
+  hero_eyebrow:'Seaside',hero_p:'Sea-view apartments with spa and restaurant. Pick a room, step inside it virtually and book in a few steps.',hero_b1:'View rooms →',hero_b2:'Virtual tour',
+  bb_in:'Check-in',bb_out:'Check-out',bb_g:'Guests',bb_go:'Check',
+  f1_h:'Sea view',f1_p:'Balcony and sea view.',f2_h:'Spa & pool',f2_p:'Sauna, pool and relaxation.',f3_h:'Breakfast',f3_p:'Local produce every morning.',f4_h:'Restaurant',f4_p:'Seasonal cuisine with seafood.',
+  rooms_eyebrow:'Rooms',rooms_h:'Three ways to stay.',demo_prices:'Demo prices',demo_prices_note:'— illustrative, not real availability.',
+  cmp_h:'Room comparison',cmp_empty:'Add up to 3 rooms to compare price, size and view.',
+  tour_eyebrow:'360° walkable tour',tour_h:'Walk the room before you book.',tour_p:'Press “Step inside”, drag to look around, and click the gold arrows on the doors to move from room to room — living area, bedroom, bathroom and lounge with a view.',tour_enter:'Step inside →',
+  plan_eyebrow:'Interactive floor plan',plan_h:'Choose a specific room.',plan_p:'Click a room in the plan. Availability is illustrative — real booking needs the hotel system.',
+  lg_free:'Free',lg_taken:'Taken',lg_sel:'Selected',ri_pick:'Choose a room',ri_hint:'Click a free room in the plan to see price, size and view.',
+  svc_eyebrow:'Services',svc_h:'Everything under one roof.',svc_rest_h:'Restaurant',svc_rest_p:'Seasonal cuisine, dinner with a sea view.',svc_spa_h:'Spa',svc_spa_p:'Sauna, massages and a quiet zone.',svc_pool_h:'Pool',svc_pool_p:'Outdoor pool with evening lighting.',
+  foot:'Premium hotel experience concept · TRILLIAN',
+  ai_h:'AURELIA assistant',ai_sub:'Demo · scripted, not a real AI dialog',
+  bk_h:'Reservation (demo)',bk_room:'Room',bk_break:'Breakfast (+15 € / night)',bk_spa:'Spa package (+30 €)',bk_total:'Total (demo)',bk_cancel:'Cancel',bk_do:'Book (demo)',bk_note:'No payment is taken, no data is sent.',
+  book_view:'View 360°',book_cmp:'Compare',book_res:'Book',
+  ri_book:'Book this room',night:'/ night',taken:'Taken',
+  aiQ:['Is breakfast included?','Are pets allowed?','What time is check-in?','Is there a spa?','Cancellation policy?'],
+  aiA:{break:'Breakfast can be added for +15 € per night (demo). Not included in the base rate.',pet:'Pets are allowed in Deluxe and Suite rooms for a fee (demo info).',checkin:'Check-in from 3 PM, check-out by 12 PM (demo).',spa:'Yes — a spa with sauna and pool. Add the spa package at booking (+30 €, demo).',cancel:'Free cancellation up to 48 h before arrival (demo policy).',def:'This is a demo assistant with pre-written answers. In the real version it connects to hotel data and AI.'}
+ }
+};
+var lang='lv';
+function t(k){return (I[lang][k]!==undefined)?I[lang][k]:k;}
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('[data-i18n]').forEach(function(e){var k=e.getAttribute('data-i18n');if(I[l][k]!==undefined)e.innerHTML=I[l][k];});
+  byId('lv').setAttribute('aria-pressed',l==='lv');byId('en').setAttribute('aria-pressed',l==='en');
+  document.documentElement.lang=l;
+  renderRooms();renderCompare();buildAiQs();fillBookRooms();updateTotal();
+  if(window.__hotelLabel)window.__hotelLabel();
+}
+byId('lv').onclick=function(){setLang('lv');};byId('en').onclick=function(){setLang('en');};
+
+// ---------- rooms ----------
+function renderRooms(){
+  var g=byId('roomGrid');g.innerHTML='';
+  ROOMS.forEach(function(r){
+    var el=document.createElement('article');el.className='room reveal in';
+    el.innerHTML='<div class="ph"><img loading="lazy" src="./img/hotel/'+r.img+'.jpg" alt=""><span class="badge">'+r.size+' m²</span></div>'+
+      '<div class="b"><div class="t"><h3>'+r.name[lang]+'</h3><span class="price">'+r.price+' €<small> '+t('night')+'</small></span></div>'+
+      '<div class="spec">'+r.view[lang]+'</div>'+
+      '<div class="am">'+r.am[lang].map(function(a){return '<span>'+a+'</span>';}).join('')+'</div>'+
+      '<div class="acts"><button data-v="'+r.id+'">'+t('book_view')+'</button><button data-c="'+r.id+'">'+t('book_cmp')+'</button><button class="p" data-b="'+r.id+'">'+t('book_res')+'</button></div></div>';
+    g.appendChild(el);
+  });
+  g.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){byId('tour').scrollIntoView();startPano();};});
+  g.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){addCompare(b.getAttribute('data-c'));};});
+  g.querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){openBooking(b.getAttribute('data-b'));};});
+}
+function addCompare(id){
+  if(compare.indexOf(id)>=0||compare.length>=3)return;
+  compare.push(id);renderCompare();
+}
+function renderCompare(){
+  var l=byId('cmpList');l.innerHTML='';
+  if(!compare.length){l.innerHTML='<p class="empty">'+t('cmp_empty')+'</p>';return;}
+  compare.forEach(function(id){
+    var r=byRoomId(id),row=document.createElement('div');row.className='citem';
+    row.innerHTML='<div><b>'+r.name[lang]+'</b><small>'+r.size+' m² · '+r.view[lang]+'</small></div><div style="text-align:right">'+r.price+' €<br><button class="x" data-x="'+id+'">×</button></div>';
+    l.appendChild(row);
+  });
+  l.querySelectorAll('.x').forEach(function(b){b.onclick=function(){compare.splice(compare.indexOf(b.getAttribute('data-x')),1);renderCompare();};});
+}
+
+// ---------- floor plan ----------
+var floor=2, selRoom=null;
+function roomAvail(f,i){return (f*37+i*13)%10>=3;} // ~70% free, deterministic
+function roomCatForPos(i){return i<2?'ste':i<5?'dlx':'std';}
+function buildFloorCtl(){
+  var c=byId('floorCtl');c.innerHTML='';
+  [1,2,3].forEach(function(f){var b=document.createElement('button');b.textContent=(lang==='lv'?'Stāvs ':'Floor ')+f;b.setAttribute('aria-pressed',f===floor);b.onclick=function(){floor=f;buildFloorCtl();drawPlan();};c.appendChild(b);});
+}
+function drawPlan(){
+  var svg=byId('plan');svg.innerHTML='';
+  var ns='http://www.w3.org/2000/svg';
+  var corr=document.createElementNS(ns,'rect');corr.setAttribute('x',20);corr.setAttribute('y',135);corr.setAttribute('width',560);corr.setAttribute('height',30);corr.setAttribute('fill','#0b110f');corr.setAttribute('stroke','#263430');svg.appendChild(corr);
+  for(var i=0;i<10;i++){
+    var top=i<5, col=i%5;
+    var x=30+col*112, y=top?30:175, w=96, h=95;
+    var avail=roomAvail(floor,i), cat=roomCatForPos(i), r=byRoomId(cat);
+    var rect=document.createElementNS(ns,'rect');rect.setAttribute('x',x);rect.setAttribute('y',y);rect.setAttribute('width',w);rect.setAttribute('height',h);rect.setAttribute('rx',6);rect.setAttribute('class','rm');
+    rect.setAttribute('fill',avail?'#2f514e':'#3a4440');rect.setAttribute('stroke','#263430');
+    var num=floor*100+i+1;
+    rect.dataset.i=i;rect.dataset.num=num;rect.dataset.avail=avail?'1':'0';rect.dataset.cat=cat;
+    if(avail)rect.addEventListener('click',function(e){selectPlanRoom(+e.target.dataset.i,+e.target.dataset.num);});
+    svg.appendChild(rect);
+    var lbl=document.createElementNS(ns,'text');lbl.setAttribute('x',x+w/2);lbl.setAttribute('y',y+h/2-6);lbl.setAttribute('fill','#f3efe6');lbl.setAttribute('font-size','15');lbl.setAttribute('text-anchor','middle');lbl.setAttribute('font-family','Inter,sans-serif');lbl.textContent='Nr. '+num;
+    var sub=document.createElementNS(ns,'text');sub.setAttribute('x',x+w/2);sub.setAttribute('y',y+h/2+13);sub.setAttribute('fill','#a8b2ab');sub.setAttribute('font-size','11');sub.setAttribute('text-anchor','middle');sub.setAttribute('font-family','Inter,sans-serif');sub.textContent=avail?(r.price+' €'):t('taken');
+    sub.style.pointerEvents='none';lbl.style.pointerEvents='none';
+    svg.appendChild(lbl);svg.appendChild(sub);
+  }
+  if(selRoom&&selRoom.floor===floor){
+    [].forEach.call(svg.querySelectorAll('rect.rm'),function(rc){if(+rc.dataset.num===selRoom.num)rc.setAttribute('fill','#c9a96a');});
+  }
+}
+function selectPlanRoom(i,num){
+  var cat=roomCatForPos(i),r=byRoomId(cat);
+  selRoom={num:num,floor:floor,cat:cat};
+  drawPlan();
+  var info=byId('roomInfo');
+  info.innerHTML='<h3>'+r.name[lang]+'</h3><div class="mut">Nr. '+num+' · '+(lang==='lv'?'stāvs ':'floor ')+floor+'</div>'+
+    '<div class="big">'+r.price+' € <span style="font-size:.5em;color:var(--mut)">'+t('night')+'</span></div>'+
+    '<div class="mut">'+r.size+' m² · '+r.view[lang]+'</div>'+
+    '<button onclick="openBookingRoom(\''+cat+'\','+num+')">'+t('ri_book')+'</button>';
+}
+window.openBookingRoom=function(cat,num){openBooking(cat,num);};
+
+// ---------- walkable multi-room 360 tour ----------
+var NODES={
+  lounge:{src:'./img/pano/lounge.jpg',name:{lv:'Dzīvojamā zona',en:'Living area'},spots:[
+    {yaw:175,to:'suite',label:{lv:'Pa durvīm uz guļamistabu →',en:'Through the door to the bedroom →'}}]},
+  suite:{src:'./img/pano/suite.jpg',name:{lv:'Guļamistaba',en:'Bedroom'},spots:[
+    {yaw:0,to:'lounge',label:{lv:'← Atpakaļ uz dzīvojamo',en:'← Back to living area'}},
+    {yaw:150,to:'living',label:{lv:'Uz dzīvojamo ar skatu →',en:'To the lounge with a view →'}},
+    {yaw:212,to:'bath',label:{lv:'Uz vannasistabu →',en:'To the bathroom →'}}]},
+  bath:{src:'./img/pano/bath.jpg',name:{lv:'Vannasistaba',en:'Bathroom'},spots:[
+    {yaw:180,to:'suite',label:{lv:'← Atpakaļ uz guļamistabu',en:'← Back to the bedroom'}}]},
+  living:{src:'./img/pano/living.jpg',name:{lv:'Dzīvojamā ar skatu / balkons',en:'Lounge with a view / balcony'},spots:[
+    {yaw:180,to:'suite',label:{lv:'← Atpakaļ uz guļamistabu',en:'← Back to the bedroom'}}]}
+};
+var P={on:false,init:false,node:null,markers:[],busy:false,lon:175,lat:0,drag:false,moved:0,v:0};
+var RC=window.THREE?new window.THREE.Raycaster():null;
+function dirVec(lon,lat){var phi=(90-lat)*Math.PI/180,th=lon*Math.PI/180;return new window.THREE.Vector3(Math.sin(phi)*Math.cos(th),Math.cos(phi),Math.sin(phi)*Math.sin(th));}
+function spotWorld(yaw){return dirVec(yaw,-14).multiplyScalar(30);}
+var _mtex=null;
+function markerTex(){
+  if(_mtex)return _mtex;var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');
+  var g=x.createRadialGradient(64,64,6,64,64,60);g.addColorStop(0,'rgba(228,205,156,.98)');g.addColorStop(.55,'rgba(201,169,106,.4)');g.addColorStop(1,'rgba(201,169,106,0)');
+  x.fillStyle=g;x.beginPath();x.arc(64,64,60,0,7);x.fill();
+  x.fillStyle='#0d1311';x.beginPath();x.moveTo(64,38);x.lineTo(88,80);x.lineTo(40,80);x.closePath();x.fill();
+  _mtex=new window.THREE.CanvasTexture(c);return _mtex;
+}
+function clearMarkers(){P.markers.forEach(function(m){P.sc.remove(m);});P.markers=[];}
+function buildMarkers(node){
+  clearMarkers();var T=window.THREE;
+  NODES[node].spots.forEach(function(sp){
+    var s=new T.Sprite(new T.SpriteMaterial({map:markerTex(),transparent:true,depthTest:false,depthWrite:false}));
+    s.position.copy(spotWorld(sp.yaw));s.scale.set(7,7,1);s.userData=sp;P.sc.add(s);P.markers.push(s);
+  });
+}
+function setNode(node){
+  P.node=node;var T=window.THREE;
+  var tex=new T.TextureLoader().load(NODES[node].src);tex.minFilter=T.LinearFilter;
+  P.mesh.material.map=tex;P.mesh.material.color&&P.mesh.material.color.set(0xffffff);P.mesh.material.needsUpdate=true;
+  P.lon=175;buildMarkers(node);
+  var rl=byId('roomLabel');rl.hidden=false;rl.textContent=NODES[node].name[lang];
+}
+window.__hotelLabel=function(){if(P.node&&byId('roomLabel'))byId('roomLabel').textContent=NODES[P.node].name[lang];};
+function goNode(node){
+  if(P.busy)return;P.busy=true;
+  byId('panoFade').classList.add('on');
+  var dir=dirVec(P.lon,P.lat),t0=performance.now();
+  (function dolly(){
+    var k=Math.min(1,(performance.now()-t0)/320);
+    if(P.cam)P.cam.position.copy(dir.clone().multiplyScalar(k*16));
+    if(k<1){requestAnimationFrame(dolly);}
+    else{setNode(node);if(P.cam)P.cam.position.set(0,0,0);setTimeout(function(){byId('panoFade').classList.remove('on');P.busy=false;},260);}
+  })();
+}
+function pickMarker(e){
+  if(!RC||!P.cam)return null;var cv=byId('pano'),rect=cv.getBoundingClientRect();
+  var m=new window.THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
+  RC.setFromCamera(m,P.cam);var hit=RC.intersectObjects(P.markers);return hit.length?hit[0].object:null;
+}
+function hoverTour(e){
+  var mk=pickMarker(e),cv=byId('pano');
+  if(mk){cv.style.cursor='pointer';byId('thint').innerHTML='<b>'+mk.userData.label[lang]+'</b>';}
+  else{cv.style.cursor='grab';byId('thint').innerHTML=(lang==='lv'?'Velc · <b>360°</b> · klikšķini bultas, lai ietu cauri':'Drag · <b>360°</b> · click arrows to walk through');}
+}
+function clickTour(e){var mk=pickMarker(e);if(mk)goNode(mk.userData.to);}
+function startPano(){
+  byId('ts').classList.add('hide');byId('thint').hidden=false;
+  if(P.init){P.on=true;return;}
+  if(!window.THREE){return;}
+  var T=window.THREE,cv=byId('pano');
+  P.rn=new T.WebGLRenderer({canvas:cv,antialias:true});P.rn.setPixelRatio(Math.min(2,devicePixelRatio||1));
+  P.sc=new T.Scene();P.cam=new T.PerspectiveCamera(72,1,.1,100);
+  var geo=new T.SphereGeometry(50,60,40);geo.scale(-1,1,1);
+  P.mesh=new T.Mesh(geo,new T.MeshBasicMaterial({color:0x101614}));P.sc.add(P.mesh);
+  function rz(){var w=cv.clientWidth,h=cv.clientHeight;P.rn.setSize(w,h,false);P.cam.aspect=w/h;P.cam.updateProjectionMatrix();}
+  rz();addEventListener('resize',rz);
+  cv.addEventListener('pointerdown',function(e){P.drag=true;P.moved=0;P.px=e.clientX;P.py=e.clientY;P.v=0;});
+  addEventListener('pointerup',function(e){if(P.drag&&P.moved<6)clickTour(e);P.drag=false;});
+  cv.addEventListener('pointermove',function(e){
+    if(P.drag){var dx=e.clientX-P.px,dy=e.clientY-P.py;P.moved+=Math.abs(dx)+Math.abs(dy);P.lon-=dx*0.12;P.lat=Math.max(-78,Math.min(78,P.lat+dy*0.12));P.v=dx*0.12;P.px=e.clientX;P.py=e.clientY;}
+    else hoverTour(e);
+  });
+  setNode('lounge');
+  P.init=true;P.on=true;
+  (function loop(){
+    requestAnimationFrame(loop);if(!P.on)return;
+    if(!P.drag&&!P.busy&&Math.abs(P.v)>0.02){P.lon-=P.v;P.v*=0.92;}
+    var d=dirVec(P.lon,P.lat).multiplyScalar(50);P.cam.lookAt(d.x,d.y,d.z);
+    var s=1+Math.sin(performance.now()*0.004)*0.14;
+    for(var i=0;i<P.markers.length;i++)P.markers[i].scale.set(7*s,7*s,1);
+    P.rn.render(P.sc,P.cam);
+  })();
+}
+byId('enter').onclick=startPano;
+
+// ---------- assistant ----------
+function toggleAsst(){byId('asst').classList.toggle('open');}
+window.toggleAsst=toggleAsst;
+function aiSay(txt,who){var m=document.createElement('div');m.className='msg '+who;m.textContent=txt;byId('aiLog').appendChild(m);byId('aiLog').scrollTop=9999;}
+function aiAnswer(q){
+  aiSay(q,'u');
+  var a=I[lang].aiA,key='def',s=q.toLowerCase();
+  if(/brokast|breakfast/.test(s))key='break';
+  else if(/sun|dzīvniek|pet/.test(s))key='pet';
+  else if(/check|ierašan|izbrauk/.test(s))key='checkin';
+  else if(/spa|saun|basein|pool/.test(s))key='spa';
+  else if(/atcel|cancel/.test(s))key='cancel';
+  setTimeout(function(){aiSay(a[key],'a');},350);
+}
+function buildAiQs(){
+  var q=byId('aiQs');q.innerHTML='';byId('aiLog').innerHTML='';
+  aiSay(lang==='lv'?'Sveiki! Kā varu palīdzēt? (demo)':'Hi! How can I help? (demo)','a');
+  I[lang].aiQ.forEach(function(x){var b=document.createElement('button');b.textContent=x;b.onclick=function(){aiAnswer(x);};q.appendChild(b);});
+}
+
+// ---------- booking ----------
+function fillBookRooms(){
+  var s=byId('bkRoom');var cur=s.value;s.innerHTML='';
+  ROOMS.forEach(function(r){s.add(new Option(r.name[lang]+' — '+r.price+' €',r.id));});
+  if(cur)s.value=cur;
+}
+function nights(){var i=byId('bkIn').value,o=byId('bkOut').value;if(!i||!o)return 1;var d=(new Date(o)-new Date(i))/864e5;return d>0?d:1;}
+function updateTotal(){
+  var r=byRoomId(byId('bkRoom').value)||ROOMS[0],n=nights();
+  var tot=r.price*n+(byId('upBreak').checked?15*n:0)+(byId('upSpa').checked?30:0);
+  byId('bkTotal').textContent=tot+' € ('+n+(lang==='lv'?' naktis':' nights')+')';
+}
+window.openBooking=function(roomId,num){
+  if(roomId&&typeof roomId==='string')byId('bkRoom').value=roomId;
+  // default dates
+  if(!byId('bkIn').value){var d=new Date(Date.now()+864e5);byId('bkIn').value=d.toISOString().slice(0,10);var d2=new Date(Date.now()+3*864e5);byId('bkOut').value=d2.toISOString().slice(0,10);}
+  if(byId('bbIn').value)byId('bkIn').value=byId('bbIn').value;
+  if(byId('bbOut').value)byId('bkOut').value=byId('bbOut').value;
+  byId('bkMsg').textContent='';updateTotal();byId('modal').classList.add('open');
+};
+window.closeBooking=function(){byId('modal').classList.remove('open');};
+['bkRoom','bkIn','bkOut','upBreak','upSpa'].forEach(function(id){byId(id).addEventListener('change',updateTotal);});
+byId('bkDo').onclick=function(){
+  var r=byRoomId(byId('bkRoom').value)||ROOMS[0];
+  byId('bkMsg').textContent=(lang==='lv'
+    ?'✓ Simulēta rezervācija: '+r.name.lv+' · '+byId('bkTotal').textContent+'. Maksājums NAV veikts.'
+    :'✓ Simulated booking: '+r.name.en+' · '+byId('bkTotal').textContent+'. NO payment taken.');
+};
+
+// ---------- reveals + nav ----------
+var nav=byId('nav');function sc(){nav.classList.toggle('solid',scrollY>40);}sc();addEventListener('scroll',sc,{passive:true});
+function initReveals(){
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if(reduce||!window.gsap){els.forEach(function(e){e.classList.add('in');});return;}
+  gsap.registerPlugin(ScrollTrigger);
+  document.querySelectorAll('.lead,.sub,.eyebrow,.scard,.room').forEach(function(el){el.classList.add('reveal');gsap.to(el,{scrollTrigger:{trigger:el,start:'top 92%'},onStart:function(){el.classList.add('in');}});});
+}
+
+// init
+setLang('lv');buildFloorCtl();drawPlan();fillBookRooms();buildAiQs();initReveals();
+})();
+</script>
+</body>
+</html>
