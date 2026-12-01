@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRILLIAN — Interactive web experiences that sell</title>
+<meta name="description" content="TRILLIAN builds interactive web experiences for hotels, property developers, venues and studios: walkable 360° tours, apartment selectors and 3D seat maps that turn visitors into bookings and buyers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e0f13; --panel:#15171d; --panel2:#1b1e26; --line:#2a2e3a;
+    --ink:#f4f1ea; --muted:#a7adbb; --gold:#d8b26a; --gold2:#e8c987;
+    --accent:#6ea8fe; --radius:18px; --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.1;margin:0}
+  .muted{color:var(--muted)}
+  .gold{color:var(--gold)}
+  /* header */
+  header{position:sticky;top:0;z-index:30;background:rgba(14,15,19,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{font-family:Fraunces,serif;font-size:22px;letter-spacing:.14em;font-weight:600}
+  .brand small{display:block;font-family:Inter;font-size:9px;letter-spacing:.34em;color:var(--muted);margin-top:2px}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{color:var(--muted);font-size:14px;font-weight:500}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;border:1px solid transparent;transition:.2s}
+  .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#201a0c}
+  .btn-gold:hover{transform:translateY(-1px);box-shadow:0 10px 30px -10px rgba(216,178,106,.5)}
+  .btn-ghost{border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .lang{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:3px}
+  .lang button{background:none;border:0;color:var(--muted);font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer;letter-spacing:.05em}
+  .lang button.on{background:var(--gold);color:#201a0c}
+  /* hero */
+  .hero{padding:84px 0 60px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:620px;height:620px;background:radial-gradient(circle at 70% 30%,rgba(216,178,106,.16),transparent 60%);pointer-events:none}
+  .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:18px}
+  .hero h1{font-size:clamp(34px,6vw,62px);max-width:14ch}
+  .hero p.lead{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:52ch;margin:22px 0 30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .trust{margin-top:34px;display:flex;gap:26px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+  .trust b{color:var(--ink)}
+  /* sections */
+  section{padding:58px 0}
+  .sec-head{max-width:60ch;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(26px,4vw,40px)}
+  .sec-head p{color:var(--muted);margin-top:12px;font-size:17px}
+  .grid{display:grid;gap:18px}
+  .cards4{grid-template-columns:repeat(4,1fr)}
+  .cards3{grid-template-columns:repeat(3,1fr)}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+  .card h3{font-size:21px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14.5px;flex:1}
+  .card .ico{width:44px;height:44px;border-radius:12px;background:rgba(216,178,106,.12);border:1px solid rgba(216,178,106,.3);display:grid;place-items:center;margin-bottom:16px;font-size:22px}
+  .card a.demo{margin-top:16px;font-size:13px;font-weight:600;color:var(--gold);align-self:flex-start}
+  .card a.demo:hover{text-decoration:underline}
+  /* pricing */
+  #pricing{background:linear-gradient(180deg,#0e0f13,#101217)}
+  .price{position:relative;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .price.feat{border-color:var(--gold);box-shadow:0 20px 60px -30px rgba(216,178,106,.5)}
+  .price .tag{position:absolute;top:-12px;right:22px;background:var(--gold);color:#201a0c;font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 12px;border-radius:999px;text-transform:uppercase}
+  .price h3{font-size:22px}
+  .price .amt{font-family:Fraunces,serif;font-size:42px;margin:12px 0 4px}
+  .price .amt small{font-size:15px;color:var(--muted);font-family:Inter;font-weight:500}
+  .price .desc{color:var(--muted);font-size:14px;min-height:40px}
+  .price ul{list-style:none;padding:0;margin:18px 0 22px}
+  .price li{padding:8px 0 8px 26px;position:relative;font-size:14.5px;border-top:1px solid var(--line)}
+  .price li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+  .price .btn{width:100%;text-align:center}
+  .note{color:var(--muted);font-size:13.5px;margin-top:20px;text-align:center}
+  /* steps */
+  .steps{counter-reset:s}
+  .step{display:flex;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+  .step .n{counter-increment:s;min-width:42px;height:42px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:Fraunces,serif;font-size:18px}
+  .step .n:before{content:counter(s)}
+  .step h3{font-size:18px;margin-bottom:4px}
+  .step p{color:var(--muted);font-size:14.5px;margin:0}
+  /* contact */
+  #contact{background:radial-gradient(circle at 50% 0%,rgba(216,178,106,.1),transparent 55%)}
+  .contact-box{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:24px;padding:46px 34px;text-align:center}
+  .contact-box h2{font-size:clamp(28px,4.5vw,44px)}
+  .contact-box p{color:var(--muted);max-width:50ch;margin:14px auto 26px;font-size:17px}
+  .mail{font-family:Fraunces,serif;font-size:clamp(20px,3vw,28px);color:var(--gold);display:inline-block;margin-top:8px;border-bottom:1px solid rgba(216,178,106,.4)}
+  .contact-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .disc{font-size:12px;color:#6b7080;max-width:70ch;margin-top:10px}
+  @media(max-width:900px){.cards4{grid-template-columns:repeat(2,1fr)}.cards3{grid-template-columns:1fr}.nav-links a:not(.btn){display:none}}
+  @media(max-width:560px){.cards4{grid-template-columns:1fr}}
+  [data-lv]{display:none}
+  html[lang="lv"] [data-en]{display:none}
+  html[lang="lv"] [data-lv]{display:revert}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">TRILLIAN<small>INTERACTIVE STUDIO</small></div>
+    <nav class="nav-links">
+      <a href="#work" data-en>Work</a><a href="#work" data-lv>Darbi</a>
+      <a href="#pricing" data-en>Pricing</a><a href="#pricing" data-lv>Cenas</a>
+      <a href="#how" data-en>How it works</a><a href="#how" data-lv>Kā tas notiek</a>
+      <div class="lang"><button id="lang-en" class="on" onclick="setLang('en')">EN</button><button id="lang-lv" onclick="setLang('lv')">LV</button></div>
+      <a href="#contact" class="btn btn-gold" data-en>Book a call</a><a href="#contact" class="btn btn-gold" data-lv>Pieteikt zvanu</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow" data-en>Interactive web experiences</div><div class="eyebrow" data-lv>Interaktīvas web pieredzes</div>
+    <h1 data-en>Turn website visitors into bookings and buyers.</h1>
+    <h1 data-lv>Pārvērtiet lapas apmeklētājus par rezervācijām un pircējiem.</h1>
+    <p class="lead" data-en>We build walkable 360° tours, interactive apartment selectors and 3D seat maps — so your guest or buyer can explore and decide before they ever contact you. Works on mobile. Fixed price.</p>
+    <p class="lead" data-lv>Veidojam staigājamas 360° tūres, interaktīvus dzīvokļu izvēles rīkus un 3D sēdvietu plānus — lai viesis vai pircējs var izpētīt un izlemt vēl pirms sazinās ar jums. Strādā telefonā. Fiksēta cena.</p>
+    <div class="hero-cta">
+      <a href="#pricing" class="btn btn-gold" data-en>See pricing</a><a href="#pricing" class="btn btn-gold" data-lv>Skatīt cenas</a>
+      <a href="#work" class="btn btn-ghost" data-en>View live demos</a><a href="#work" class="btn btn-ghost" data-lv>Dzīvie demo</a>
+    </div>
+    <div class="trust">
+      <span data-en><b>1 week</b> pilot delivery</span><span data-lv><b>1 nedēļa</b> pilota piegāde</span>
+      <span data-en><b>Mobile-ready</b> every build</span><span data-lv><b>Mobilajām</b> gatavs ikviens</span>
+      <span data-en><b>Fixed price</b>, no surprises</span><span data-lv><b>Fiksēta cena</b>, bez pārsteigumiem</span>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-en>What we build</h2><h2 data-lv>Ko mēs veidojam</h2>
+      <p data-en>Four ready-to-sell experiences. Each card links to a live, working demo (illustrative — not an official product of any company).</p>
+      <p data-lv>Četras pārdošanai gatavas pieredzes. Katra karte ved uz dzīvu, strādājošu demo (ilustratīvs — nav neviena uzņēmuma oficiāls produkts).</p>
+    </div>
+    <div class="grid cards4">
+      <div class="card">
+        <div class="ico">🏨</div>
+        <h3 data-en>Walkable hotel tour</h3><h3 data-lv>Staigājama viesnīcas tūre</h3>
+        <p data-en>Guests move room to room, step onto the balcony and see the space before booking. Lifts direct bookings.</p>
+        <p data-lv>Viesi pārvietojas no telpas uz telpu, iziet uz balkona un redz numuru pirms rezervācijas. Vairāk tiešo rezervāciju.</p>
+        <a class="demo" href="./hotel.html" target="_blank" data-en>Open demo →</a><a class="demo" href="./hotel.html" target="_blank" data-lv>Atvērt demo →</a>
+      </div>
+      <div class="card">
+        <div class="ico">🏢</div>
+        <h3 data-en>Apartment selector</h3><h3 data-lv>Dzīvokļu izvēle</h3>
+        <p data-en>Buyer picks building → floor → apartment, sees availability and layout, and walks a show apartment in 360°.</p>
+        <p data-lv>Pircējs izvēlas korpusu → stāvu → dzīvokli, redz pieejamību un plānojumu un apstaigā parauga dzīvokli 360°.</p>
+        <a class="demo" href="./aura.html" target="_blank" data-en>Open demo →</a><a class="demo" href="./aura.html" target="_blank" data-lv>Atvērt demo →</a>
+      </div>
+      <div class="card">
+        <div class="ico">🎫</div>
+        <h3 data-en>3D seat map</h3><h3 data-lv>3D sēdvietu plāns</h3>
+        <p data-en>Visitors pick sector → row → seat, see the view from that seat and the price tier before buying a ticket.</p>
+        <p data-lv>Apmeklētāji izvēlas sektoru → rindu → vietu, redz skatu no tās vietas un cenu līmeni pirms biļetes pirkuma.</p>
+        <a class="demo" href="./arena.html" target="_blank" data-en>Open demo →</a><a class="demo" href="./arena.html" target="_blank" data-lv>Atvērt demo →</a>
+      </div>
+      <div class="card">
+        <div class="ico">📐</div>
+        <h3 data-en>Studio & architecture site</h3><h3 data-lv>Studijas / arhitektu lapa</h3>
+        <p data-en>Cinematic project gallery, interactive visualisations and 360° tours of finished spaces. Premium presentation.</p>
+        <p data-lv>Kinematogrāfiska projektu galerija, interaktīvas vizualizācijas un 360° tūres gatavajās telpās. Premium prezentācija.</p>
+        <a class="demo" href="./forma.html" target="_blank" data-en>Open demo →</a><a class="demo" href="./forma.html" target="_blank" data-lv>Atvērt demo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-en>Simple, fixed pricing</h2><h2 data-lv>Vienkāršas, fiksētas cenas</h2>
+      <p data-en>Start small with a pilot, scale when it works. No hourly surprises.</p>
+      <p data-lv>Sākam ar nelielu pilotu, mērogojam, kad tas strādā. Nekādu stundu pārsteigumu.</p>
+    </div>
+    <div class="grid cards3">
+      <div class="price">
+        <h3 data-en>Pilot</h3><h3 data-lv>Pilots</h3>
+        <div class="amt">€390</div>
+        <div class="desc" data-en>One interactive module to prove it on your real content.</div>
+        <div class="desc" data-lv>Viens interaktīvs modulis, lai pierādītu to uz jūsu reālā satura.</div>
+        <ul>
+          <li data-en>One room type, one building or one hall</li><li data-lv>Viena numuru kategorija, viens korpuss vai viena zāle</li>
+          <li data-en>Your photos, mobile-ready</li><li data-lv>Jūsu foto, gatavs telefonam</li>
+          <li data-en>Delivered in ~1 week</li><li data-lv>Piegāde ~1 nedēļā</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost" data-en>Start a pilot</a><a href="#contact" class="btn btn-ghost" data-lv>Sākt pilotu</a>
+      </div>
+      <div class="price feat">
+        <span class="tag" data-en>Most popular</span><span class="tag" data-lv>Populārākais</span>
+        <h3 data-en>Standard</h3><h3 data-lv>Standarts</h3>
+        <div class="amt">€1,500</div>
+        <div class="desc" data-en>A full interactive experience for one property or venue.</div>
+        <div class="desc" data-lv>Pilna interaktīva pieredze vienam īpašumam vai vietai.</div>
+        <ul>
+          <li data-en>Full tour / selector / seat map</li><li data-lv>Pilna tūre / izvēle / sēdvietu plāns</li>
+          <li data-en>Up to 6 rooms / floors / sectors</li><li data-lv>Līdz 6 telpām / stāviem / sektoriem</li>
+          <li data-en>Booking / enquiry flow included</li><li data-lv>Rezervācijas / pieprasījuma plūsma iekļauta</li>
+          <li data-en>2 rounds of revisions</li><li data-lv>2 labojumu kārtas</li>
+        </ul>
+        <a href="#contact" class="btn btn-gold" data-en>Get started</a><a href="#contact" class="btn btn-gold" data-lv>Sākt</a>
+      </div>
+      <div class="price">
+        <h3 data-en>Premium</h3><h3 data-lv>Premium</h3>
+        <div class="amt">€3,900</div>
+        <div class="desc" data-en>A complete premium site plus the full interactive experience.</div>
+        <div class="desc" data-lv>Pilna premium mājaslapa plus pilna interaktīvā pieredze.</div>
+        <ul>
+          <li data-en>Premium multi-page website</li><li data-lv>Premium daudzlapu mājaslapa</li>
+          <li data-en>Interactive module + 360° tours</li><li data-lv>Interaktīvs modulis + 360° tūres</li>
+          <li data-en>Your branding, animations, EN/LV</li><li data-lv>Jūsu zīmols, animācijas, EN/LV</li>
+          <li data-en>Priority delivery & support</li><li data-lv>Prioritāra piegāde un atbalsts</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost" data-en>Talk to us</a><a href="#contact" class="btn btn-ghost" data-lv>Runāsim</a>
+      </div>
+    </div>
+    <p class="note" data-en>Need AI automation too (lead routing, email workflows, integrations)? We build that — ask for a quote.</p>
+    <p class="note" data-lv>Vajag arī AI automatizāciju (līderu maršrutēšana, e-pasta plūsmas, integrācijas)? Mēs to veidojam — pajautājiet cenu.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-en>How it works</h2><h2 data-lv>Kā tas notiek</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div><h3 data-en>You send your content</h3><h3 data-lv>Jūs atsūtāt saturu</h3><p data-en>Photos, floor plans or a hall layout — whatever you have. We advise on what works best.</p><p data-lv>Foto, plānus vai zāles izkārtojumu — ko vien jums ir. Mēs iesakām, kas der vislabāk.</p></div></div>
+      <div class="step"><div class="n"></div><div><h3 data-en>We build the experience</h3><h3 data-lv>Mēs izveidojam pieredzi</h3><p data-en>A working interactive module on a private preview link, ready for your review in about a week.</p><p data-lv>Strādājošs interaktīvs modulis privātā priekšskatījuma saitē, gatavs pārskatei apmēram nedēļā.</p></div></div>
+      <div class="step"><div class="n"></div><div><h3 data-en>You launch</h3><h3 data-lv>Jūs palaižat</h3><p data-en>We hand over the files or embed it in your site. It runs on desktop and mobile.</p><p data-lv>Nododam failus vai iegultu jūsu lapā. Tas strādā uz datora un telefona.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2 data-en>Let's build something people remember.</h2><h2 data-lv>Izveidosim ko tādu, ko cilvēki atceras.</h2>
+      <p data-en>Tell us about your property, venue or project and we'll reply with ideas and a fixed price — usually within a day.</p>
+      <p data-lv>Pastāstiet par savu īpašumu, vietu vai projektu, un mēs atbildēsim ar idejām un fiksētu cenu — parasti vienas dienas laikā.</p>
+      <div class="contact-cta">
+        <a class="btn btn-gold" data-en href="mailto:trillianautomation@gmail.com?subject=TRILLIAN%20-%20interactive%20experience%20enquiry&body=Hi%20TRILLIAN%2C%0A%0AWe%20are%20_____%20(hotel%20%2F%20developer%20%2F%20venue%20%2F%20studio).%0AWe'd%20like%3A%20_____%20(walkable%20tour%20%2F%20apartment%20selector%20%2F%203D%20seat%20map%20%2F%20premium%20site).%0A%0AOur%20website%3A%20_____%0A%0AThanks!">Email us</a>
+        <a class="btn btn-gold" data-lv href="mailto:trillianautomation@gmail.com?subject=TRILLIAN%20-%20piepras%C4%ABjums&body=Sveiki%20TRILLIAN%2C%0A%0AM%C4%93s%20esam%20_____%20(viesn%C4%ABca%20%2F%20att%C4%ABst%C4%ABt%C4%81js%20%2F%20vieta%20%2F%20studija).%0AGrib%C4%93tu%3A%20_____%20(staig%C4%81jama%20t%C5%ABre%20%2F%20dz%C4%ABvok%C4%BCu%20izv%C4%93le%20%2F%203D%20s%C4%93dvietas%20%2F%20premium%20lapa).%0A%0AM%C5%ABsu%20lapa%3A%20_____%0A%0APaldies!">Rakstīt mums</a>
+      </div>
+      <div style="margin-top:22px"><a class="mail" href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand" style="font-size:18px">TRILLIAN</div>
+      <div><a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></div>
+    </div>
+    <p class="disc" data-en>All demos on this site are illustrative concepts to show what is possible. They are not official products of, and are not affiliated with, any named company. We use only licensed or original materials and never publish real prices, availability or confidential information without the client's permission.</p>
+    <p class="disc" data-lv>Visi demo šajā lapā ir ilustratīvi koncepti, kas rāda, kas ir iespējams. Tie nav neviena nosaukta uzņēmuma oficiāli produkti un nav ar tiem saistīti. Izmantojam tikai licencētus vai oriģinālus materiālus un nekad nepublicējam reālas cenas, pieejamību vai konfidenciālu informāciju bez klienta atļaujas.</p>
+  </div>
+</footer>
+
+<script>
+  function setLang(l){
+    document.documentElement.lang=l;
+    document.getElementById('lang-en').classList.toggle('on',l==='en');
+    document.getElementById('lang-lv').classList.toggle('on',l==='lv');
+    try{localStorage.setItem('trillian_lang',l)}catch(e){}
+  }
+  try{var s=localStorage.getItem('trillian_lang');if(s==='lv')setLang('lv')}catch(e){}
+</script>
+</body>
+</html>
