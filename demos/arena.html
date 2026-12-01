@@ -118,7 +118,7 @@ output{display:block;margin-top:12px;min-height:1.4em;font-size:.85rem;color:var
       <div class="vis" id="vis"></div>
       <div class="btns">
         <button class="primary" id="eye">View from seat</button>
-        <button id="look360">360° look around</button>
+        <button id="look360">Reference photo</button>
         <button id="compare">Add to compare</button>
         <button class="gold" id="add">Add to cart</button>
       </div>
@@ -138,8 +138,9 @@ output{display:block;margin-top:12px;min-height:1.4em;font-size:.85rem;color:var
   <b>Disclaimer:</b> this is an original TRILLIAN demo with a fictional arena and synthetic data.
   It is <b>not</b> an official product of Xiaomi Arena or any ticket seller. Seat views, prices and
   availability are illustrative. Real ticket sales require authorised arena 3D/CAD data and a ticket
-  seller API under a partnership agreement. The "view from seat" images are licensed representative
-  photos (Unsplash), not photos of the exact seat.
+  seller API under a partnership agreement. "View from seat" places you inside one consistent 3D model
+  of an illustrative arena so you can look around from your seat; the optional "Reference photo" is a
+  licensed representative image (Unsplash), not the exact seat.
 </div>
 
 <div class="co" id="co">
@@ -246,6 +247,26 @@ for(var s=0;s<SECTORS;s++)for(var r=0;r<ROWS;r++)for(var n=0;n<SEATS;n++){
 }
 padMesh.instanceColor.needsUpdate=true; backMesh.instanceColor.needsUpdate=true;
 scene.add(padMesh,backMesh);
+
+// ---- crowd (spectators) — shown in the seat/360 view so the arena feels real & alive ----
+var crowdGroup=new T.Group(); crowdGroup.visible=false; scene.add(crowdGroup);
+(function(){
+  var bodyG=new T.CylinderGeometry(0.17,0.23,0.52,6); bodyG.translate(0,0.26,0.02);
+  var headG=new T.SphereGeometry(0.12,8,6); headG.translate(0,0.64,0.02);
+  var cb=new T.InstancedMesh(bodyG,new T.MeshStandardMaterial({roughness:0.92}),N);
+  var ch=new T.InstancedMesh(headG,new T.MeshStandardMaterial({roughness:0.8}),N);
+  cb.instanceColor=new T.InstancedBufferAttribute(new Float32Array(N*3),3);
+  ch.instanceColor=new T.InstancedBufferAttribute(new Float32Array(N*3),3);
+  var shirt=[0x9aa7b4,0x6f7d8c,0xb05a4a,0x4a6b8a,0xcdb892,0x7a8a5c,0x8a6d9a,0xc77b5a,0x5a8a82,0xbfc6cd];
+  var skin=[0xdfb089,0xc98f66,0xa8734e,0xeac3a3];
+  var mm=new T.Matrix4(),qq=new T.Quaternion(),ee=new T.Euler(),sv=new T.Vector3(1,1,1),cc=new T.Color();
+  for(var i=0;i<N;i++){var d=seatData[i];var p=d.p.clone();p.y+=0.1;ee.set(0,d.yaw,0);qq.setFromEuler(ee);mm.compose(p,qq,sv);
+    cb.setMatrixAt(i,mm);ch.setMatrixAt(i,mm);
+    cc.setHex(shirt[(i*7+d.r)%shirt.length]);cb.setColorAt(i,cc);
+    cc.setHex(skin[(i*3)%skin.length]);ch.setColorAt(i,cc);}
+  cb.instanceColor.needsUpdate=true;ch.instanceColor.needsUpdate=true;
+  crowdGroup.add(cb,ch);
+})();
 
 // decorative upper tier (non-interactive crowd suggestion)
 (function(){
@@ -404,6 +425,7 @@ function applySeat(){
   camera.lookAt(seatEye.x+dir.x, seatEye.y+dir.y, seatEye.z+dir.z);
 }
 function flyToSeat(sd){
+  crowdGroup.visible=true;
   var eye=sd.p.clone(); eye.y+=1.15;
   var tgt=(mode==='concert')?new T.Vector3(0,4,-11):new T.Vector3(0,1.5,0);
   var dir=tgt.clone().sub(eye); seatYaw=Math.atan2(dir.x,dir.z); seatPitch=Math.atan2(dir.y,Math.hypot(dir.x,dir.z));
@@ -413,6 +435,7 @@ function flyToSeat(sd){
   byId('backOverview').style.display='block';
 }
 function toOverview(){
+  crowdGroup.visible=false;
   anim={t:0,from:camera.position.clone(),to:null,look0:null,look1:null,after:'orbit'};
   camMode='transition';
   byId('backOverview').style.display='none';
@@ -506,8 +529,8 @@ fill('sector',LETTERS.map(function(l,i){return 'Sector '+l+(i%4===1?' · VIP':''
 fill('row',[1,2,3,4,5,6]); fill('seat',[1,2,3,4,5,6,7,8]);
 ['sector','row','seat'].forEach(function(id){byId(id).onchange=function(){select(+byId('sector').value,+byId('row').value,+byId('seat').value);};});
 
-byId('eye').onclick=function(){if(!selected){flash('Pick a seat first.');return;}viewPhoto(selected.s,selected.r,selected.n);};
-byId('look360').onclick=function(){if(!selected){flash('Pick a seat first.');return;}hidePhoto();flyToSeat(seatData[idx(selected.s,selected.r,selected.n)]);};
+byId('eye').onclick=function(){if(!selected){flash('Pick a seat first.');return;}hidePhoto();flyToSeat(seatData[idx(selected.s,selected.r,selected.n)]);};
+byId('look360').onclick=function(){if(!selected){flash('Pick a seat first.');return;}viewPhoto(selected.s,selected.r,selected.n);};
 byId('backOverview').onclick=function(){hidePhoto();toOverview();};
 byId('compare').onclick=function(){if(!selected)return;addCart(selected,true);};
 byId('add').onclick=function(){if(!selected)return;addCart(selected,false);};
@@ -531,7 +554,7 @@ function renderCart(){
     el.appendChild(row);
   });
   el.querySelectorAll('.x').forEach(function(b){b.onclick=function(){cart.splice(+b.dataset.x,1);renderCart();recolorAll();};});
-  el.querySelectorAll('.go').forEach(function(b){b.onclick=function(){var it=cart[+b.dataset.k];select(it.s,it.r,it.n);viewPhoto(it.s,it.r,it.n);};});
+  el.querySelectorAll('.go').forEach(function(b){b.onclick=function(){var it=cart[+b.dataset.k];select(it.s,it.r,it.n);hidePhoto();flyToSeat(seatData[idx(it.s,it.r,it.n)]);};});
   var total=cart.reduce(function(a,b){return a+b.price;},0);
   byId('total').textContent=total+' €';byId('totalRow').hidden=false;byId('cartBtns').hidden=false;
 }
