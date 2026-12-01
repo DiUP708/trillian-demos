@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nordic Smile · AI assistant + lead automation · TRILLIAN</title>
+<meta name="description" content="A website AI assistant that answers instantly, captures the lead and triggers an auto-reply + team notification. Illustrative original concept by TRILLIAN.">
+<style>
+  :root{
+    --bg:#0f1418; --card:#161d23; --line:#263039; --ink:#eaf1f4; --mut:#93a2ad;
+    --acc:#36c8a3; --acc2:#5fe0bf; --warm:#f0b429;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg); color:var(--ink);
+    font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .top{display:flex; align-items:center; justify-content:space-between; padding:16px 22px;
+    border-bottom:1px solid var(--line)}
+  .top .b{font-weight:700; letter-spacing:.02em}
+  .top .b i{color:var(--acc); font-style:normal}
+  .top .credit{font-size:12px; color:var(--mut); border:1px solid var(--line); padding:7px 12px;
+    border-radius:999px; text-decoration:none}
+  .hero{max-width:1040px; margin:0 auto; padding:54px 22px 30px}
+  .hero .kick{font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--acc)}
+  .hero h1{font-size:clamp(28px,5vw,46px); line-height:1.08; margin:14px 0 0; letter-spacing:-.01em}
+  .hero p{color:var(--mut); max-width:52ch; font-size:17px}
+  .row{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px}
+  .pill{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px;
+    font-size:14px; color:var(--mut)}
+  .pill b{color:var(--ink)}
+  .explain{max-width:1040px; margin:10px auto 90px; padding:0 22px; display:grid;
+    grid-template-columns:repeat(3,1fr); gap:16px}
+  .step{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px}
+  .step .n{width:28px;height:28px;border-radius:8px;background:#13241f;color:var(--acc2);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  .step h3{margin:12px 0 6px; font-size:16px}
+  .step p{margin:0; color:var(--mut); font-size:14px}
+  .disc{max-width:1040px; margin:0 auto 70px; padding:0 22px; color:var(--mut); font-size:12px}
+  @media(max-width:720px){ .explain{grid-template-columns:1fr} }
+
+  /* ---- assistant widget ---- */
+  .fab{position:fixed; right:20px; bottom:20px; z-index:40; display:flex; align-items:center; gap:10px;
+    background:linear-gradient(180deg,var(--acc2),var(--acc)); color:#06130f; border:0; cursor:pointer;
+    padding:13px 18px; border-radius:999px; font-weight:600; font-size:15px;
+    box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .fab .dot{width:9px;height:9px;border-radius:50%;background:#06130f;box-shadow:0 0 0 0 rgba(6,19,15,.6);
+    animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,224,191,.7)}70%{box-shadow:0 0 0 9px rgba(95,224,191,0)}100%{box-shadow:0 0 0 0 rgba(95,224,191,0)}}
+  .panel{position:fixed; right:20px; bottom:20px; z-index:41; width:min(380px,calc(100vw - 32px));
+    height:min(560px,calc(100vh - 40px)); background:var(--card); border:1px solid var(--line);
+    border-radius:18px; box-shadow:0 24px 60px rgba(0,0,0,.5); display:none; flex-direction:column; overflow:hidden}
+  .panel.open{display:flex}
+  .phead{display:flex; align-items:center; gap:11px; padding:14px 16px; border-bottom:1px solid var(--line);
+    background:#12191f}
+  .phead .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg,var(--acc2),var(--acc));
+    display:flex;align-items:center;justify-content:center;color:#06130f;font-weight:700}
+  .phead .t{flex:1}
+  .phead .t b{display:block;font-size:14px}
+  .phead .t span{font-size:12px;color:var(--acc2)}
+  .phead .x{background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer}
+  .msgs{flex:1; overflow:auto; padding:16px; display:flex; flex-direction:column; gap:10px}
+  .m{max-width:84%; padding:10px 13px; border-radius:14px; font-size:14px; line-height:1.5}
+  .m.a{background:#1c2730; border:1px solid var(--line); align-self:flex-start; border-bottom-left-radius:4px}
+  .m.u{background:linear-gradient(180deg,var(--acc2),var(--acc)); color:#06130f; align-self:flex-end;
+    border-bottom-right-radius:4px}
+  .m.sys{align-self:center; background:#13241f; color:var(--acc2); font-size:12px; border:1px solid #1f3b32;
+    border-radius:10px; text-align:center}
+  .quick{display:flex; flex-wrap:wrap; gap:7px; padding:0 16px 10px}
+  .quick button{background:#12191f; border:1px solid var(--line); color:var(--ink); border-radius:999px;
+    padding:8px 12px; font-size:13px; cursor:pointer}
+  .quick button:hover{border-color:var(--acc)}
+  .form{padding:10px 16px 14px; border-top:1px solid var(--line); display:none; gap:8px; flex-direction:column}
+  .form.open{display:flex}
+  .form input{background:#0f151a; border:1px solid var(--line); color:var(--ink); border-radius:10px;
+    padding:11px 12px; font-size:14px; width:100%}
+  .form button{background:linear-gradient(180deg,var(--acc2),var(--acc)); color:#06130f; border:0;
+    border-radius:10px; padding:11px; font-weight:600; font-size:14px; cursor:pointer}
+  .typing{align-self:flex-start; display:flex; gap:4px; padding:10px 13px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:bob 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes bob{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="b">NORDIC<i>·</i>SMILE <span style="color:var(--mut);font-weight:400;font-size:13px">dental clinic</span></div>
+  <a class="credit" href="hire.html">Assistant by TRILLIAN ↗</a>
+</div>
+
+<section class="hero">
+  <div class="kick">Sample business site</div>
+  <h1>A brighter smile,<br>booked in under a minute.</h1>
+  <p>This is a demo clinic site. The point isn't the clinic — it's the assistant in the corner. It
+     answers visitors instantly, captures the lead, and fires an auto-reply plus a team notification.</p>
+  <div class="row">
+    <div class="pill"><b>Answers 24/7</b> · no staff time</div>
+    <div class="pill"><b>Captures the lead</b> · name + contact</div>
+    <div class="pill"><b>Auto-reply + notify</b> · email / Slack</div>
+  </div>
+</section>
+
+<section class="explain">
+  <div class="step"><div class="n">1</div><h3>Visitor asks</h3><p>Prices, hours, booking — the assistant replies instantly from your own answers. Try it bottom-right.</p></div>
+  <div class="step"><div class="n">2</div><h3>Lead captured</h3><p>When there's intent, it collects a name and contact and stores the enquiry — nothing lost after hours.</p></div>
+  <div class="step"><div class="n">3</div><h3>Automation fires</h3><p>Instant auto-reply to the visitor and a notification to your team (email / Slack / CRM) via n8n or Make.</p></div>
+</section>
+
+<p class="disc">Illustrative original concept by TRILLIAN. "Nordic Smile" is fictional; no real booking,
+  email or notification is sent — the flow is simulated in your browser to show how the assistant and
+  automation behave. For a real client we connect your own answers, inbox, calendar and CRM.</p>
+
+<!-- widget -->
+<button class="fab" id="fab"><span class="dot"></span> Ask us anything</button>
+<div class="panel" id="panel" role="dialog" aria-label="Assistant">
+  <div class="phead">
+    <div class="av">N</div>
+    <div class="t"><b>Nordic Smile assistant</b><span>● online · replies instantly</span></div>
+    <button class="x" id="close" aria-label="Close">×</button>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <div class="quick" id="quick"></div>
+  <form class="form" id="form">
+    <input id="name" placeholder="Your name" autocomplete="name">
+    <input id="contact" placeholder="Email or phone" autocomplete="email">
+    <button type="submit">Send enquiry</button>
+  </form>
+</div>
+
+<script>
+(function(){
+  var panel=document.getElementById('panel'), msgs=document.getElementById('msgs'),
+      quick=document.getElementById('quick'), form=document.getElementById('form');
+  var opened=false;
+
+  var ANSWERS={
+    prices:{t:"Our check-up with a hygienist is €45. Teeth whitening starts at €180, and a consultation for implants is free. Want me to note down your details so a dentist can confirm a plan for you?",q:['Book a visit','Opening hours','Talk to a human']},
+    hours:{t:"We're open Mon–Fri 8:00–19:00 and Sat 9:00–14:00. Closed Sundays. Shall I book you a slot?",q:['Book a visit','Prices','Talk to a human']},
+    human:{t:"Of course — leave your name and a contact and a team member will call you back today. You can also reach the desk at +371 6000 0000.",q:['Book a visit','Prices']},
+    book:{t:"Great — I can set that up. Pop your name and contact below and we'll confirm your appointment by email and reminder.",q:[],form:true}
+  };
+
+  function add(cls,html){ var d=document.createElement('div'); d.className='m '+cls; d.innerHTML=html;
+    msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight; return d; }
+  function typing(cb){ var d=document.createElement('div'); d.className='typing';
+    d.innerHTML='<i></i><i></i><i></i>'; msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
+    setTimeout(function(){ d.remove(); cb(); }, 650); }
+  function setQuick(list){ quick.innerHTML='';
+    (list||[]).forEach(function(label){ var b=document.createElement('button'); b.textContent=label;
+      b.onclick=function(){ handle(label); }; quick.appendChild(b); }); }
+
+  function reply(key){
+    typing(function(){ var a=ANSWERS[key]; add('a',a.t); setQuick(a.q);
+      form.classList.toggle('open', !!a.form); }); }
+
+  function handle(label){
+    add('u',label);
+    setQuick([]);
+    var l=label.toLowerCase();
+    if(l.indexOf('price')>=0) reply('prices');
+    else if(l.indexOf('hour')>=0) reply('hours');
+    else if(l.indexOf('human')>=0||l.indexOf('talk')>=0) reply('human');
+    else if(l.indexOf('book')>=0||l.indexOf('visit')>=0||l.indexOf('appoint')>=0) reply('book');
+    else reply('prices');
+  }
+
+  function greet(){
+    if(opened) return; opened=true;
+    typing(function(){
+      add('a',"Hi! 👋 I'm the Nordic Smile assistant. I can help with prices, opening hours, or booking a visit. What do you need?");
+      setQuick(['Prices','Opening hours','Book a visit','Talk to a human']);
+    });
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('name').value.trim()||'there';
+    var c=document.getElementById('contact').value.trim();
+    if(!c){ document.getElementById('contact').focus(); return; }
+    form.classList.remove('open'); form.reset(); setQuick([]);
+    add('u',n+' · '+c);
+    typing(function(){
+      add('a',"Thanks, "+n+"! You're booked in provisionally — I've sent a confirmation to "+c+" and our team has been notified. See you soon. 🦷");
+      add('sys',"⚡ Automation fired · auto-reply sent to visitor · enquiry pushed to team (email / Slack / CRM)");
+      setQuick(['Prices','Opening hours']);
+    });
+  });
+
+  document.getElementById('fab').onclick=function(){ panel.classList.add('open');
+    document.getElementById('fab').style.display='none'; greet(); };
+  document.getElementById('close').onclick=function(){ panel.classList.remove('open');
+    document.getElementById('fab').style.display='flex'; };
+})();
+</script>
+</body>
+</html>
