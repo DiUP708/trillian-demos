@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="lv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AURELIA Aparthotel · TRILLIAN</title>
-<meta name="description" content="Premium viesnīcas digitālā pieredze — cinematic sākumlapa, numuru katalogs, 360° tūre, interaktīvs stāvu plāns, AI asistents un rezervācijas simulācija. Ilustratīva TRILLIAN demonstrācija.">
+<meta name="description" content="Premium hotel digital experience — cinematic landing, room catalog, 360° tour, interactive floor plan, AI assistant and booking simulation. Illustrative TRILLIAN demo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
@@ -179,7 +179,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <a href="#services" data-i18n="nav_svc">Pakalpojumi</a>
     </nav>
     <div class="navr">
-      <div class="lang"><button id="lv" aria-pressed="true">LV</button><button id="en" aria-pressed="false">EN</button></div>
+      <div class="lang"><button id="lv" aria-pressed="false">LV</button><button id="en" aria-pressed="true">EN</button></div>
       <button class="cta" data-i18n="nav_book" onclick="openBooking()">Rezervēt</button>
     </div>
   </div>
@@ -374,7 +374,7 @@ var I={
   aiA:{break:'Breakfast can be added for +15 € per night (demo). Not included in the base rate.',pet:'Pets are allowed in Deluxe and Suite rooms for a fee (demo info).',checkin:'Check-in from 3 PM, check-out by 12 PM (demo).',spa:'Yes — a spa with sauna and pool. Add the spa package at booking (+30 €, demo).',cancel:'Free cancellation up to 48 h before arrival (demo policy).',def:'This is a demo assistant with pre-written answers. In the real version it connects to hotel data and AI.'}
  }
 };
-var lang='lv';
+var lang='en';
 function t(k){return (I[lang][k]!==undefined)?I[lang][k]:k;}
 function setLang(l){
   lang=l;
@@ -612,7 +612,7 @@ function initReveals(){
 }
 
 // init
-setLang('lv');buildFloorCtl();drawPlan();fillBookRooms();buildAiQs();initReveals();
+setLang('en');buildFloorCtl();drawPlan();fillBookRooms();buildAiQs();initReveals();
 })();
 </script>
 </body>
