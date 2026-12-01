@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AVEL · 3D Product Configurator · TRILLIAN</title>
+<meta name="description" content="Interactive 3D product configurator by TRILLIAN — customers choose colour, material and finish and see the price update live. Illustrative original concept.">
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1d232c; --line:#2a323d;
+    --ink:#eef2f6; --mut:#9aa6b2; --acc:#c7a24a; --acc2:#e3c870;
+    --ok:#4ec08a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:
+      radial-gradient(1200px 700px at 70% -10%, #1b2230 0%, transparent 60%),
+      var(--bg);
+    color:var(--ink); font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; min-height:100%}
+  a{color:inherit}
+  nav{display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:14px 20px; border-bottom:1px solid var(--line)}
+  nav .brand{font-weight:700; letter-spacing:.14em; font-size:14px}
+  nav .brand span{color:var(--acc)}
+  nav a{font-size:13px; color:var(--mut); text-decoration:none; border:1px solid var(--line);
+    padding:7px 12px; border-radius:999px; white-space:nowrap}
+  nav a:hover{color:var(--ink); border-color:var(--acc)}
+  main{flex:1; display:grid; grid-template-columns:1.5fr .9fr; gap:0; min-height:0}
+  .stage{position:relative; min-height:420px; background:
+      radial-gradient(900px 520px at 50% 18%, #222b3a 0%, #12161d 62%, #0c0f14 100%)}
+  canvas{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab}
+  canvas:active{cursor:grabbing}
+  .stage .tag{position:absolute; left:18px; top:16px; font-size:11px; letter-spacing:.12em;
+    color:var(--mut); text-transform:uppercase}
+  .stage .hint{position:absolute; left:50%; bottom:16px; transform:translateX(-50%);
+    font-size:12px; color:var(--mut); background:rgba(10,13,18,.55); padding:6px 12px; border-radius:999px;
+    backdrop-filter:blur(4px)}
+  .stage .rot{position:absolute; right:14px; bottom:14px; display:flex; gap:8px}
+  .stage .rot button{width:40px; height:40px; border-radius:50%; border:1px solid var(--line);
+    background:rgba(20,26,34,.7); color:var(--ink); font-size:17px; cursor:pointer}
+  .stage .rot button:hover{border-color:var(--acc)}
+  .panel{background:var(--panel); border-left:1px solid var(--line); padding:22px 22px 18px;
+    overflow:auto}
+  .panel h1{margin:0; font-size:22px; letter-spacing:.01em}
+  .panel .sub{margin:.3em 0 0; color:var(--mut); font-size:13px}
+  .grp{margin-top:22px}
+  .grp>label{display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--mut); margin-bottom:9px}
+  .swatches{display:flex; flex-wrap:wrap; gap:9px}
+  .sw{width:34px; height:34px; border-radius:9px; border:2px solid transparent; cursor:pointer;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); position:relative}
+  .sw[aria-pressed="true"]{border-color:var(--acc); box-shadow:0 0 0 2px rgba(199,162,74,.25)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{padding:9px 13px; border-radius:10px; border:1px solid var(--line); background:var(--panel2);
+    color:var(--ink); font-size:13px; cursor:pointer}
+  .chip[aria-pressed="true"]{border-color:var(--acc); background:#242a20; color:var(--acc2)}
+  .chip small{display:block; color:var(--mut); font-size:11px; margin-top:2px}
+  .priceRow{margin-top:24px; padding-top:16px; border-top:1px solid var(--line);
+    display:flex; align-items:baseline; justify-content:space-between}
+  .priceRow .lbl{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--mut)}
+  .priceRow .val{font-size:28px; font-weight:700}
+  .cta{margin-top:14px; width:100%; padding:13px; border-radius:12px; border:0; cursor:pointer;
+    font-size:15px; font-weight:600; color:#1a150a; background:linear-gradient(180deg,var(--acc2),var(--acc))}
+  .cta:hover{filter:brightness(1.05)}
+  .result{margin-top:12px; font-size:13px; color:var(--ok); min-height:18px}
+  .note{color:var(--mut); font-size:11px; margin-top:16px; line-height:1.5}
+  footer{border-top:1px solid var(--line); padding:14px 20px; color:var(--mut); font-size:12px;
+    display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between}
+  footer a{color:var(--mut)}
+  @media (max-width:860px){
+    main{grid-template-columns:1fr; grid-template-rows:minmax(300px,46vh) auto}
+    .stage{min-height:300px}
+    .panel{border-left:0; border-top:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand">AVEL<span>·</span>STUDIO</div>
+  <a href="hire.html">Built by TRILLIAN ↗</a>
+</nav>
+
+<main>
+  <div class="stage">
+    <div class="tag">Live 3D · drag to orbit</div>
+    <canvas id="c" aria-label="Interactive 3D lounge chair"></canvas>
+    <div class="hint" id="hint">Drag to rotate · it turns on its own</div>
+    <div class="rot">
+      <button id="rl" aria-label="Rotate left">‹</button>
+      <button id="rr" aria-label="Rotate right">›</button>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <h1>Linnea lounge chair</h1>
+    <p class="sub">Configure it the way your customer would — live, in 3D.</p>
+
+    <div class="grp">
+      <label>Upholstery colour</label>
+      <div class="swatches" id="colors"></div>
+    </div>
+
+    <div class="grp">
+      <label>Upholstery material</label>
+      <div class="chips" id="fabrics"></div>
+    </div>
+
+    <div class="grp">
+      <label>Frame &amp; legs</label>
+      <div class="chips" id="frames"></div>
+    </div>
+
+    <div class="grp">
+      <label>Size</label>
+      <div class="chips" id="sizes"></div>
+    </div>
+
+    <div class="priceRow">
+      <span class="lbl">Your build</span>
+      <span class="val" id="price">—</span>
+    </div>
+    <button class="cta" id="review">Review configuration</button>
+    <div class="result" id="result" aria-live="polite"></div>
+
+    <p class="note">Illustrative original 3D concept by TRILLIAN. The product, prices and options are
+      fictional and no order is placed. For a real client we drop in your own product, materials and prices.</p>
+  </aside>
+</main>
+
+<footer>
+  <span>A TRILLIAN interactive experience — your product, configurable in the browser.</span>
+  <a href="index.html">Explore all demos →</a>
+</footer>
+
+<script src="vendor/three-r128.min.js"></script>
+<script>
+(function(){
+  var T=window.THREE, canvas=document.getElementById('c');
+  var fmt=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+
+  // ---- option data ----
+  var COLORS=[
+    {n:'Sand',    c:0xcdb89a}, {n:'Clay',    c:0xb06a4e},
+    {n:'Moss',    c:0x6f7d54}, {n:'Petrol',  c:0x2f5b63},
+    {n:'Plum',    c:0x6b4257}, {n:'Charcoal',c:0x3a3f45}
+  ];
+  var FABRICS=[
+    {n:'Wool',    add:0,   rough:.95, metal:0},
+    {n:'Velvet',  add:180, rough:.55, metal:.04},
+    {n:'Leather', add:540, rough:.40, metal:.06}
+  ];
+  var FRAMES=[
+    {n:'Oak',        add:0,   c:0xb98f5a, rough:.6,  metal:0},
+    {n:'Walnut',     add:90,  c:0x5a3a27, rough:.55, metal:0},
+    {n:'Black steel',add:60,  c:0x24272b, rough:.35, metal:.85},
+    {n:'Brass',      add:220, c:0xb08d3e, rough:.3,  metal:.95}
+  ];
+  var SIZES=[
+    {n:'Armchair', sub:'1 seat', add:0,   w:1.0},
+    {n:'Loveseat', sub:'2 seats',add:760, w:1.7}
+  ];
+  var BASE=1290;
+
+  var state={color:0,fabric:0,frame:0,size:0};
+
+  // ---- three.js scene ----
+  var renderer;
+  try{ renderer=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:false}); }
+  catch(e){ document.getElementById('hint').textContent='3D preview unavailable — options still work.'; }
+  var scene,camera,chair,uphMats=[],frameMats=[],legNodes=[],frameRails=[];
+  var angle=0.7, pitch=0.12, radius=5.2, auto=true, lastInteract=0;
+
+  if(renderer){
+    renderer.outputEncoding=T.sRGBEncoding;
+    renderer.toneMapping=T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.02;
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    scene=new T.Scene();
+    scene.fog=new T.Fog(0x0c0f14, 9, 20);
+    camera=new T.PerspectiveCamera(42,1,.1,100);
+
+    scene.add(new T.HemisphereLight(0xfff4e2,0x20262e,1.15));
+    var key=new T.DirectionalLight(0xffffff,2.1); key.position.set(4,7,5); scene.add(key);
+    var fill=new T.DirectionalLight(0xbcd2ff,.7); fill.position.set(-6,3,-2); scene.add(fill);
+    var rim=new T.DirectionalLight(0xffd9a0,.9); rim.position.set(-2,4,-7); scene.add(rim);
+
+    // soft floor + contact shadow
+    var floor=new T.Mesh(new T.CircleGeometry(9,48),
+      new T.MeshStandardMaterial({color:0x10141b,roughness:1,metalness:0}));
+    floor.rotation.x=-Math.PI/2; floor.position.y=0; scene.add(floor);
+    var shadowTex=makeShadow();
+    var shadow=new T.Mesh(new T.PlaneGeometry(4.6,3.4),
+      new T.MeshBasicMaterial({map:shadowTex,transparent:true,opacity:.55,depthWrite:false}));
+    shadow.rotation.x=-Math.PI/2; shadow.position.y=.01; scene.add(shadow);
+
+    buildChair();
+    applyAll();
+
+    new ResizeObserver(resize).observe(canvas);
+    resize();
+    requestAnimationFrame(loop);
+  }
+
+  function makeShadow(){
+    var cv=document.createElement('canvas'); cv.width=cv.height=128;
+    var g=cv.getContext('2d');
+    var rad=g.createRadialGradient(64,64,6,64,64,62);
+    rad.addColorStop(0,'rgba(0,0,0,.9)'); rad.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=rad; g.fillRect(0,0,128,128);
+    var tx=new T.CanvasTexture(cv); tx.needsUpdate=true; return tx;
+  }
+
+  function uphMat(){ var m=new T.MeshStandardMaterial({color:0xffffff,roughness:.9,metalness:0});
+    uphMats.push(m); return m; }
+  function frMat(){ var m=new T.MeshStandardMaterial({color:0xffffff,roughness:.5,metalness:0});
+    frameMats.push(m); return m; }
+
+  function box(w,h,d,mat,x,y,z,parent){
+    var m=new T.Mesh(new T.BoxGeometry(w,h,d,1,1,1),mat);
+    m.position.set(x,y,z); (parent||chair).add(m); return m;
+  }
+  function cyl(rt,rb,h,mat,x,y,z,parent){
+    var m=new T.Mesh(new T.CylinderGeometry(rt,rb,h,22),mat);
+    m.position.set(x,y,z); (parent||chair).add(m); return m;
+  }
+
+  function buildChair(){
+    chair=new T.Group(); scene.add(chair);
+    var up=uphMat();          // upholstery (shared material)
+    var piping=uphMat();      // slightly different piece reuses colour
+    var fr=frMat();           // frame/legs
+
+    // seat base cushion
+    box(2.0,.30,1.7, up, 0,.86,0);
+    box(2.02,.10,1.72, piping, 0,1.0,0);           // top pad
+    // back cushion (reclined)
+    var back=box(2.0,1.15,.30, up, 0,1.55,-.72);
+    back.rotation.x=-0.14;
+    var backPad=box(1.9,1.0,.12, piping, 0,1.6,-.57); backPad.rotation.x=-0.14;
+    // arms
+    for(var s=-1;s<=1;s+=2){
+      box(.26,.52,1.6, up, s*1.0,1.16,-.02);
+      box(.30,.14,1.62, fr, s*1.0,1.46,-.02);       // wood arm cap
+    }
+    // seat frame rail
+    frameRails.push(box(2.06,.12,1.76, fr, 0,.66,0));
+    // tapered splayed legs
+    var lp=[[-.85,.78],[.85,.78],[-.82,-.78],[.82,-.78]];
+    for(var i=0;i<lp.length;i++){
+      var leg=cyl(.05,.075,.72, fr, lp[i][0],.33,lp[i][1]);
+      leg.rotation.z=(lp[i][0]<0?1:-1)*0.14;
+      leg.rotation.x=(lp[i][1]<0?-1:1)*0.14;
+      legNodes.push(leg);
+    }
+  }
+
+  function applyAll(){
+    var col=COLORS[state.color].c, fab=FABRICS[state.fabric], frm=FRAMES[state.frame];
+    uphMats.forEach(function(m){ m.color.setHex(col).convertSRGBToLinear();
+      m.roughness=fab.rough; m.metalness=fab.metal; });
+    frameMats.forEach(function(m){ m.color.setHex(frm.c).convertSRGBToLinear();
+      m.roughness=frm.rough; m.metalness=frm.metal; });
+    // size -> scale chair width
+    if(chair){ var w=SIZES[state.size].w; chair.scale.x=w; }
+    price();
+    document.getElementById('result').textContent='';
+  }
+
+  function price(){
+    var p=BASE+FABRICS[state.fabric].add+FRAMES[state.frame].add+SIZES[state.size].add;
+    document.getElementById('price').textContent=fmt.format(p);
+    return p;
+  }
+
+  // ---- render loop ----
+  function resize(){
+    if(!renderer) return;
+    var w=canvas.clientWidth, h=canvas.clientHeight; if(!w||!h) return;
+    renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+    radius = (w/h<1.0)?6.6 : (w/h<1.5?5.6:5.0);
+  }
+  function loop(t){
+    if(renderer){
+      if(auto && t-lastInteract>3500) angle+=0.0022;
+      var cy=1.15+pitch*2.2;
+      camera.position.set(radius*Math.cos(angle), cy, radius*Math.sin(angle));
+      camera.lookAt(0,1.0,0);
+      renderer.render(scene,camera);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  // ---- interaction ----
+  var drag=null;
+  canvas.addEventListener('pointerdown',function(e){ drag=[e.clientX,e.clientY];
+    lastInteract=performance.now(); canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove',function(e){ if(!drag)return;
+    angle-=(e.clientX-drag[0])*0.009;
+    pitch=Math.max(-.25,Math.min(.6,pitch+(e.clientY-drag[1])*0.004));
+    drag=[e.clientX,e.clientY]; lastInteract=performance.now(); });
+  canvas.addEventListener('pointerup',function(){drag=null;});
+  canvas.addEventListener('pointercancel',function(){drag=null;});
+  document.getElementById('rl').onclick=function(){angle-=0.5;lastInteract=performance.now();};
+  document.getElementById('rr').onclick=function(){angle+=0.5;lastInteract=performance.now();};
+
+  // ---- build option UI ----
+  function swatch(parent,items,render,onpick){
+    parent.innerHTML='';
+    items.forEach(function(it,i){ var el=render(it,i);
+      el.onclick=function(){ onpick(i);
+        [].forEach.call(parent.children,function(c,j){c.setAttribute('aria-pressed',j===i);});
+        applyAll(); };
+      parent.appendChild(el);
+    });
+    parent.children[0] && parent.children[0].setAttribute('aria-pressed','true');
+  }
+  swatch(document.getElementById('colors'),COLORS,function(it){
+    var b=document.createElement('button'); b.className='sw'; b.title=it.n;
+    b.style.background='#'+('000000'+it.c.toString(16)).slice(-6);
+    b.setAttribute('aria-pressed','false'); return b;
+  },function(i){state.color=i;});
+  swatch(document.getElementById('fabrics'),FABRICS,function(it){
+    var b=document.createElement('button'); b.className='chip';
+    b.innerHTML=it.n+(it.add?'<small>+'+fmt.format(it.add)+'</small>':'<small>included</small>');
+    b.setAttribute('aria-pressed','false'); return b;
+  },function(i){state.fabric=i;});
+  swatch(document.getElementById('frames'),FRAMES,function(it){
+    var b=document.createElement('button'); b.className='chip';
+    b.innerHTML=it.n+(it.add?'<small>+'+fmt.format(it.add)+'</small>':'<small>included</small>');
+    b.setAttribute('aria-pressed','false'); return b;
+  },function(i){state.frame=i;});
+  swatch(document.getElementById('sizes'),SIZES,function(it){
+    var b=document.createElement('button'); b.className='chip';
+    b.innerHTML=it.n+'<small>'+it.sub+(it.add?' · +'+fmt.format(it.add):'')+'</small>';
+    b.setAttribute('aria-pressed','false'); return b;
+  },function(i){state.size=i;});
+
+  document.getElementById('review').onclick=function(){
+    var txt=SIZES[state.size].n+' · '+COLORS[state.color].n+' '+FABRICS[state.fabric].n
+      +' · '+FRAMES[state.frame].n+' frame · '+fmt.format(price());
+    document.getElementById('result').textContent='✓ '+txt+' — demo specification saved to this screen.';
+  };
+
+  // init
+  price();
+  if(!renderer){ // ensure non-3D still shows chosen values
+    document.getElementById('hint').textContent='3D preview unavailable on this device — the configurator still works.';
+  }
+})();
+</script>
+</body>
+</html>
