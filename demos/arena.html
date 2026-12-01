@@ -69,9 +69,9 @@ output{display:block;margin-top:12px;min-height:1.4em;font-size:.85rem;color:var
 .card .row{display:flex;gap:10px;margin-top:18px}
 .card .row button{flex:1;font:inherit;cursor:pointer;border-radius:9px;padding:12px;border:1px solid var(--line);background:#0b1218;color:var(--fg)}
 .card .row button.primary{background:var(--a1);color:#06130f;border-color:var(--a1);font-weight:600}
-#seatPhoto{position:absolute;inset:0;z-index:6;display:none;background:#05080c}
+#seatPhoto{position:absolute;inset:0;z-index:6;display:none;background:#05080c;overflow:hidden}
 #seatPhoto.open{display:block}
-#seatPhoto img{width:100%;height:100%;object-fit:cover;display:block}
+#seatPhoto img{width:100%;height:100%;object-fit:cover;display:block;transition:object-position .45s ease,transform .45s ease}
 #seatPhoto .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(4,7,10,.9));font-size:.9rem;color:var(--fg)}
 #seatPhoto .cap b{color:var(--a2)}
 #seatPhoto .cap small{display:block;color:var(--mut);font-size:.72rem;margin-top:3px;max-width:60ch}
@@ -419,7 +419,20 @@ function toOverview(){
 // photographic "view from seat" (licensed real arena photos, by zone)
 var SEATIMG={vip:'./img/arena/vip.jpg',lower:'./img/arena/lower.jpg',upper:'./img/arena/upper.jpg',concert:'./img/arena/concert.jpg'};
 function photoFor(s,r){if(mode==='concert')return SEATIMG.concert;var c=catOf(s,r);if(c==='VIP')return SEATIMG.vip;if(c==='Premium')return SEATIMG.lower;return r>=4?SEATIMG.upper:SEATIMG.lower;}
-function viewPhoto(s,r,n){byId('seatPhotoImg').src=photoFor(s,r);byId('seatPhotoCap').textContent='View from '+LETTERS[s]+' · row '+(r+1)+' · seat '+(n+1)+' ('+catOf(s,r)+(mode==='concert'?' · concert':'')+')';byId('seatPhoto').classList.add('open');byId('backOverview').style.display='block';}
+function viewPhoto(s,r,n){
+  var img=byId('seatPhotoImg'),want=photoFor(s,r);
+  if(img.getAttribute('src')!==want)img.src=want;
+  // frame the same real photo differently per seat: pan by sector, zoom+tilt by tier
+  var c=catOf(s,r);
+  var px=Math.max(6,Math.min(94, 14+(s/(SECTORS-1))*72 + (n-3.5)*1.4 ));
+  var py=(r>=4)?28:(c==='VIP'?74:60);
+  var z=(c==='VIP')?1.30:((r>=4)?1.03:1.17);
+  img.style.objectPosition=px.toFixed(1)+'% '+py+'%';
+  img.style.transform='scale('+z.toFixed(3)+')';
+  byId('seatPhotoCap').textContent='View from '+LETTERS[s]+' · row '+(r+1)+' · seat '+(n+1)+' ('+c+(mode==='concert'?' · concert':'')+')';
+  byId('seatPhoto').classList.add('open');
+  byId('backOverview').style.display='block';
+}
 function hidePhoto(){byId('seatPhoto').classList.remove('open');}
 
 // pointer
@@ -483,6 +496,7 @@ function select(s,r,n){
   byId('add').disabled=cart.some(function(x){return x.s===s&&x.r===r&&x.n===n;});
   byId('compare').disabled=cart.length>=3||cart.some(function(x){return x.s===s&&x.r===r&&x.n===n;});
   recolorAll();
+  if(byId('seatPhoto').classList.contains('open'))viewPhoto(s,r,n); // live-update the view when the seat changes
 }
 function flash(t){var m=byId('msg');m.textContent=t;clearTimeout(flash._);flash._=setTimeout(function(){m.textContent='';},3200);}
 
