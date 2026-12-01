@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AURÉA · 3D Ring Configurator · TRILLIAN</title>
+<meta name="description" content="Interactive 3D jewellery configurator by TRILLIAN — choose metal, gemstone, setting and carat and see the price update live. Illustrative original concept.">
+<style>
+  :root{
+    --bg:#0b0a0d; --panel:#141217; --panel2:#1b1820; --line:#2c2733;
+    --ink:#f3eee9; --mut:#a79db0; --acc:#d9b870; --acc2:#f0d89a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:radial-gradient(1100px 650px at 72% -8%,#211b26 0%,transparent 60%),var(--bg);
+    color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100%}
+  a{color:inherit}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;
+    border-bottom:1px solid var(--line)}
+  nav .brand{font-weight:700;letter-spacing:.22em;font-size:14px}
+  nav .brand span{color:var(--acc)}
+  nav a{font-size:13px;color:var(--mut);text-decoration:none;border:1px solid var(--line);
+    padding:7px 12px;border-radius:999px;white-space:nowrap}
+  nav a:hover{color:var(--ink);border-color:var(--acc)}
+  main{flex:1;display:grid;grid-template-columns:1.5fr .9fr;min-height:0}
+  .stage{position:relative;min-height:420px;
+    background:radial-gradient(820px 520px at 50% 22%,#2a2330 0%,#120f16 60%,#0a080c 100%)}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  canvas:active{cursor:grabbing}
+  .stage .tag{position:absolute;left:18px;top:16px;font-size:11px;letter-spacing:.14em;color:var(--mut);
+    text-transform:uppercase}
+  .stage .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:12px;
+    color:var(--mut);background:rgba(10,8,12,.55);padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+  .stage .rot{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}
+  .stage .rot button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(24,20,28,.7);color:var(--ink);font-size:17px;cursor:pointer}
+  .stage .rot button:hover{border-color:var(--acc)}
+  .panel{background:var(--panel);border-left:1px solid var(--line);padding:22px 22px 18px;overflow:auto}
+  .panel h1{margin:0;font-size:22px;letter-spacing:.01em}
+  .panel .sub{margin:.3em 0 0;color:var(--mut);font-size:13px}
+  .grp{margin-top:22px}
+  .grp>label{display:block;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);
+    margin-bottom:9px}
+  .swatches{display:flex;flex-wrap:wrap;gap:9px}
+  .sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+  .sw[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 2px rgba(217,184,112,.28)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);
+    color:var(--ink);font-size:13px;cursor:pointer}
+  .chip[aria-pressed="true"]{border-color:var(--acc);background:#241f17;color:var(--acc2)}
+  .chip small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
+  .priceRow{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:flex;
+    align-items:baseline;justify-content:space-between}
+  .priceRow .lbl{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+  .priceRow .val{font-size:28px;font-weight:700}
+  .cta{margin-top:14px;width:100%;padding:13px;border-radius:12px;border:0;cursor:pointer;font-size:15px;
+    font-weight:600;color:#1c1608;background:linear-gradient(180deg,var(--acc2),var(--acc))}
+  .cta:hover{filter:brightness(1.05)}
+  .result{margin-top:12px;font-size:13px;color:var(--acc2);min-height:18px}
+  .note{color:var(--mut);font-size:11px;margin-top:16px;line-height:1.5}
+  footer{border-top:1px solid var(--line);padding:14px 20px;color:var(--mut);font-size:12px;display:flex;
+    gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  @media (max-width:860px){
+    main{grid-template-columns:1fr;grid-template-rows:minmax(300px,46vh) auto}
+    .stage{min-height:300px}.panel{border-left:0;border-top:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand">AURÉA<span>·</span>FINE JEWELLERY</div>
+  <a href="hire.html">Built by TRILLIAN ↗</a>
+</nav>
+
+<main>
+  <div class="stage">
+    <div class="tag">Live 3D · drag to orbit</div>
+    <canvas id="c" aria-label="Interactive 3D engagement ring"></canvas>
+    <div class="hint" id="hint">Drag to rotate · it turns on its own</div>
+    <div class="rot"><button id="rl" aria-label="Rotate left">‹</button><button id="rr" aria-label="Rotate right">›</button></div>
+  </div>
+
+  <aside class="panel">
+    <h1>Design your ring</h1>
+    <p class="sub">Configure it the way your customer would — live, in 3D.</p>
+
+    <div class="grp"><label>Metal</label><div class="swatches" id="metals"></div></div>
+    <div class="grp"><label>Gemstone</label><div class="swatches" id="gems"></div></div>
+    <div class="grp"><label>Setting</label><div class="chips" id="settings"></div></div>
+    <div class="grp"><label>Carat</label><div class="chips" id="carats"></div></div>
+
+    <div class="priceRow"><span class="lbl">Your design</span><span class="val" id="price">—</span></div>
+    <button class="cta" id="review">Review design</button>
+    <div class="result" id="result" aria-live="polite"></div>
+
+    <p class="note">Illustrative original 3D concept by TRILLIAN. "AURÉA", the designs and prices are
+      fictional and no order is placed. For a real jeweller we drop in your own collection and prices.</p>
+  </aside>
+</main>
+
+<footer>
+  <span>A TRILLIAN interactive experience — your collection, configurable in the browser.</span>
+  <a href="index.html">Explore all demos →</a>
+</footer>
+
+<script src="vendor/three-r128.min.js"></script>
+<script>
+(function(){
+  var T=window.THREE, canvas=document.getElementById('c');
+  var fmt=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+
+  var METALS=[
+    {n:'Yellow gold', c:0xd4af37, base:1200},
+    {n:'Rose gold',   c:0xd99a82, base:1250},
+    {n:'White gold',  c:0xe8e9ec, base:1300},
+    {n:'Platinum',    c:0xd6dae0, base:1900}
+  ];
+  var GEMS=[
+    {n:'Diamond',  c:0xf1f6ff, add:2600, e:0x3a4658},
+    {n:'Sapphire', c:0x2f63e0, add:900,  e:0x12245e},
+    {n:'Emerald',  c:0x18a06a, add:1200, e:0x0b3f2a},
+    {n:'Ruby',     c:0xd81f45, add:1100, e:0x4e0c1b}
+  ];
+  var SETTINGS=[
+    {n:'Solitaire',  sub:'single stone', add:0},
+    {n:'Halo',       sub:'halo of stones', add:680},
+    {n:'Three-stone',sub:'trilogy', add:1150}
+  ];
+  var CARATS=[
+    {n:'0.5 ct', add:0,    s:0.78},
+    {n:'1.0 ct', add:1400, s:1.0},
+    {n:'2.0 ct', add:4200, s:1.28}
+  ];
+
+  var state={metal:0,gem:0,setting:0,carat:1};
+
+  var renderer;
+  try{ renderer=new T.WebGLRenderer({canvas:canvas,antialias:true}); }
+  catch(e){ document.getElementById('hint').textContent='3D preview unavailable — options still work.'; }
+  var scene,camera,ring,metalMats=[],gemMats=[],haloGroup,sideGroup,mainGem;
+  var angle=0.6, pitch=0.35, radius=5, lastInteract=0;
+
+  if(renderer){
+    renderer.outputEncoding=T.sRGBEncoding;
+    renderer.toneMapping=T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.08;
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    scene=new T.Scene();
+    camera=new T.PerspectiveCamera(40,1,.1,100);
+
+    scene.add(new T.HemisphereLight(0xfff3e0,0x1a1620,1.0));
+    var key=new T.DirectionalLight(0xffffff,2.4); key.position.set(4,6,6); scene.add(key);
+    var fill=new T.DirectionalLight(0xbcd2ff,.8); fill.position.set(-5,2,-1); scene.add(fill);
+    var rim=new T.DirectionalLight(0xffe4b0,1.6); rim.position.set(-3,5,-6); scene.add(rim);
+    var spark=new T.PointLight(0xffffff,1.1,30); spark.position.set(2,4,3); scene.add(spark);
+
+    buildRing();
+    applyAll();
+    new ResizeObserver(resize).observe(canvas);
+    resize();
+    requestAnimationFrame(loop);
+  }
+
+  function metalMat(){ var m=new T.MeshStandardMaterial({color:0xffffff,metalness:1,roughness:.26});
+    metalMats.push(m); return m; }
+  function gemMat(){ var m=new T.MeshStandardMaterial({color:0xffffff,metalness:.1,roughness:.05,
+    flatShading:true,emissive:0x000000,emissiveIntensity:.5}); gemMats.push(m); return m; }
+
+  function mkGem(size,parent){
+    var g=new T.Group();
+    var crown=new T.Mesh(new T.ConeGeometry(size,size*0.55,8), gemMat()); crown.position.y=size*0.42;
+    var table=new T.Mesh(new T.CylinderGeometry(size*0.5,size*0.72,size*0.14,8), gemMat());
+    table.position.y=size*0.72;
+    var pav=new T.Mesh(new T.ConeGeometry(size,size*0.95,8), gemMat()); pav.rotation.z=Math.PI; pav.position.y=-size*0.12;
+    g.add(crown); g.add(table); g.add(pav);
+    (parent||ring).add(g); return g;
+  }
+
+  function buildRing(){
+    ring=new T.Group(); scene.add(ring);
+    // band (stands vertical, hole facing camera)
+    var band=new T.Mesh(new T.TorusGeometry(0.95,0.17,22,60), metalMat());
+    ring.add(band);
+    // prongs holding the main stone at top of band
+    var top=0.95;
+    for(var i=0;i<4;i++){
+      var a=(i/4)*Math.PI*2;
+      var p=new T.Mesh(new T.CylinderGeometry(0.045,0.055,0.42,10), metalMat());
+      p.position.set(Math.cos(a)*0.2, top+0.18, Math.sin(a)*0.2);
+      ring.add(p);
+    }
+    // main gemstone
+    mainGem=mkGem(0.42); mainGem.position.y=top+0.42;
+    // halo (built, shown only for Halo setting)
+    haloGroup=new T.Group(); ring.add(haloGroup); haloGroup.position.y=top+0.42;
+    for(var h=0;h<10;h++){
+      var ha=(h/10)*Math.PI*2;
+      var sg=mkGem(0.12, haloGroup); sg.position.set(Math.cos(ha)*0.52,0,Math.sin(ha)*0.52);
+    }
+    // side stones (shown only for Three-stone)
+    sideGroup=new T.Group(); ring.add(sideGroup); sideGroup.position.y=top+0.3;
+    [-0.62,0.62].forEach(function(x){ var ss=mkGem(0.22, sideGroup); ss.position.set(x,0,0); });
+  }
+
+  function applyAll(){
+    var m=METALS[state.metal], g=GEMS[state.gem], car=CARATS[state.carat];
+    metalMats.forEach(function(mat){ mat.color.setHex(m.c).convertSRGBToLinear(); });
+    gemMats.forEach(function(mat){ mat.color.setHex(g.c).convertSRGBToLinear();
+      mat.emissive.setHex(g.e).convertSRGBToLinear(); });
+    if(mainGem) mainGem.scale.setScalar(car.s);
+    haloGroup.visible = state.setting===1;
+    sideGroup.visible = state.setting===2;
+    price();
+    document.getElementById('result').textContent='';
+  }
+  function price(){
+    var p=METALS[state.metal].base+GEMS[state.gem].add+SETTINGS[state.setting].add+CARATS[state.carat].add;
+    document.getElementById('price').textContent=fmt.format(p); return p;
+  }
+
+  function resize(){
+    if(!renderer) return;
+    var w=canvas.clientWidth,h=canvas.clientHeight; if(!w||!h) return;
+    renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+    radius=(w/h<1.0)?6.2:(w/h<1.5?5.2:4.6);
+  }
+  function loop(t){
+    if(renderer){
+      if(t-lastInteract>3500) angle+=0.004;
+      camera.position.set(radius*Math.cos(angle), 1.2+pitch*2.4, radius*Math.sin(angle));
+      camera.lookAt(0,1.1,0);
+      renderer.render(scene,camera);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  var drag=null;
+  canvas.addEventListener('pointerdown',function(e){ drag=[e.clientX,e.clientY];
+    lastInteract=performance.now(); canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove',function(e){ if(!drag)return;
+    angle-=(e.clientX-drag[0])*0.009;
+    pitch=Math.max(-.1,Math.min(.7,pitch+(e.clientY-drag[1])*0.004));
+    drag=[e.clientX,e.clientY]; lastInteract=performance.now(); });
+  canvas.addEventListener('pointerup',function(){drag=null;});
+  canvas.addEventListener('pointercancel',function(){drag=null;});
+  document.getElementById('rl').onclick=function(){angle-=0.5;lastInteract=performance.now();};
+  document.getElementById('rr').onclick=function(){angle+=0.5;lastInteract=performance.now();};
+
+  function swatch(parent,items,render,onpick){
+    parent.innerHTML='';
+    items.forEach(function(it,i){ var el=render(it,i);
+      el.onclick=function(){ onpick(i);
+        [].forEach.call(parent.children,function(c,j){c.setAttribute('aria-pressed',j===i);});
+        applyAll(); };
+      parent.appendChild(el);
+    });
+  }
+  function selDefault(parent,i){ if(parent.children[i]) parent.children[i].setAttribute('aria-pressed','true'); }
+
+  swatch(document.getElementById('metals'),METALS,function(it){
+    var b=document.createElement('button'); b.className='sw'; b.title=it.n;
+    b.style.background='#'+('000000'+it.c.toString(16)).slice(-6); return b;
+  },function(i){state.metal=i;});
+  swatch(document.getElementById('gems'),GEMS,function(it){
+    var b=document.createElement('button'); b.className='sw'; b.title=it.n;
+    b.style.background='#'+('000000'+it.c.toString(16)).slice(-6); return b;
+  },function(i){state.gem=i;});
+  swatch(document.getElementById('settings'),SETTINGS,function(it){
+    var b=document.createElement('button'); b.className='chip';
+    b.innerHTML=it.n+(it.add?'<small>+'+fmt.format(it.add)+'</small>':'<small>'+it.sub+'</small>'); return b;
+  },function(i){state.setting=i;});
+  swatch(document.getElementById('carats'),CARATS,function(it){
+    var b=document.createElement('button'); b.className='chip';
+    b.innerHTML=it.n+(it.add?'<small>+'+fmt.format(it.add)+'</small>':'<small>included</small>'); return b;
+  },function(i){state.carat=i;});
+
+  selDefault(document.getElementById('metals'),0);
+  selDefault(document.getElementById('gems'),0);
+  selDefault(document.getElementById('settings'),0);
+  selDefault(document.getElementById('carats'),1);
+
+  document.getElementById('review').onclick=function(){
+    var txt=METALS[state.metal].n+' · '+GEMS[state.gem].n+' · '+SETTINGS[state.setting].n+' · '
+      +CARATS[state.carat].n+' · '+fmt.format(price());
+    document.getElementById('result').textContent='✓ '+txt+' — demo design saved to this screen.';
+  };
+
+  price();
+  if(!renderer) document.getElementById('hint').textContent='3D preview unavailable on this device — the configurator still works.';
+})();
+</script>
+</body>
+</html>
