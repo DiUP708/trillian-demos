@@ -118,6 +118,7 @@ output{display:block;margin-top:12px;min-height:1.4em;font-size:.85rem;color:var
       <div class="vis" id="vis"></div>
       <div class="btns">
         <button class="primary" id="eye">View from seat</button>
+        <button id="look360">360° look around</button>
         <button id="compare">Add to compare</button>
         <button class="gold" id="add">Add to cart</button>
       </div>
@@ -506,6 +507,7 @@ fill('row',[1,2,3,4,5,6]); fill('seat',[1,2,3,4,5,6,7,8]);
 ['sector','row','seat'].forEach(function(id){byId(id).onchange=function(){select(+byId('sector').value,+byId('row').value,+byId('seat').value);};});
 
 byId('eye').onclick=function(){if(!selected){flash('Pick a seat first.');return;}viewPhoto(selected.s,selected.r,selected.n);};
+byId('look360').onclick=function(){if(!selected){flash('Pick a seat first.');return;}hidePhoto();flyToSeat(seatData[idx(selected.s,selected.r,selected.n)]);};
 byId('backOverview').onclick=function(){hidePhoto();toOverview();};
 byId('compare').onclick=function(){if(!selected)return;addCart(selected,true);};
 byId('add').onclick=function(){if(!selected)return;addCart(selected,false);};
