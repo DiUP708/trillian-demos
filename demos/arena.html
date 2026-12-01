@@ -173,7 +173,7 @@ var amb=new T.AmbientLight(0xacc4d4,0.5);
 var hemi=new T.HemisphereLight(0xcfe6ef,0x0a1016,0.55);
 var houseLight=new T.DirectionalLight(0xffffff,0.75); houseLight.position.set(34,78,24);
 var houseLight2=new T.DirectionalLight(0xdfeaf2,0.4); houseLight2.position.set(-30,60,-18);
-var courtSpot=new T.SpotLight(0xfff4e0,1.5,120,Math.PI/5,0.5,1); courtSpot.position.set(0,46,0); courtSpot.target.position.set(0,0,0);
+var courtSpot=new T.SpotLight(0xfff4e0,0.8,120,Math.PI/5,0.5,1); courtSpot.position.set(0,46,0); courtSpot.target.position.set(0,0,0);
 scene.add(amb,hemi,houseLight,houseLight2,courtSpot,courtSpot.target);
 
 // --- geometry helpers ---
@@ -261,7 +261,7 @@ scene.add(courtGroup,stageGroup);
   var W=1120,H=600,PM=40,cx=W/2,cy=H/2,mar=14;
   var cv=document.createElement('canvas');cv.width=W;cv.height=H;var x=cv.getContext('2d');
   // hardwood base + planks
-  x.fillStyle='#c48a46';x.fillRect(0,0,W,H);
+  x.fillStyle='#b87f3e';x.fillRect(0,0,W,H);
   for(var px=0;px<W;px+=18){x.fillStyle=(px/18)%2?'rgba(0,0,0,.05)':'rgba(255,240,210,.05)';x.fillRect(px,0,18,H);}
   x.strokeStyle='rgba(90,55,20,.45)';x.lineWidth=1;
   for(var pl=0;pl<=W;pl+=18){x.beginPath();x.moveTo(pl,0);x.lineTo(pl,H);x.stroke();}
@@ -279,7 +279,7 @@ scene.add(courtGroup,stageGroup);
     var bxc=bx+dir*1.575*PM;             // basket centre x
     var keyLen=5.8*PM, keyHalf=2.45*PM;  // key (paint)
     // painted key
-    x.save();x.fillStyle='rgba(42,86,140,.40)';
+    x.save();x.fillStyle='rgba(32,74,128,.72)';
     x.fillRect(Math.min(bx,bx+dir*keyLen),cy-keyHalf,keyLen,keyHalf*2);x.restore();
     x.strokeRect(Math.min(bx,bx+dir*keyLen),cy-keyHalf,keyLen,keyHalf*2);
     // free-throw circle
@@ -520,7 +520,7 @@ function setMode(m){
   byId('mConcert').setAttribute('aria-pressed',m==='concert');
   courtGroup.visible=(m==='sport'); stageGroup.visible=(m==='concert');
   if(m==='concert'){amb.intensity=0.22;hemi.intensity=0.25;houseLight.intensity=0.2;houseLight2.intensity=0.12;courtSpot.intensity=0;ctrl.target.set(0,4,-4);}
-  else{amb.intensity=0.5;hemi.intensity=0.55;houseLight.intensity=0.75;houseLight2.intensity=0.4;courtSpot.intensity=1.5;ctrl.target.set(0,3,0);}
+  else{amb.intensity=0.5;hemi.intensity=0.55;houseLight.intensity=0.75;houseLight2.intensity=0.4;courtSpot.intensity=0.8;ctrl.target.set(0,3,0);}
   if(selected)select(selected.s,selected.r,selected.n);
   cart.forEach(function(it){it.price=price(it.s,it.r);});renderCart();
 }
