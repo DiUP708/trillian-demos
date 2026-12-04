@@ -1,294 +1,554 @@
 <!doctype html>
-<html lang="en">
+<html lang="lv">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AURÉA · 3D Ring Configurator · TRILLIAN</title>
-<meta name="description" content="Interactive 3D jewellery configurator by TRILLIAN — choose metal, gemstone, setting and carat and see the price update live. Illustrative original concept.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AURÉA · 3D gredzena konfigurators · TRILLIAN</title>
+<meta name="description" content="Interaktīvs 3D juvelierizstrādājumu konfigurators no TRILLIAN — izvēlies metālu, dārgakmeni, ietvaru un karātus un redzi cenu dzīvi. Ilustratīvs oriģināls koncepts.">
 <style>
   :root{
     --bg:#0b0a0d; --panel:#141217; --panel2:#1b1820; --line:#2c2733;
     --ink:#f3eee9; --mut:#a79db0; --acc:#d9b870; --acc2:#f0d89a;
+    --safeL:env(safe-area-inset-left,0px); --safeR:env(safe-area-inset-right,0px);
+    --safeB:env(safe-area-inset-bottom,0px);
   }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%}
-  body{background:radial-gradient(1100px 650px at 72% -8%,#211b26 0%,transparent 60%),var(--bg);
+  html{ -webkit-text-size-adjust:100% }
+  body{margin:0;min-height:100vh;min-height:100svh;overflow-x:hidden;
+    background:radial-gradient(1100px 650px at 72% -8%,#211b26 0%,transparent 60%),var(--bg);
     color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;min-height:100%}
+    -webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
   a{color:inherit}
-  nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;
-    border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:14px max(20px,var(--safeL)) 14px max(20px,var(--safeR));border-bottom:1px solid var(--line)}
   nav .brand{font-weight:700;letter-spacing:.22em;font-size:14px}
   nav .brand span{color:var(--acc)}
+  .navr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{background:transparent;color:var(--mut);border:0;padding:6px 11px;font-size:12px;
+    cursor:pointer;letter-spacing:.06em;font-weight:600}
+  .lang button[aria-pressed="true"]{background:#241f17;color:var(--acc2)}
+  .lang button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
   nav a{font-size:13px;color:var(--mut);text-decoration:none;border:1px solid var(--line);
     padding:7px 12px;border-radius:999px;white-space:nowrap}
   nav a:hover{color:var(--ink);border-color:var(--acc)}
-  main{flex:1;display:grid;grid-template-columns:1.5fr .9fr;min-height:0}
-  .stage{position:relative;min-height:420px;
-    background:radial-gradient(820px 520px at 50% 22%,#2a2330 0%,#120f16 60%,#0a080c 100%)}
+  main{flex:1 0 auto;display:grid;grid-template-columns:1.55fr .9fr;align-items:start}
+  .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:420px;overflow:hidden;
+    background:radial-gradient(900px 560px at 50% 30%,#2b2431 0%,#15111b 58%,#09070c 100%)}
   canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
   canvas:active{cursor:grabbing}
-  .stage .tag{position:absolute;left:18px;top:16px;font-size:11px;letter-spacing:.14em;color:var(--mut);
-    text-transform:uppercase}
-  .stage .hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:12px;
-    color:var(--mut);background:rgba(10,8,12,.55);padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
-  .stage .rot{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}
-  .stage .rot button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
-    background:rgba(24,20,28,.7);color:var(--ink);font-size:17px;cursor:pointer}
-  .stage .rot button:hover{border-color:var(--acc)}
-  .panel{background:var(--panel);border-left:1px solid var(--line);padding:22px 22px 18px;overflow:auto}
+  canvas:focus{outline:none}
+  canvas:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+  .stage .tag{position:absolute;left:max(18px,var(--safeL));top:16px;font-size:11px;letter-spacing:.14em;
+    color:var(--mut);text-transform:uppercase;pointer-events:none}
+  .stage .hint{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);font-size:12px;
+    color:var(--mut);background:rgba(10,8,12,.62);padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px);
+    max-width:78%;text-align:center;pointer-events:none}
+  .stage .ctrls{position:absolute;bottom:14px;display:flex;gap:8px}
+  .stage .ctrls.rotc{left:max(14px,var(--safeL))}
+  .stage .ctrls.zoomc{right:max(14px,var(--safeR))}
+  .stage .ctrls button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(24,20,28,.72);color:var(--ink);font-size:17px;cursor:pointer;display:grid;place-items:center;
+    line-height:1}
+  .stage .ctrls button:hover{border-color:var(--acc)}
+  .stage .ctrls button[aria-pressed="true"]{border-color:var(--acc);background:#241f17;color:var(--acc2)}
+  .stage .ctrls button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .panel{background:var(--panel);border-left:1px solid var(--line);
+    padding:22px max(22px,var(--safeR)) calc(22px + var(--safeB)) 22px;overflow:visible}
   .panel h1{margin:0;font-size:22px;letter-spacing:.01em}
   .panel .sub{margin:.3em 0 0;color:var(--mut);font-size:13px}
-  .grp{margin-top:22px}
+  .panel .desc{margin:.7em 0 0;color:var(--mut);font-size:12px;line-height:1.5;
+    border-left:2px solid var(--line);padding-left:10px}
+  .grp{margin-top:20px}
   .grp>label{display:block;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);
     margin-bottom:9px}
   .swatches{display:flex;flex-wrap:wrap;gap:9px}
   .sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
   .sw[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 2px rgba(217,184,112,.28)}
+  .sw:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);
-    color:var(--ink);font-size:13px;cursor:pointer}
+    color:var(--ink);font-size:13px;cursor:pointer;text-align:left}
   .chip[aria-pressed="true"]{border-color:var(--acc);background:#241f17;color:var(--acc2)}
   .chip small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
-  .priceRow{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:flex;
-    align-items:baseline;justify-content:space-between}
+  .chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  .priceRow{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;
+    align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .priceRow .lbl{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
   .priceRow .val{font-size:28px;font-weight:700}
   .cta{margin-top:14px;width:100%;padding:13px;border-radius:12px;border:0;cursor:pointer;font-size:15px;
     font-weight:600;color:#1c1608;background:linear-gradient(180deg,var(--acc2),var(--acc))}
   .cta:hover{filter:brightness(1.05)}
+  .cta:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .result{margin-top:12px;font-size:13px;color:var(--acc2);min-height:18px}
   .note{color:var(--mut);font-size:11px;margin-top:16px;line-height:1.5}
-  footer{border-top:1px solid var(--line);padding:14px 20px;color:var(--mut);font-size:12px;display:flex;
-    gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  footer{border-top:1px solid var(--line);
+    padding:14px max(20px,var(--safeR)) calc(14px + var(--safeB)) max(20px,var(--safeL));
+    color:var(--mut);font-size:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+    justify-content:space-between}
   @media (max-width:860px){
-    main{grid-template-columns:1fr;grid-template-rows:minmax(300px,46vh) auto}
-    .stage{min-height:300px}.panel{border-left:0;border-top:1px solid var(--line)}
+    main{grid-template-columns:1fr}
+    .stage{position:relative;top:auto;height:60vh;height:60svh;min-height:300px;border-bottom:1px solid var(--line)}
+    .panel{border-left:0}
+    .stage .ctrls button{width:34px;height:34px;font-size:16px}
+    .stage .hint{bottom:60px;font-size:11px}
   }
+  @media (prefers-reduced-motion:reduce){ .cta:hover{filter:none} }
 </style>
 </head>
 <body>
 <nav>
-  <div class="brand">AURÉA<span>·</span>FINE JEWELLERY</div>
-  <a href="hire.html">Built by TRILLIAN ↗</a>
+  <div class="brand">AURÉA<span>·</span><span class="tagline" id="tagline">SMALKA JUVELIERIZSTRĀDE</span></div>
+  <div class="navr">
+    <div class="lang" role="group" id="langGroup" aria-label="Valoda / Language">
+      <button type="button" id="langLV" aria-pressed="true">LV</button>
+      <button type="button" id="langEN" aria-pressed="false">EN</button>
+    </div>
+    <a href="hire.html" id="builtLink">Izstrādāja TRILLIAN ↗</a>
+  </div>
 </nav>
 
 <main>
   <div class="stage">
-    <div class="tag">Live 3D · drag to orbit</div>
-    <canvas id="c" aria-label="Interactive 3D engagement ring"></canvas>
-    <div class="hint" id="hint">Drag to rotate · it turns on its own</div>
-    <div class="rot"><button id="rl" aria-label="Rotate left">‹</button><button id="rr" aria-label="Rotate right">›</button></div>
+    <div class="tag" id="stageTag">Dzīvs 3D · velc, lai pagrieztu</div>
+    <canvas id="c" tabindex="0" role="application" aria-label="Interaktīvs 3D saderināšanās gredzens"></canvas>
+    <div class="hint" id="hint">Velc, lai pagrieztu · rullītis vai savelc, lai tuvinātu</div>
+    <div class="ctrls rotc">
+      <button id="rl" type="button" aria-label="Pagriezt pa kreisi">‹</button>
+      <button id="rr" type="button" aria-label="Pagriezt pa labi">›</button>
+      <button id="spin" type="button" aria-label="Ieslēgt automātisko griešanos" aria-pressed="false">⟲</button>
+    </div>
+    <div class="ctrls zoomc">
+      <button id="zout" type="button" aria-label="Attālināt">−</button>
+      <button id="zin" type="button" aria-label="Tuvināt">+</button>
+      <button id="rst" type="button" aria-label="Atiestatīt skatu">⟳</button>
+    </div>
   </div>
 
   <aside class="panel">
-    <h1>Design your ring</h1>
-    <p class="sub">Configure it the way your customer would — live, in 3D.</p>
+    <h1 id="h1">Izveido savu gredzenu</h1>
+    <p class="sub" id="sub">Konfigurē to tā, kā to darītu tavs klients — dzīvi, 3D.</p>
+    <p class="desc" id="desc">Oriģināls solitēra gredzens: gluda, viengabalaina metāla stīpa un četras
+      ķepiņas, kas satver apaļi slīpētu akmeni. Ilustratīvs 3D demo.</p>
 
-    <div class="grp"><label>Metal</label><div class="swatches" id="metals"></div></div>
-    <div class="grp"><label>Gemstone</label><div class="swatches" id="gems"></div></div>
-    <div class="grp"><label>Setting</label><div class="chips" id="settings"></div></div>
-    <div class="grp"><label>Carat</label><div class="chips" id="carats"></div></div>
+    <div class="grp"><label id="lblMetal">Metāls</label><div class="swatches" id="metals"></div></div>
+    <div class="grp"><label id="lblGem">Dārgakmens</label><div class="swatches" id="gems"></div></div>
+    <div class="grp"><label id="lblSetting">Ietvars</label><div class="chips" id="settings"></div></div>
+    <div class="grp"><label id="lblCarat">Karāti</label><div class="chips" id="carats"></div></div>
 
-    <div class="priceRow"><span class="lbl">Your design</span><span class="val" id="price">—</span></div>
-    <button class="cta" id="review">Review design</button>
+    <div class="priceRow"><span class="lbl" id="yourDesign">Tavs dizains</span><span class="val" id="price">—</span></div>
+    <button class="cta" id="review">Apskatīt dizainu</button>
     <div class="result" id="result" aria-live="polite"></div>
 
-    <p class="note">Illustrative original 3D concept by TRILLIAN. "AURÉA", the designs and prices are
-      fictional and no order is placed. For a real jeweller we drop in your own collection and prices.</p>
+    <p class="note" id="note">Ilustratīvs oriģināls 3D koncepts no TRILLIAN. "AURÉA", dizaini un cenas ir
+      izdomāti, un pasūtījums netiek veikts. Īstam juvelierim ievietojam tavu kolekciju un cenas.</p>
   </aside>
 </main>
 
 <footer>
-  <span>A TRILLIAN interactive experience — your collection, configurable in the browser.</span>
-  <a href="index.html">Explore all demos →</a>
+  <span id="footerText">TRILLIAN interaktīva pieredze — tava kolekcija, konfigurējama pārlūkā.</span>
+  <a href="index.html" id="allDemos">Apskatīt visus demo →</a>
 </footer>
 
 <script src="vendor/three-r128.min.js"></script>
 <script>
 (function(){
   var T=window.THREE, canvas=document.getElementById('c');
-  var fmt=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+  var $=function(id){return document.getElementById(id);};
 
+  /* ---------- i18n ---------- */
+  var I18N={
+    en:{
+      locale:'en-IE',
+      title:'AURÉA · 3D Ring Configurator · TRILLIAN',
+      tagline:'FINE JEWELLERY',
+      built:'Built by TRILLIAN ↗',
+      stageTag:'Live 3D · drag to orbit',
+      hint:'Drag to rotate · scroll or pinch to zoom',
+      hintNo:'3D preview unavailable on this device — the configurator still works.',
+      rotL:'Rotate left', rotR:'Rotate right', zoomIn:'Zoom in', zoomOut:'Zoom out', reset:'Reset view',
+      spinOn:'Turn on auto-rotate', spinOff:'Turn off auto-rotate',
+      canvas:'Interactive 3D solitaire ring. Drag to rotate; arrow keys rotate; plus and minus zoom; 0 resets.',
+      h1:'Design your ring',
+      sub:'Configure it the way your customer would — live, in 3D.',
+      desc:'Original solitaire ring: a smooth, single-piece metal band and four prongs gripping a round-brilliant stone. Illustrative 3D demo.',
+      metal:'Metal', gem:'Gemstone', setting:'Setting', carat:'Carat',
+      your:'Your design', review:'Review design',
+      saved:function(t){return '✓ '+t+' — demo design saved to this screen.';},
+      included:'included',
+      note:'Illustrative original 3D concept by TRILLIAN. "AURÉA", the designs and prices are fictional and no order is placed. For a real jeweller we drop in your own collection and prices.',
+      footer:'A TRILLIAN interactive experience — your collection, configurable in the browser.',
+      allDemos:'Explore all demos →',
+      metals:['Yellow gold','Rose gold','White gold','Platinum'],
+      gems:['Diamond','Sapphire','Emerald','Ruby'],
+      settings:['Solitaire','Halo','Three-stone'],
+      settingSubs:['single stone','halo of stones','trilogy']
+    },
+    lv:{
+      locale:'lv-LV',
+      title:'AURÉA · 3D gredzena konfigurators · TRILLIAN',
+      tagline:'SMALKA JUVELIERIZSTRĀDE',
+      built:'Izstrādāja TRILLIAN ↗',
+      stageTag:'Dzīvs 3D · velc, lai pagrieztu',
+      hint:'Velc, lai pagrieztu · rullītis vai savelc, lai tuvinātu',
+      hintNo:'3D priekšskatījums šajā ierīcē nav pieejams — konfigurators joprojām darbojas.',
+      rotL:'Pagriezt pa kreisi', rotR:'Pagriezt pa labi', zoomIn:'Tuvināt', zoomOut:'Attālināt', reset:'Atiestatīt skatu',
+      spinOn:'Ieslēgt automātisko griešanos', spinOff:'Izslēgt automātisko griešanos',
+      canvas:'Interaktīvs 3D solitēra gredzens. Velc, lai grieztu; bulttaustiņi griež; plus un mīnus tuvina; 0 atiesta.',
+      h1:'Izveido savu gredzenu',
+      sub:'Konfigurē to tā, kā to darītu tavs klients — dzīvi, 3D.',
+      desc:'Oriģināls solitēra gredzens: gluda, viengabalaina metāla stīpa un četras ķepiņas, kas satver apaļi slīpētu akmeni. Ilustratīvs 3D demo.',
+      metal:'Metāls', gem:'Dārgakmens', setting:'Ietvars', carat:'Karāti',
+      your:'Tavs dizains', review:'Apskatīt dizainu',
+      saved:function(t){return '✓ '+t+' — demo dizains saglabāts šajā ekrānā.';},
+      included:'iekļauts',
+      note:'Ilustratīvs oriģināls 3D koncepts no TRILLIAN. "AURÉA", dizaini un cenas ir izdomāti, un pasūtījums netiek veikts. Īstam juvelierim ievietojam tavu kolekciju un cenas.',
+      footer:'TRILLIAN interaktīva pieredze — tava kolekcija, konfigurējama pārlūkā.',
+      allDemos:'Apskatīt visus demo →',
+      metals:['Dzeltenais zelts','Sārtais zelts','Baltais zelts','Platīns'],
+      gems:['Dimants','Safīrs','Smaragds','Rubīns'],
+      settings:['Solitērs','Oreols','Trīs akmeņi'],
+      settingSubs:['viens akmens','akmeņu oreols','triloģija']
+    }
+  };
+  var LANG=(function(){
+    try{ var s=localStorage.getItem('aurea_lang'); if(s==='lv'||s==='en') return s; }catch(e){}
+    var nl=(navigator.language||'').toLowerCase();
+    return nl.indexOf('lv')===0 ? 'lv' : 'en';
+  })();
+  function L(){ return I18N[LANG]; }
+  var fmt;
+  function setFmt(){ fmt=new Intl.NumberFormat(L().locale,{style:'currency',currency:'EUR',maximumFractionDigits:0}); }
+  setFmt();
+
+  /* ---------- data (prices + 3D props; names come from i18n) ---------- */
   var METALS=[
-    {n:'Yellow gold', c:0xd4af37, base:1200},
-    {n:'Rose gold',   c:0xd99a82, base:1250},
-    {n:'White gold',  c:0xe8e9ec, base:1300},
-    {n:'Platinum',    c:0xd6dae0, base:1900}
+    {c:0xd4af37, base:1200, rough:0.22},
+    {c:0xd99a82, base:1250, rough:0.22},
+    {c:0xe8e9ec, base:1300, rough:0.17},
+    {c:0xd6dae0, base:1900, rough:0.15}
   ];
   var GEMS=[
-    {n:'Diamond',  c:0xf1f6ff, add:2600, e:0x3a4658},
-    {n:'Sapphire', c:0x2f63e0, add:900,  e:0x12245e},
-    {n:'Emerald',  c:0x18a06a, add:1200, e:0x0b3f2a},
-    {n:'Ruby',     c:0xd81f45, add:1100, e:0x4e0c1b}
+    {c:0xf3f8ff, add:2600, e:0x223042, rough:0.02},
+    {c:0x2f63e0, add:900,  e:0x10204f, rough:0.05},
+    {c:0x18a06a, add:1200, e:0x0b3f2a, rough:0.05},
+    {c:0xd81f45, add:1100, e:0x4e0c1b, rough:0.05}
   ];
-  var SETTINGS=[
-    {n:'Solitaire',  sub:'single stone', add:0},
-    {n:'Halo',       sub:'halo of stones', add:680},
-    {n:'Three-stone',sub:'trilogy', add:1150}
-  ];
+  var SETTINGS=[ {add:0}, {add:680}, {add:1150} ];
   var CARATS=[
-    {n:'0.5 ct', add:0,    s:0.78},
-    {n:'1.0 ct', add:1400, s:1.0},
-    {n:'2.0 ct', add:4200, s:1.28}
+    {ct:'0.5 ct', add:0,    s:0.82},
+    {ct:'1.0 ct', add:1400, s:1.0},
+    {ct:'2.0 ct', add:4200, s:1.26}
   ];
 
   var state={metal:0,gem:0,setting:0,carat:1};
 
+  /* ---------- 3D ---------- */
   var renderer;
-  try{ renderer=new T.WebGLRenderer({canvas:canvas,antialias:true}); }
-  catch(e){ document.getElementById('hint').textContent='3D preview unavailable — options still work.'; }
-  var scene,camera,ring,metalMats=[],gemMats=[],haloGroup,sideGroup,mainGem;
-  var angle=0.6, pitch=0.35, radius=5, lastInteract=0;
+  try{ renderer=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:true}); }
+  catch(e){ renderer=null; }
+  var scene,camera,ring,head,halo,sideGroup,mainGem,shadow,
+      metalMats=[],gemMats=[];
+  var angle=0.92, pitch=0.34, zoom=1, fitRadius=6, autoSpin=false;
+  var ZMIN=0.6, ZMAX=1.9;
+  var _box, _sph, target;
 
   if(renderer){
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
     renderer.outputEncoding=T.sRGBEncoding;
     renderer.toneMapping=T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure=1.08;
-    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    renderer.toneMappingExposure=1.05;
     scene=new T.Scene();
-    camera=new T.PerspectiveCamera(40,1,.1,100);
+    camera=new T.PerspectiveCamera(38,1,.05,100);
+    _box=new T.Box3(); _sph=new T.Sphere(); target=new T.Vector3();
 
-    scene.add(new T.HemisphereLight(0xfff3e0,0x1a1620,1.0));
-    var key=new T.DirectionalLight(0xffffff,2.4); key.position.set(4,6,6); scene.add(key);
-    var fill=new T.DirectionalLight(0xbcd2ff,.8); fill.position.set(-5,2,-1); scene.add(fill);
-    var rim=new T.DirectionalLight(0xffe4b0,1.6); rim.position.set(-3,5,-6); scene.add(rim);
-    var spark=new T.PointLight(0xffffff,1.1,30); spark.position.set(2,4,3); scene.add(spark);
+    scene.environment=makeEnv();
+    scene.add(new T.HemisphereLight(0xfff3e0,0x141018,.55));
+    var key=new T.DirectionalLight(0xffffff,2.2); key.position.set(4,7,6); scene.add(key);
+    var fill=new T.DirectionalLight(0xbcd2ff,.7); fill.position.set(-6,2,2); scene.add(fill);
+    var rim=new T.DirectionalLight(0xffe4b0,1.5); rim.position.set(-3,5,-6); scene.add(rim);
+    var spark=new T.PointLight(0xffffff,.9,40); spark.position.set(2,4,4); scene.add(spark);
 
     buildRing();
+    shadow=makeShadow(); scene.add(shadow);
     applyAll();
-    new ResizeObserver(resize).observe(canvas);
-    resize();
+    new ResizeObserver(resize).observe(canvas); resize();
     requestAnimationFrame(loop);
   }
 
-  function metalMat(){ var m=new T.MeshStandardMaterial({color:0xffffff,metalness:1,roughness:.26});
-    metalMats.push(m); return m; }
-  function gemMat(){ var m=new T.MeshStandardMaterial({color:0xffffff,metalness:.1,roughness:.05,
-    flatShading:true,emissive:0x000000,emissiveIntensity:.5}); gemMats.push(m); return m; }
+  function makeEnv(){
+    var cv=document.createElement('canvas'); cv.width=16; cv.height=256;
+    var ctx=cv.getContext('2d'); var g=ctx.createLinearGradient(0,0,0,256);
+    g.addColorStop(0.00,'#fff6e6'); g.addColorStop(0.16,'#e9ddc2'); g.addColorStop(0.34,'#6a6472');
+    g.addColorStop(0.49,'#2a2330'); g.addColorStop(0.52,'#9aa0b0'); g.addColorStop(0.58,'#241f2a');
+    g.addColorStop(1.00,'#0a080c');
+    ctx.fillStyle=g; ctx.fillRect(0,0,16,256);
+    var tex=new T.CanvasTexture(cv); tex.mapping=T.EquirectangularReflectionMapping; tex.encoding=T.sRGBEncoding;
+    var pm=new T.PMREMGenerator(renderer); pm.compileEquirectangularShader();
+    var env=pm.fromEquirectangular(tex).texture;
+    tex.dispose(); pm.dispose();
+    return env;
+  }
+  function makeShadow(){
+    var cv=document.createElement('canvas'); cv.width=cv.height=256;
+    var ctx=cv.getContext('2d'); var g=ctx.createRadialGradient(128,128,8,128,128,128);
+    g.addColorStop(0,'rgba(0,0,0,0.55)'); g.addColorStop(0.45,'rgba(0,0,0,0.22)'); g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,256,256);
+    var tex=new T.CanvasTexture(cv);
+    var m=new T.Mesh(new T.PlaneGeometry(1,1), new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,opacity:.9}));
+    m.rotation.x=-Math.PI/2; return m;
+  }
 
-  function mkGem(size,parent){
+  function metalMat(){ var m=new T.MeshStandardMaterial({color:0xffffff,metalness:1,roughness:.2,
+    envMapIntensity:1.15}); metalMats.push(m); return m; }
+  function gemMat(){ var m=new T.MeshStandardMaterial({color:0xffffff,metalness:.0,roughness:.03,
+    flatShading:true,emissive:0x000000,emissiveIntensity:.35,envMapIntensity:1.6}); gemMats.push(m); return m; }
+
+  // orient a tapered cylinder between two points (p0 bottom radius r0, p1 top radius r1)
+  function strut(p0,p1,r0,r1,seg){
+    var dir=new T.Vector3().subVectors(p1,p0); var len=dir.length();
+    var geo=new T.CylinderGeometry(r1,r0,len,seg||10);
+    var m=new T.Mesh(geo, metalMat());
+    m.position.copy(p0).add(p1).multiplyScalar(0.5);
+    m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0), dir.clone().normalize());
+    return m;
+  }
+
+  // round-brilliant gemstone; girdle centre at local y=0, built upward/downward
+  function brilliant(rg,parent){
     var g=new T.Group();
-    var crown=new T.Mesh(new T.ConeGeometry(size,size*0.55,8), gemMat()); crown.position.y=size*0.42;
-    var table=new T.Mesh(new T.CylinderGeometry(size*0.5,size*0.72,size*0.14,8), gemMat());
-    table.position.y=size*0.72;
-    var pav=new T.Mesh(new T.ConeGeometry(size,size*0.95,8), gemMat()); pav.rotation.z=Math.PI; pav.position.y=-size*0.12;
-    g.add(crown); g.add(table); g.add(pav);
-    (parent||ring).add(g); return g;
+    var seg=18;
+    var crownH=rg*0.42, tableR=rg*0.56, girdleH=rg*0.10, pavH=rg*0.95;
+    var pav=new T.Mesh(new T.ConeGeometry(rg, pavH, seg), gemMat());
+    pav.rotation.x=Math.PI; pav.position.y = -girdleH/2 - pavH/2;
+    var gir=new T.Mesh(new T.CylinderGeometry(rg, rg, girdleH, seg), gemMat());
+    var crown=new T.Mesh(new T.CylinderGeometry(tableR, rg, crownH, seg), gemMat());
+    crown.position.y = girdleH/2 + crownH/2;
+    g.add(pav); g.add(gir); g.add(crown);
+    g.userData={rg:rg, girdleTop:girdleH/2, crownTop:girdleH/2+crownH};
+    (parent||scene).add(g); return g;
   }
 
   function buildRing(){
     ring=new T.Group(); scene.add(ring);
-    // band (stands vertical, hole facing camera)
-    var band=new T.Mesh(new T.TorusGeometry(0.95,0.17,22,60), metalMat());
+
+    // ---- band: smooth single-piece shank in the XY plane (hole faces camera) ----
+    var BR=1.0, BT=0.135;
+    var band=new T.Mesh(new T.TorusGeometry(BR,BT,26,96), metalMat());
     ring.add(band);
-    // prongs holding the main stone at top of band
-    var top=0.95;
-    for(var i=0;i<4;i++){
-      var a=(i/4)*Math.PI*2;
-      var p=new T.Mesh(new T.CylinderGeometry(0.045,0.055,0.42,10), metalMat());
-      p.position.set(Math.cos(a)*0.2, top+0.18, Math.sin(a)*0.2);
-      ring.add(p);
-    }
-    // main gemstone
-    mainGem=mkGem(0.42); mainGem.position.y=top+0.42;
-    // halo (built, shown only for Halo setting)
-    haloGroup=new T.Group(); ring.add(haloGroup); haloGroup.position.y=top+0.42;
-    for(var h=0;h<10;h++){
-      var ha=(h/10)*Math.PI*2;
-      var sg=mkGem(0.12, haloGroup); sg.position.set(Math.cos(ha)*0.52,0,Math.sin(ha)*0.52);
-    }
-    // side stones (shown only for Three-stone)
-    sideGroup=new T.Group(); ring.add(sideGroup); sideGroup.position.y=top+0.3;
-    [-0.62,0.62].forEach(function(x){ var ss=mkGem(0.22, sideGroup); ss.position.set(x,0,0); });
+    var bandTopY = BR - BT*0.1; // ~ where the head meets the band
+
+    // ---- head group: origin at the band-top contact point, scales with carat ----
+    head=new T.Group(); head.position.set(0, bandTopY, 0); ring.add(head);
+
+    var RG=0.30;                 // girdle radius (base)
+    var girY = RG*0.95 + RG*0.10/2 + 0.02;  // girdle centre height above contact (pavilion apex ~ at contact)
+    // gallery / collet bridging band top to the basket (no floating gap)
+    head.add(strut(new T.Vector3(0,0,0), new T.Vector3(0,girY*0.55,0), RG*0.34, RG*0.5, 8));
+    // basket collar just under the girdle
+    var basket=new T.Mesh(new T.TorusGeometry(RG*0.72, RG*0.1, 10, 28), metalMat());
+    basket.position.y=girY-RG*0.34; basket.rotation.x=Math.PI/2; head.add(basket);
+    // gemstone
+    mainGem=brilliant(RG, head); mainGem.position.y=girY;
+    // four prongs rising from the basket and leaning in to grip the crown just above the girdle
+    var gripY = girY + mainGem.userData.girdleTop + RG*0.12;
+    var baseY = girY - RG*0.34;
+    [0.785,2.356,3.927,5.498].forEach(function(a){
+      var bx=Math.cos(a), bz=Math.sin(a);
+      var p0=new T.Vector3(bx*RG*0.96, baseY, bz*RG*0.96);
+      var p1=new T.Vector3(bx*RG*0.72, gripY, bz*RG*0.72);
+      head.add(strut(p0,p1, RG*0.1, RG*0.075, 8));
+      var tip=new T.Mesh(new T.SphereGeometry(RG*0.1,12,10), metalMat());
+      tip.position.copy(p1); head.add(tip);
+    });
+
+    // ---- halo: ring of small brilliants around the girdle (setting index 1) ----
+    halo=new T.Group(); head.add(halo); halo.position.y=girY;
+    var hr=RG*1.42, hs=RG*0.3;
+    for(var i=0;i<12;i++){ var ha=(i/12)*Math.PI*2; var sm=brilliant(hs, halo);
+      sm.position.set(Math.cos(ha)*hr, 0, Math.sin(ha)*hr); }
+
+    // ---- three-stone: two tapered side stones on the shoulders (setting index 2) ----
+    sideGroup=new T.Group(); head.add(sideGroup); sideGroup.position.y=girY-RG*0.05;
+    [-1,1].forEach(function(sx){ var ss=brilliant(RG*0.56, sideGroup);
+      ss.position.set(sx*RG*1.5, -RG*0.12, 0); ss.scale.setScalar(1); });
   }
 
   function applyAll(){
+    if(!renderer){ price(); $('result').textContent=''; return; }
     var m=METALS[state.metal], g=GEMS[state.gem], car=CARATS[state.carat];
-    metalMats.forEach(function(mat){ mat.color.setHex(m.c).convertSRGBToLinear(); });
+    metalMats.forEach(function(mat){ mat.color.setHex(m.c).convertSRGBToLinear(); mat.roughness=m.rough; });
     gemMats.forEach(function(mat){ mat.color.setHex(g.c).convertSRGBToLinear();
-      mat.emissive.setHex(g.e).convertSRGBToLinear(); });
-    if(mainGem) mainGem.scale.setScalar(car.s);
-    haloGroup.visible = state.setting===1;
+      mat.emissive.setHex(g.e).convertSRGBToLinear(); mat.roughness=g.rough; });
+    head.scale.setScalar(car.s);
+    halo.visible = state.setting===1;
     sideGroup.visible = state.setting===2;
-    price();
-    document.getElementById('result').textContent='';
+    frameCamera();
+    price(); $('result').textContent='';
   }
   function price(){
     var p=METALS[state.metal].base+GEMS[state.gem].add+SETTINGS[state.setting].add+CARATS[state.carat].add;
-    document.getElementById('price').textContent=fmt.format(p); return p;
+    $('price').textContent=fmt.format(p); return p;
   }
 
+  function frameCamera(){
+    if(!renderer) return;
+    _box.setFromObject(ring); if(_box.isEmpty()) return;
+    _box.getBoundingSphere(_sph); target.copy(_sph.center);
+    var vfov=camera.fov*Math.PI/180;
+    var hfov=2*Math.atan(Math.tan(vfov/2)*Math.max(0.0001,camera.aspect));
+    var margin=camera.aspect<1 ? 1.32 : 1.2;
+    fitRadius=Math.max(_sph.radius/Math.sin(vfov/2), _sph.radius/Math.sin(hfov/2))*margin;
+    // soft contact shadow sits under the ring
+    if(shadow){ shadow.position.set(target.x, _box.min.y-0.015, target.z);
+      var ss=_sph.radius*2.6; shadow.scale.set(ss,ss,1); }
+  }
   function resize(){
     if(!renderer) return;
     var w=canvas.clientWidth,h=canvas.clientHeight; if(!w||!h) return;
     renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
-    radius=(w/h<1.0)?6.2:(w/h<1.5?5.2:4.6);
+    frameCamera();
   }
-  function loop(t){
+  function loop(){
     if(renderer){
-      if(t-lastInteract>3500) angle+=0.004;
-      camera.position.set(radius*Math.cos(angle), 1.2+pitch*2.4, radius*Math.sin(angle));
-      camera.lookAt(0,1.1,0);
+      if(autoSpin && !drag && pointers.size===0) angle+=0.0045;
+      var r=fitRadius*zoom, cp=Math.cos(pitch), sp=Math.sin(pitch);
+      camera.position.set(target.x + r*cp*Math.cos(angle), target.y + r*sp, target.z + r*cp*Math.sin(angle));
+      camera.lookAt(target);
       renderer.render(scene,camera);
     }
     requestAnimationFrame(loop);
   }
 
-  var drag=null;
-  canvas.addEventListener('pointerdown',function(e){ drag=[e.clientX,e.clientY];
-    lastInteract=performance.now(); canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove',function(e){ if(!drag)return;
-    angle-=(e.clientX-drag[0])*0.009;
-    pitch=Math.max(-.1,Math.min(.7,pitch+(e.clientY-drag[1])*0.004));
-    drag=[e.clientX,e.clientY]; lastInteract=performance.now(); });
-  canvas.addEventListener('pointerup',function(){drag=null;});
-  canvas.addEventListener('pointercancel',function(){drag=null;});
-  document.getElementById('rl').onclick=function(){angle-=0.5;lastInteract=performance.now();};
-  document.getElementById('rr').onclick=function(){angle+=0.5;lastInteract=performance.now();};
+  /* ---------- interaction: drag (anywhere) + pinch + wheel + keys + buttons ---------- */
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  function resetView(){ angle=0.92; pitch=0.34; zoom=1; }
+  var PMIN=-0.35, PMAX=1.15;
 
-  function swatch(parent,items,render,onpick){
+  var pointers=new Map(), drag=null, pinch=null;
+  function pdist(){ var v=[...pointers.values()]; return Math.hypot(v[0].x-v[1].x, v[0].y-v[1].y); }
+  canvas.addEventListener('pointerdown',function(e){
+    try{ canvas.focus({preventScroll:true}); }catch(_){ canvas.focus(); }
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    try{ canvas.setPointerCapture(e.pointerId); }catch(_){}
+    if(pointers.size===2){ pinch={d:pdist(), z:zoom}; drag=null; }
+    else { drag=[e.clientX,e.clientY]; }
+  });
+  canvas.addEventListener('pointermove',function(e){
+    if(pointers.has(e.pointerId)) pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size>=2 && pinch){ var d=pdist(); if(d>0){ zoom=clamp(pinch.z*pinch.d/d, ZMIN, ZMAX); } return; }
+    if(!drag) return;
+    angle-=(e.clientX-drag[0])*0.008;
+    pitch=clamp(pitch+(e.clientY-drag[1])*0.006, PMIN, PMAX);
+    drag=[e.clientX,e.clientY];
+  });
+  function endPtr(e){
+    pointers.delete(e.pointerId);
+    if(pointers.size<2) pinch=null;
+    if(pointers.size===0){ drag=null; }
+    else { var rem=[...pointers.values()][0]; drag=[rem.x,rem.y]; }
+  }
+  canvas.addEventListener('pointerup',endPtr);
+  canvas.addEventListener('pointercancel',endPtr);
+  canvas.addEventListener('wheel',function(e){
+    e.preventDefault(); zoom=clamp(zoom + (e.deltaY>0?0.08:-0.08), ZMIN, ZMAX);
+  },{passive:false});
+  canvas.addEventListener('keydown',function(e){
+    var k=e.key, h=true;
+    if(k==='ArrowLeft') angle-=0.14;
+    else if(k==='ArrowRight') angle+=0.14;
+    else if(k==='ArrowUp') pitch=clamp(pitch+0.07,PMIN,PMAX);
+    else if(k==='ArrowDown') pitch=clamp(pitch-0.07,PMIN,PMAX);
+    else if(k==='+'||k==='=') zoom=clamp(zoom-0.12,ZMIN,ZMAX);
+    else if(k==='-'||k==='_') zoom=clamp(zoom+0.12,ZMIN,ZMAX);
+    else if(k==='0'||k==='r'||k==='R') resetView();
+    else h=false;
+    if(h) e.preventDefault();
+  });
+  $('rl').onclick=function(){ angle-=0.5; };
+  $('rr').onclick=function(){ angle+=0.5; };
+  $('zin').onclick=function(){ zoom=clamp(zoom-0.18,ZMIN,ZMAX); };
+  $('zout').onclick=function(){ zoom=clamp(zoom+0.18,ZMIN,ZMAX); };
+  $('rst').onclick=function(){ resetView(); };
+  $('spin').onclick=function(){ autoSpin=!autoSpin;
+    $('spin').setAttribute('aria-pressed', autoSpin?'true':'false');
+    $('spin').setAttribute('aria-label', autoSpin? L().spinOff : L().spinOn); };
+
+  /* ---------- controls (swatches/chips), rebuilt on language change ---------- */
+  function buildControls(){
+    var d=L();
+    swatch($('metals'),METALS,function(it,i){
+      var b=document.createElement('button'); b.className='sw'; b.type='button';
+      b.title=d.metals[i]; b.setAttribute('aria-label',d.metals[i]);
+      b.style.background='#'+('000000'+it.c.toString(16)).slice(-6); return b;
+    },function(i){state.metal=i;}, state.metal);
+    swatch($('gems'),GEMS,function(it,i){
+      var b=document.createElement('button'); b.className='sw'; b.type='button';
+      b.title=d.gems[i]; b.setAttribute('aria-label',d.gems[i]);
+      b.style.background='#'+('000000'+it.c.toString(16)).slice(-6); return b;
+    },function(i){state.gem=i;}, state.gem);
+    swatch($('settings'),SETTINGS,function(it,i){
+      var b=document.createElement('button'); b.className='chip'; b.type='button';
+      b.innerHTML=esc(d.settings[i])+(it.add?'<small>+'+esc(fmt.format(it.add))+'</small>':'<small>'+esc(d.settingSubs[i])+'</small>');
+      return b;
+    },function(i){state.setting=i;}, state.setting);
+    swatch($('carats'),CARATS,function(it,i){
+      var b=document.createElement('button'); b.className='chip'; b.type='button';
+      b.innerHTML=esc(it.ct)+(it.add?'<small>+'+esc(fmt.format(it.add))+'</small>':'<small>'+esc(d.included)+'</small>');
+      return b;
+    },function(i){state.carat=i;}, state.carat);
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(ch){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
+  function swatch(parent,items,render,onpick,selected){
     parent.innerHTML='';
-    items.forEach(function(it,i){ var el=render(it,i);
+    items.forEach(function(it,i){
+      var el=render(it,i);
+      el.setAttribute('aria-pressed', i===selected ? 'true':'false');
       el.onclick=function(){ onpick(i);
-        [].forEach.call(parent.children,function(c,j){c.setAttribute('aria-pressed',j===i);});
+        [].forEach.call(parent.children,function(c,j){c.setAttribute('aria-pressed', j===i ? 'true':'false');});
         applyAll(); };
       parent.appendChild(el);
     });
   }
-  function selDefault(parent,i){ if(parent.children[i]) parent.children[i].setAttribute('aria-pressed','true'); }
 
-  swatch(document.getElementById('metals'),METALS,function(it){
-    var b=document.createElement('button'); b.className='sw'; b.title=it.n;
-    b.style.background='#'+('000000'+it.c.toString(16)).slice(-6); return b;
-  },function(i){state.metal=i;});
-  swatch(document.getElementById('gems'),GEMS,function(it){
-    var b=document.createElement('button'); b.className='sw'; b.title=it.n;
-    b.style.background='#'+('000000'+it.c.toString(16)).slice(-6); return b;
-  },function(i){state.gem=i;});
-  swatch(document.getElementById('settings'),SETTINGS,function(it){
-    var b=document.createElement('button'); b.className='chip';
-    b.innerHTML=it.n+(it.add?'<small>+'+fmt.format(it.add)+'</small>':'<small>'+it.sub+'</small>'); return b;
-  },function(i){state.setting=i;});
-  swatch(document.getElementById('carats'),CARATS,function(it){
-    var b=document.createElement('button'); b.className='chip';
-    b.innerHTML=it.n+(it.add?'<small>+'+fmt.format(it.add)+'</small>':'<small>included</small>'); return b;
-  },function(i){state.carat=i;});
+  /* ---------- language application ---------- */
+  function applyLang(){
+    var d=L();
+    document.documentElement.lang=LANG; document.title=d.title;
+    setFmt();
+    $('tagline').textContent=d.tagline;
+    $('builtLink').textContent=d.built;
+    $('stageTag').textContent=d.stageTag;
+    $('hint').textContent=renderer? d.hint : d.hintNo;
+    canvas.setAttribute('aria-label', d.canvas);
+    $('rl').setAttribute('aria-label',d.rotL); $('rr').setAttribute('aria-label',d.rotR);
+    $('zin').setAttribute('aria-label',d.zoomIn); $('zout').setAttribute('aria-label',d.zoomOut);
+    $('rst').setAttribute('aria-label',d.reset);
+    $('spin').setAttribute('aria-label', autoSpin? d.spinOff : d.spinOn);
+    $('h1').textContent=d.h1; $('sub').textContent=d.sub; $('desc').textContent=d.desc;
+    $('lblMetal').textContent=d.metal; $('lblGem').textContent=d.gem;
+    $('lblSetting').textContent=d.setting; $('lblCarat').textContent=d.carat;
+    $('yourDesign').textContent=d.your; $('review').textContent=d.review;
+    $('note').textContent=d.note; $('footerText').textContent=d.footer; $('allDemos').textContent=d.allDemos;
+    $('langLV').setAttribute('aria-pressed', LANG==='lv'?'true':'false');
+    $('langEN').setAttribute('aria-pressed', LANG==='en'?'true':'false');
+    buildControls(); price(); $('result').textContent='';
+  }
+  function setLang(l){ LANG=l; try{ localStorage.setItem('aurea_lang',l); }catch(e){} applyLang(); }
+  $('langLV').onclick=function(){ setLang('lv'); };
+  $('langEN').onclick=function(){ setLang('en'); };
 
-  selDefault(document.getElementById('metals'),0);
-  selDefault(document.getElementById('gems'),0);
-  selDefault(document.getElementById('settings'),0);
-  selDefault(document.getElementById('carats'),1);
-
-  document.getElementById('review').onclick=function(){
-    var txt=METALS[state.metal].n+' · '+GEMS[state.gem].n+' · '+SETTINGS[state.setting].n+' · '
-      +CARATS[state.carat].n+' · '+fmt.format(price());
-    document.getElementById('result').textContent='✓ '+txt+' — demo design saved to this screen.';
+  $('review').onclick=function(){
+    var d=L();
+    var txt=d.metals[state.metal]+' · '+d.gems[state.gem]+' · '+d.settings[state.setting]+' · '
+      +CARATS[state.carat].ct+' · '+fmt.format(price());
+    $('result').textContent=d.saved(txt);
   };
 
-  price();
-  if(!renderer) document.getElementById('hint').textContent='3D preview unavailable on this device — the configurator still works.';
+  /* ---------- init ---------- */
+  applyLang();
 })();
 </script>
 </body>
