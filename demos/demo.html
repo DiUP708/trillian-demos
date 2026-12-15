@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRILLIAN — SMS atgādinājumu demonstrācija</title>
+<style>
+  :root{
+    --ink:#12212f;
+    --ink-soft:#43566a;
+    --navy:#0f2a43;
+    --navy-2:#16405f;
+    --accent:#1d9e6c;
+    --accent-dark:#157a53;
+    --amber:#f5a623;
+    --amber-bg:#fff4d6;
+    --red:#d9534f;
+    --red-bg:#fdecea;
+    --green-bg:#e6f6ee;
+    --line:#dde5ec;
+    --bg:#f4f7fa;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 6px 24px rgba(15,42,67,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.45;
+    padding:0 0 40px;
+  }
+  /* ---------- Header ---------- */
+  header{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;padding:22px 18px 20px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;max-width:1080px;margin:0 auto}
+  .logo{
+    width:44px;height:44px;border-radius:12px;background:#fff;color:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:22px;letter-spacing:-1px;flex:0 0 auto;
+  }
+  .brand h1{font-size:21px;font-weight:800;letter-spacing:2px;line-height:1.1}
+  .brand p{font-size:13.5px;color:#c9d8e6;margin-top:2px;letter-spacing:.2px}
+  /* ---------- Steps ---------- */
+  .steps{
+    max-width:1080px;margin:16px auto 0;padding:0 14px;
+    display:flex;gap:6px;flex-wrap:wrap;
+  }
+  .step{
+    flex:1 1 auto;min-width:100px;text-align:center;
+    background:#e8eef4;color:var(--ink-soft);border-radius:999px;
+    padding:7px 8px;font-size:12.5px;font-weight:600;
+    border:1px solid var(--line);transition:all .25s;
+  }
+  .step .n{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:19px;height:19px;border-radius:50%;background:#fff;color:var(--ink-soft);
+    font-size:11.5px;font-weight:800;margin-right:5px;border:1px solid var(--line);
+    vertical-align:-4px;
+  }
+  .step.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .step.active .n{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .step.done{background:var(--green-bg);color:var(--accent-dark);border-color:#bfe6d2}
+  .step.done .n{background:var(--accent);color:#fff;border-color:var(--accent)}
+  /* ---------- Layout ---------- */
+  main{max-width:1080px;margin:0 auto;padding:16px 14px 0}
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:920px){
+    .grid{grid-template-columns:1.15fr .85fr;align-items:start}
+    .phone-col{position:sticky;top:16px}
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px;margin-bottom:16px;
+  }
+  .card h2{font-size:16.5px;font-weight:700;color:var(--navy);margin-bottom:4px}
+  .card .sub{font-size:13.5px;color:var(--ink-soft);margin-bottom:14px}
+  label.f-label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin:0 0 5px 2px}
+  input[type=text],input[type=time],input[type=tel]{
+    font:inherit;font-size:15px;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;
+    background:#fbfcfd;width:100%;transition:border-color .15s;
+  }
+  input:focus{outline:none;border-color:var(--navy-2);background:#fff}
+  input:disabled{background:#f1f4f7;color:var(--ink-soft)}
+  .clinic-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  @media(max-width:560px){.clinic-fields{grid-template-columns:1fr}}
+  /* ---------- Appointment table ---------- */
+  .appt-head,.appt-row{
+    display:grid;grid-template-columns:76px minmax(0,1fr) minmax(0,1.15fr) 126px 26px;gap:8px;align-items:center;
+  }
+  .appt-row>*{min-width:0}
+  .appt-head{font-size:11.5px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.5px;padding:0 2px 6px}
+  .appt-row{padding:7px 0;border-top:1px solid var(--line)}
+  .appt-row input{padding:7px 9px;font-size:14.5px}
+  .appt-row.freed{background:var(--amber-bg);border-radius:10px;padding-left:6px;padding-right:6px;margin:0 -6px}
+  .appt-row.refilled{background:var(--green-bg);border-radius:10px;padding-left:6px;padding-right:6px;margin:0 -6px}
+  .del-btn{
+    background:none;border:none;color:#b3c0cd;font-size:18px;cursor:pointer;line-height:1;padding:4px;
+  }
+  .del-btn:hover{color:var(--red)}
+  .chip{
+    display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;
+    padding:5px 8px;text-align:center;white-space:normal;line-height:1.25;width:100%;
+  }
+  .chip.wait{background:#eef2f6;color:var(--ink-soft)}
+  .chip.sent{background:#e2ecfb;color:#20548f}
+  .chip.ok{background:var(--green-bg);color:var(--accent-dark)}
+  .chip.no{background:var(--red-bg);color:#a83a36}
+  .chip.free{background:var(--amber-bg);color:#8a5f00;border:1px dashed var(--amber)}
+  .chip.refill{background:var(--accent);color:#fff}
+  .btn{
+    font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:12px;
+    padding:13px 20px;font-size:15.5px;transition:all .15s;display:inline-block;text-align:center;
+  }
+  .btn-primary{background:var(--accent);color:#fff;width:100%;box-shadow:0 4px 14px rgba(29,158,108,.35)}
+  .btn-primary:hover:not(:disabled){background:var(--accent-dark)}
+  .btn-primary:disabled{background:#b9c8d4;box-shadow:none;cursor:not-allowed}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);width:100%}
+  .btn-ghost:hover{border-color:var(--navy-2)}
+  .btn-small{padding:9px 14px;font-size:13.5px;border-radius:10px;width:auto}
+  .cost-note{font-size:12.5px;color:var(--ink-soft);text-align:center;margin-top:9px}
+  .hidden{display:none !important}
+  /* ---------- Dashboard ---------- */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(min-width:520px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+  .stat .num{font-size:26px;font-weight:800;color:var(--navy);line-height:1.1}
+  .stat .lbl{font-size:11.5px;color:var(--ink-soft);font-weight:600;margin-top:2px}
+  .stat.hl{background:var(--amber-bg);border-color:var(--amber)}
+  .stat.hl .num{color:#8a5f00}
+  .stat.good{background:var(--green-bg);border-color:#bfe6d2}
+  .stat.good .num{color:var(--accent-dark)}
+  /* ---------- Waitlist ---------- */
+  .wait-item{
+    display:flex;align-items:center;gap:12px;background:#f8fafc;border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;margin-bottom:10px;
+  }
+  .avatar{
+    width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;
+  }
+  .wait-item .who{flex:1}
+  .wait-item .who b{font-size:15px}
+  .wait-item .who span{display:block;font-size:12.5px;color:var(--ink-soft)}
+  .btn-offer{background:var(--navy);color:#fff}
+  .btn-offer:hover{background:var(--navy-2)}
+  .btn-offer:disabled{background:#b9c8d4;cursor:not-allowed}
+  /* ---------- Result banner ---------- */
+  .result{
+    background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%);
+    color:#fff;border-radius:var(--radius);padding:20px;text-align:center;
+    box-shadow:0 8px 24px rgba(21,122,83,.35);margin-bottom:16px;
+  }
+  .result .big{font-size:19px;font-weight:800;line-height:1.3}
+  .result .money{font-size:32px;font-weight:800;margin:10px 0 2px}
+  .result .money small{font-size:15px;font-weight:600;opacity:.9}
+  .result .fine{font-size:12.5px;opacity:.85;margin-top:8px}
+  /* ---------- Phone ---------- */
+  .phone-wrap{display:flex;flex-direction:column;align-items:center}
+  .phone{
+    width:100%;max-width:340px;background:#111;border-radius:42px;padding:11px;
+    box-shadow:0 18px 44px rgba(15,42,67,.28);
+  }
+  .screen{background:#e9eef2;border-radius:33px;overflow:hidden;display:flex;flex-direction:column;height:520px}
+  .notch{height:24px;background:#e9eef2;display:flex;justify-content:center;align-items:flex-start}
+  .notch i{display:block;width:110px;height:17px;background:#111;border-radius:0 0 12px 12px}
+  .phone-head{background:#fff;padding:8px 14px 10px;border-bottom:1px solid var(--line);text-align:center}
+  .phone-head b{font-size:14.5px;color:var(--ink);display:block}
+  .phone-head span{font-size:11.5px;color:var(--ink-soft)}
+  .thread{
+    flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;
+  }
+  .msg{
+    max-width:82%;padding:9px 12px;border-radius:16px;font-size:13.8px;line-height:1.4;
+    box-shadow:0 1px 2px rgba(0,0,0,.08);animation:pop .25s ease;
+    white-space:pre-wrap;word-wrap:break-word;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .msg.in{background:#fff;align-self:flex-start;border-bottom-left-radius:5px;color:var(--ink)}
+  .msg.out{background:#cdeeda;align-self:flex-end;border-bottom-right-radius:5px;color:#0d3524}
+  .msg.sys{
+    align-self:center;background:transparent;box-shadow:none;color:#71808e;
+    font-size:11.5px;text-align:center;padding:2px 8px;
+  }
+  .typing{align-self:flex-start;background:#fff;border-radius:16px;border-bottom-left-radius:5px;padding:11px 14px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9fb0bf;margin-right:3px;animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s;margin-right:0}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  .thread-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 12px;max-width:340px}
+  .ttab{
+    font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+    border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);
+    border-radius:999px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px;
+  }
+  .ttab .dot{width:8px;height:8px;border-radius:50%;background:#c3cfda}
+  .ttab .dot.ok{background:var(--accent)}
+  .ttab .dot.no{background:var(--red)}
+  .ttab .dot.sent{background:#20548f}
+  .ttab.active{border-color:var(--navy);color:var(--navy);background:#eef4fa}
+  .reply-bar{max-width:340px;width:100%;margin-top:12px;text-align:center}
+  .reply-bar .q{font-size:13px;color:var(--ink-soft);font-weight:600;margin-bottom:8px}
+  .reply-btns{display:flex;gap:10px}
+  .btn-yes,.btn-no{
+    flex:1;font:inherit;font-weight:800;font-size:16px;cursor:pointer;border-radius:12px;
+    padding:12px;border:2px solid transparent;transition:all .15s;
+  }
+  .btn-yes{background:var(--green-bg);color:var(--accent-dark);border-color:#bfe6d2}
+  .btn-yes:hover{background:#d3efe0}
+  .btn-no{background:var(--red-bg);color:#a83a36;border-color:#f3c1bd}
+  .btn-no:hover{background:#fbd9d6}
+  .btn-yes:disabled,.btn-no:disabled{opacity:.4;cursor:not-allowed}
+  /* ---------- Guide banner (self-guided flow) ---------- */
+  .guide{
+    position:sticky;top:10px;z-index:60;
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;border-radius:var(--radius);padding:15px 18px 16px;
+    box-shadow:0 10px 28px rgba(15,42,67,.30);margin-bottom:16px;
+  }
+  .guide .g-top{display:flex;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+  .g-count{
+    background:var(--accent);color:#fff;font-weight:800;font-size:12.5px;
+    border-radius:999px;padding:4px 12px;letter-spacing:.4px;white-space:nowrap;
+  }
+  .g-title{font-weight:700;font-size:14.5px;color:#dbe7f2}
+  .g-progress{display:flex;gap:5px;margin-bottom:11px}
+  .g-progress i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.25)}
+  .g-progress i.on{background:var(--accent)}
+  .guide p{font-size:15px;line-height:1.55}
+  .guide p b{color:#ffd97a}
+  /* ---------- Pulse for the one next action ---------- */
+  @keyframes pulseRing{
+    0%{box-shadow:0 0 0 0 rgba(29,158,108,.50)}
+    70%{box-shadow:0 0 0 13px rgba(29,158,108,0)}
+    100%{box-shadow:0 0 0 0 rgba(29,158,108,0)}
+  }
+  .pulse{animation:pulseRing 1.6s ease-out infinite}
+  /* ---------- Mobile appointment rows ---------- */
+  @media(max-width:640px){
+    .appt-head{display:none}
+    .appt-row{grid-template-columns:58px minmax(0,1fr) 104px 18px;row-gap:6px;padding:9px 0}
+    .appt-row input[data-f="time"]{grid-column:1;grid-row:1}
+    .appt-row input[data-f="name"]{grid-column:2;grid-row:1}
+    .appt-row input[data-f="proc"]{grid-column:1 / -1;grid-row:2}
+    .appt-row .chip{grid-column:3;grid-row:1}
+    .appt-row .del-cell{grid-column:4;grid-row:1}
+    .appt-row input{font-size:14px;padding:7px 8px}
+    .stat .lbl{font-size:11px}
+    .guide p{font-size:14.5px}
+  }
+  footer{
+    max-width:1080px;margin:22px auto 0;padding:0 18px;text-align:center;
+    font-size:12.5px;color:#8fa0b1;
+  }
+  footer b{color:var(--ink-soft);letter-spacing:1.5px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>SMS atgādinājumi, kas samazina pacientu neierašanos</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps" id="steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Pieraksti</div>
+  <div class="step" data-step="2"><span class="n">2</span>Atgādinājumi</div>
+  <div class="step" data-step="3"><span class="n">3</span>Atbildes</div>
+  <div class="step" data-step="4"><span class="n">4</span>Gaidīšanas saraksts</div>
+  <div class="step" data-step="5"><span class="n">5</span>Rezultāts</div>
+</div>
+
+<main>
+  <section class="guide" id="guide">
+    <div class="g-top">
+      <span class="g-count" id="gCount">Solis 1 no 5</span>
+      <span class="g-title">Izmēģiniet paši — tas aizņems 2 minūtes</span>
+    </div>
+    <div class="g-progress" id="gProgress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p id="gText"></p>
+  </section>
+  <div class="grid">
+    <div class="left-col">
+
+      <!-- STEP 1: appointment list -->
+      <section class="card" id="card-list">
+        <h2>1. Rītdienas pieraksti</h2>
+        <p class="sub">Šādi izskatās jūsu klīnikas rītdiena. Pierakstus var labot — ierakstiet savus īstos piemērus.</p>
+        <div class="clinic-fields">
+          <div>
+            <label class="f-label" for="clinicName">Klīnikas nosaukums (redzams īsziņā)</label>
+            <input type="text" id="clinicName" value="Smaida zobārstniecība">
+          </div>
+          <div>
+            <label class="f-label" for="clinicPhone">Klīnikas tālrunis (pārzvanīšanai)</label>
+            <input type="tel" id="clinicPhone" value="+371 67 123 456">
+          </div>
+        </div>
+        <div class="appt-head"><span>Laiks</span><span>Pacients</span><span>Procedūra</span><span>Statuss</span><span></span></div>
+        <div id="apptList"></div>
+        <div style="margin-top:12px">
+          <button class="btn btn-ghost btn-small" id="addApptBtn" type="button">+ Pievienot pierakstu</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: send -->
+      <section class="card" id="card-send">
+        <h2>2. Atgādinājumu izsūtīšana</h2>
+        <p class="sub">Dienu pirms vizītes katrs pacients saņem īsziņu ar lūgumu apstiprināt vizīti.</p>
+        <button class="btn btn-primary" id="sendBtn" type="button">Nosūtīt atgādinājumus</button>
+        <p class="cost-note">Katram pacientam: 1 īsziņa · atbilde pienāk uz to pašu numuru</p>
+      </section>
+
+      <!-- Dashboard -->
+      <section class="card hidden" id="card-dash">
+        <h2>Klīnikas pārskats — rīt</h2>
+        <p class="sub">Statuss mainās reāllaikā, tiklīdz pacienti atbild.</p>
+        <div class="stats">
+          <div class="stat"><div class="num" id="stSent">0</div><div class="lbl">Nosūtīti atgādinājumi</div></div>
+          <div class="stat good"><div class="num" id="stOk">0</div><div class="lbl">Apstiprinātas vizītes</div></div>
+          <div class="stat hl"><div class="num" id="stFree">0</div><div class="lbl">Atbrīvoti laiki</div></div>
+          <div class="stat good"><div class="num" id="stRefill">0</div><div class="lbl">Aizpildīti no gaidīšanas saraksta</div></div>
+        </div>
+      </section>
+
+      <!-- STEP 4: waitlist -->
+      <section class="card hidden" id="card-wait">
+        <h2>4. Gaidīšanas saraksts</h2>
+        <p class="sub">Atbrīvoto laiku uzreiz piedāvājam nākamajam pacientam, kurš gaida rindā.</p>
+        <div id="waitList"></div>
+      </section>
+
+      <!-- STEP 5: result -->
+      <section class="result hidden" id="resultBanner">
+        <div class="big" id="resultText">1 atbrīvots laiks → aizpildīts no gaidīšanas saraksta</div>
+        <div class="money"><span id="moneySaved">€0</span> <small>saglabāti</small></div>
+        <div id="moneyDetail">0 vizītes × €70 (vidējā vizītes vērtība)</div>
+        <div class="fine" id="moneyMonth"></div>
+        <div class="fine">Piemēra aprēķins — ar jūsu klīnikas skaitļiem to pārrēķinām pilota mēnesī.</div>
+      </section>
+
+      <button class="btn btn-ghost hidden" id="resetBtn" type="button">↺ Sākt demonstrāciju no jauna</button>
+
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-wrap">
+        <div class="thread-tabs" id="threadTabs"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b id="phoneTitle">Īsziņas</b>
+              <span id="phoneSub">Pacienta telefons</span>
+            </div>
+            <div class="thread" id="thread">
+              <div class="msg sys">Izvēlieties pacientu augšā, lai redzētu viņa īsziņu sarunu.</div>
+            </div>
+          </div>
+        </div>
+        <div class="reply-bar hidden" id="replyBar">
+          <div class="q" id="replyQ">Atbildēt kā pacientam:</div>
+          <div class="reply-btns">
+            <button class="btn-yes" id="replyYes" type="button">JĀ</button>
+            <button class="btn-no" id="replyNo" type="button">NĒ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demonstrācija — īsziņas netiek sūtītas īstenībā, šī ir pakalpojuma simulācija.
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Dates: tomorrow, in Latvian ---------- */
+  var WEEKDAYS = ["svētdien","pirmdien","otrdien","trešdien","ceturtdien","piektdien","sestdien"];
+  var MONTHS = ["janvārī","februārī","martā","aprīlī","maijā","jūnijā","jūlijā","augustā","septembrī","oktobrī","novembrī","decembrī"];
+  var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+  var dateStr = WEEKDAYS[tomorrow.getDay()] + ", " + tomorrow.getDate() + ". " + MONTHS[tomorrow.getMonth()];
+
+  /* ---------- State ---------- */
+  var AVG_VISIT = 70;
+  var appts = [
+    {id:1, time:"09:00", name:"Anna",   proc:"Higiēna",            status:"wait", thread:[], answered:false},
+    {id:2, time:"09:40", name:"Jānis",  proc:"Konsultācija",       status:"wait", thread:[], answered:false},
+    {id:3, time:"10:30", name:"Marta",  proc:"Plombēšana",         status:"wait", thread:[], answered:false},
+    {id:4, time:"11:15", name:"Pēteris",proc:"Protezēšana",        status:"wait", thread:[], answered:false, autoNo:true},
+    {id:5, time:"13:00", name:"Elīna",  proc:"Higiēna",            status:"wait", thread:[], answered:false},
+    {id:6, time:"14:20", name:"Roberts",proc:"Implanta pārbaude",  status:"wait", thread:[], answered:false}
+  ];
+  var waitlist = [
+    {id:"w1", name:"Līga", wants:"Higiēna — jebkurš brīvais laiks", status:"waiting", thread:[], answered:false, offeredAppt:null}
+  ];
+  var nextId = 7;
+  var sent = false;
+  var activeThread = null; /* {kind:'appt'|'wait', id} */
+
+  /* ---------- DOM helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function clinicName(){ return $("clinicName").value.trim() || "Klīnika"; }
+  function clinicPhone(){ return $("clinicPhone").value.trim() || ""; }
+
+  function reminderText(a){
+    return "[" + clinicName() + "] Atgādinājums: Jūsu vizīte ir rīt, " + dateStr +
+           " plkst. " + a.time + ". Atbildiet JĀ, ja ieradīsieties, vai NĒ, ja nevarat ierasties.";
+  }
+  function rebookText(){
+    return "Paldies, vizīte atcelta. Lai vienotos par jaunu laiku, zvaniet " + clinicPhone() + " vai mēs ar Jums sazināsimies.";
+  }
+  function offerText(a){
+    return "[" + clinicName() + "] Labdien! Atbrīvojies laiks rīt, " + dateStr + " plkst. " + a.time +
+           " (" + a.proc + "). Vai vēlaties to rezervēt? Atbildiet JĀ, ja der, vai NĒ, ja neder.";
+  }
+
+  /* ---------- Appointment list ---------- */
+  var STATUS_CHIP = {
+    wait:  {cls:"wait",   txt:"Gaida"},
+    sent:  {cls:"sent",   txt:"Nosūtīts"},
+    ok:    {cls:"ok",     txt:"✓ Apstiprināta"},
+    no:    {cls:"free",   txt:"Atbrīvots"},
+    refill:{cls:"refill", txt:"✓ Aizpildīts no saraksta"}
+  };
+  function renderAppts(){
+    var wrap = $("apptList"); wrap.innerHTML = "";
+    appts.forEach(function(a){
+      var row = document.createElement("div");
+      row.className = "appt-row" + (a.status==="no" ? " freed" : "") + (a.status==="refill" ? " refilled" : "");
+      var chip = STATUS_CHIP[a.status] || STATUS_CHIP.wait;
+      var displayName = a.status==="refill" && a.refilledBy ? a.refilledBy : a.name;
+      row.innerHTML =
+        '<input type="text" inputmode="numeric" maxlength="5" value="' + esc(a.time) + '" data-f="time" ' + (sent?"disabled":"") + '>' +
+        '<input type="text" value="' + esc(displayName) + '" data-f="name" ' + (sent?"disabled":"") + '>' +
+        '<input type="text" value="' + esc(a.proc) + '" data-f="proc" ' + (sent?"disabled":"") + '>' +
+        '<span class="chip ' + chip.cls + '">' + chip.txt + '</span>' +
+        (sent ? '<span class="del-cell"></span>' : '<button class="del-btn del-cell" type="button" title="Dzēst">×</button>');
+      row.querySelectorAll("input").forEach(function(inp){
+        inp.addEventListener("change", function(){
+          a[inp.getAttribute("data-f")] = inp.value;
+        });
+      });
+      var del = row.querySelector(".del-btn");
+      if(del){ del.addEventListener("click", function(){
+        appts = appts.filter(function(x){ return x.id !== a.id; });
+        renderAppts();
+      });}
+      wrap.appendChild(row);
+    });
+  }
+  $("addApptBtn").addEventListener("click", function(){
+    appts.push({id:nextId++, time:"15:00", name:"", proc:"", status:"wait", thread:[], answered:false});
+    renderAppts();
+  });
+
+  /* ---------- Steps indicator ---------- */
+  function setStep(n){
+    document.querySelectorAll("#steps .step").forEach(function(el){
+      var s = parseInt(el.getAttribute("data-step"),10);
+      el.classList.toggle("active", s===n);
+      el.classList.toggle("done", s<n);
+    });
+  }
+
+  /* ---------- Self-guide banner ---------- */
+  var guideStage = 1;
+  function scrollToEl(el){
+    if(el && window.innerWidth < 920){ el.scrollIntoView({behavior:"smooth", block:"start"}); }
+  }
+  function setGuide(n, html){
+    guideStage = n;
+    $("gCount").textContent = "Solis " + n + " no 5";
+    $("gText").innerHTML = html;
+    var segs = $("gProgress").children;
+    for(var i=0;i<segs.length;i++){ segs[i].classList.toggle("on", i<n); }
+    document.querySelectorAll(".pulse").forEach(function(el){ el.classList.remove("pulse"); });
+    if(n===1){ $("sendBtn").classList.add("pulse"); }
+    if(n===2 || n===4){ $("replyYes").classList.add("pulse"); $("replyNo").classList.add("pulse"); }
+    if(n===3){ renderWaitlist(); } /* the offer button picks up .pulse inside renderWaitlist */
+  }
+  var GUIDE = {
+    g1: "<b>Solis 1 — rītdienas pieraksti.</b> Šādi izskatās jūsu klīnikas rītdiena. Ja vēlaties, ierakstiet savus īstos pierakstus. Pēc tam spiediet zaļo pogu <b>«Nosūtīt atgādinājumus»</b>.",
+    g2: "<b>Solis 2 — īsziņa pacientam.</b> Katrs pacients tikko saņēma šādu īsziņu — to redzat telefonā ekrānā. Tagad <b>spēlējiet pacientu</b>: izvēlieties pacientu virs telefona un atbildiet <b>JĀ</b> vai <b>NĒ</b>. Iesakām pamēģināt arī «NĒ» — tad redzēsiet galveno ieguvumu.",
+    g4: "<b>Solis 4 — piedāvājums gaidīšanas sarakstam.</b> Paciente, kura gaida rindā, tikko saņēma īsziņu ar piedāvājumu — viņas sarunu redzat telefonā. Atbildiet viņas vietā: spiediet <b>JĀ</b>.",
+    g5: "<b>Solis 5 — rezultāts.</b> Laiks, kas būtu palicis tukšs, ir aizpildīts, un klīnika nezaudēja vizītes vērtību. Tā pakalpojums strādā katru dienu — automātiski, bez papildu darba reģistratūrai. Pilotā vienu mēnesi to izmērām ar jūsu klīnikas īstajiem skaitļiem."
+  };
+  function guideFreed(){
+    if(guideStage > 2) return;
+    var freed = freedAppts();
+    if(!freed.length) return;
+    setGuide(3, "<b>Solis 3 — laiks atbrīvojies.</b> Atbilde «NĒ» pienāca jau šodien, tāpēc klīnika laikus zina: rīt plkst. " + esc(freed[0].time) +
+      " krēsls būs brīvs — tas iezīmēts dzeltenā krāsā. Parasti klīnika to uzzina tikai tad, kad pacients neierodas. Tagad spiediet <b>«Piedāvāt laiku»</b> gaidīšanas sarakstā.");
+    scrollToEl($("card-wait"));
+  }
+
+  /* ---------- Phone threads ---------- */
+  function threadOwner(){
+    if(!activeThread) return null;
+    if(activeThread.kind==="appt") return appts.filter(function(a){return a.id===activeThread.id;})[0] || null;
+    return waitlist.filter(function(w){return w.id===activeThread.id;})[0] || null;
+  }
+  function renderTabs(){
+    var wrap = $("threadTabs"); wrap.innerHTML = "";
+    function dotCls(st){ return st==="ok"||st==="refill" ? "ok" : (st==="no" ? "no" : (st==="sent" ? "sent" : "")); }
+    appts.forEach(function(a){
+      if(!a.thread.length) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ttab" + (activeThread && activeThread.kind==="appt" && activeThread.id===a.id ? " active" : "");
+      b.innerHTML = '<span class="dot ' + dotCls(a.status) + '"></span>' + esc(a.name) + " · " + esc(a.time);
+      b.addEventListener("click", function(){ activeThread = {kind:"appt", id:a.id}; renderTabs(); renderThread(); });
+      wrap.appendChild(b);
+    });
+    waitlist.forEach(function(w){
+      if(!w.thread.length) return;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ttab" + (activeThread && activeThread.kind==="wait" && activeThread.id===w.id ? " active" : "");
+      b.innerHTML = '<span class="dot ' + (w.status==="booked" ? "ok" : "sent") + '"></span>' + esc(w.name) + " · gaid. saraksts";
+      b.addEventListener("click", function(){ activeThread = {kind:"wait", id:w.id}; renderTabs(); renderThread(); });
+      wrap.appendChild(b);
+    });
+  }
+  function renderThread(){
+    var t = $("thread"); t.innerHTML = "";
+    var owner = threadOwner();
+    if(!owner){
+      t.innerHTML = '<div class="msg sys">Izvēlieties pacientu augšā, lai redzētu viņa īsziņu sarunu.</div>';
+      $("phoneTitle").textContent = "Īsziņas";
+      $("phoneSub").textContent = "Pacienta telefons";
+      $("replyBar").classList.add("hidden");
+      return;
+    }
+    $("phoneTitle").textContent = owner.name;
+    $("phoneSub").textContent = activeThread.kind==="wait" ? "Gaidīšanas saraksts" : "Vizīte rīt · " + owner.time;
+    owner.thread.forEach(function(m){
+      var d = document.createElement("div");
+      d.className = "msg " + m.who;
+      d.textContent = m.text;
+      t.appendChild(d);
+    });
+    t.scrollTop = t.scrollHeight;
+    updateReplyBar();
+  }
+  function pushMsg(owner, who, text){
+    owner.thread.push({who:who, text:text});
+    var isActive = threadOwner() === owner;
+    if(isActive) renderThread();
+    renderTabs();
+  }
+  function showTyping(owner, cb, delay){
+    var isActive = threadOwner() === owner;
+    var tEl = null;
+    if(isActive){
+      tEl = document.createElement("div");
+      tEl.className = "typing"; tEl.innerHTML = "<i></i><i></i><i></i>";
+      $("thread").appendChild(tEl);
+      $("thread").scrollTop = $("thread").scrollHeight;
+    }
+    setTimeout(function(){
+      if(tEl) tEl.remove();
+      cb();
+    }, delay || 1600);
+  }
+
+  /* ---------- Reply bar ---------- */
+  function updateReplyBar(){
+    var owner = threadOwner();
+    var bar = $("replyBar");
+    if(!owner || !sent || owner.answered){ bar.classList.add("hidden"); return; }
+    if(activeThread.kind==="wait" && owner.status!=="offered"){ bar.classList.add("hidden"); return; }
+    bar.classList.remove("hidden");
+    $("replyQ").textContent = "Atbildēt kā pacientam (" + owner.name + "):";
+  }
+  $("replyYes").addEventListener("click", function(){ answerActive(true); });
+  $("replyNo").addEventListener("click", function(){ answerActive(false); });
+
+  function answerActive(yes){
+    var owner = threadOwner();
+    if(!owner || owner.answered) return;
+    if(activeThread.kind==="wait"){ answerWaitlist(owner, yes); return; }
+    answerAppt(owner, yes);
+  }
+
+  function answerAppt(a, yes){
+    a.answered = true;
+    pushMsg(a, "out", yes ? "JĀ" : "NĒ");
+    if(yes){
+      a.status = "ok";
+    } else {
+      a.status = "no";
+      setTimeout(function(){ pushMsg(a, "in", rebookText()); }, 700);
+      setStep(4);
+      renderWaitlist();
+      guideFreed();
+    }
+    renderAppts(); renderTabs(); updateStats(); updateReplyBar(); checkResult();
+  }
+
+  /* ---------- Send reminders ---------- */
+  $("sendBtn").addEventListener("click", function(){
+    /* sync any un-blurred edits */
+    document.querySelectorAll("#apptList .appt-row").forEach(function(row, i){
+      if(!appts[i]) return;
+      appts[i].time = row.querySelector('[data-f="time"]').value || appts[i].time;
+      appts[i].name = row.querySelector('[data-f="name"]').value || appts[i].name;
+      appts[i].proc = row.querySelector('[data-f="proc"]').value || appts[i].proc;
+    });
+    sent = true;
+    $("sendBtn").disabled = true;
+    $("sendBtn").textContent = "Atgādinājumi nosūtīti ✓";
+    $("addApptBtn").classList.add("hidden");
+    $("clinicName").disabled = true;
+    $("clinicPhone").disabled = true;
+    appts.forEach(function(a){
+      a.status = "sent";
+      a.thread = [{who:"in", text:reminderText(a)}];
+    });
+    renderAppts();
+    $("card-dash").classList.remove("hidden");
+    updateStats();
+    setStep(3);
+    activeThread = {kind:"appt", id:appts[0].id};
+    renderTabs(); renderThread();
+    setGuide(2, GUIDE.g2);
+    scrollToEl($("threadTabs"));
+
+    /* Pre-scripted patient (Pēteris) replies NĒ on his own */
+    var auto = appts.filter(function(a){ return a.autoNo; })[0];
+    if(auto){
+      setTimeout(function(){
+        if(auto.answered) return;
+        showTyping(auto, function(){
+          if(auto.answered) return;
+          answerAppt(auto, false);
+          if(!(activeThread && activeThread.kind==="appt" && activeThread.id===auto.id)){
+            /* gently point the presenter to the thread where it happened */
+            activeThread = {kind:"appt", id:auto.id};
+            renderTabs(); renderThread();
+          }
+        }, 1900);
+      }, 2600);
+    }
+  });
+
+  /* ---------- Waitlist ---------- */
+  function freedAppts(){ return appts.filter(function(a){ return a.status==="no"; }); }
+  function renderWaitlist(){
+    var freed = freedAppts();
+    var card = $("card-wait");
+    if(!freed.length){ card.classList.add("hidden"); return; }
+    card.classList.remove("hidden");
+    var wrap = $("waitList"); wrap.innerHTML = "";
+    waitlist.forEach(function(w){
+      var item = document.createElement("div");
+      item.className = "wait-item";
+      var btnTxt, disabled = "";
+      if(w.status==="booked"){ btnTxt = "✓ Laiks aizpildīts"; disabled = "disabled"; }
+      else if(w.status==="offered"){ btnTxt = "Piedāvājums nosūtīts…"; disabled = "disabled"; }
+      else { btnTxt = "Piedāvāt " + esc(freed[0].time) + " laiku"; }
+      item.innerHTML =
+        '<div class="avatar">' + esc(w.name.charAt(0)) + '</div>' +
+        '<div class="who"><b>' + esc(w.name) + '</b><span>' + esc(w.wants) + '</span></div>' +
+        '<button class="btn btn-offer btn-small' + (guideStage===3 && w.status==="waiting" ? " pulse" : "") + '" type="button" ' + disabled + '>' + btnTxt + '</button>';
+      var btn = item.querySelector("button");
+      if(w.status==="waiting"){
+        btn.addEventListener("click", function(){ offerToWaitlist(w, freed[0]); });
+      }
+      wrap.appendChild(item);
+    });
+  }
+  function offerToWaitlist(w, a){
+    w.status = "offered";
+    w.offeredAppt = a.id;
+    w.thread = [{who:"in", text:offerText(a)}];
+    renderWaitlist();
+    activeThread = {kind:"wait", id:w.id};
+    renderTabs(); renderThread();
+    setGuide(4, GUIDE.g4);
+    scrollToEl($("threadTabs"));
+  }
+  function answerWaitlist(w, yes){
+    w.answered = true;
+    pushMsg(w, "out", yes ? "JĀ" : "NĒ");
+    if(yes){
+      w.status = "booked";
+      var a = appts.filter(function(x){ return x.id===w.offeredAppt; })[0];
+      if(a){
+        a.status = "refill";
+        a.refilledBy = w.name;
+        setTimeout(function(){ pushMsg(w, "in", "[" + clinicName() + "] Paldies! Jūsu vizīte ir rezervēta rīt, " + dateStr + " plkst. " + a.time + ". Gaidīsim Jūs!"); }, 700);
+      }
+      setStep(5);
+    } else {
+      w.status = "waiting";
+      w.answered = false;
+      setTimeout(function(){ pushMsg(w, "in", "Saprotam, paldies par atbildi! Paziņosim, ja atbrīvosies cits laiks."); }, 700);
+    }
+    renderAppts(); renderWaitlist(); renderTabs(); updateStats(); updateReplyBar(); checkResult();
+    if(yes){
+      setGuide(5, GUIDE.g5);
+      setTimeout(function(){ scrollToEl($("resultBanner")); }, 450);
+    }
+  }
+
+  /* ---------- Stats & result ---------- */
+  function updateStats(){
+    $("stSent").textContent = sent ? appts.length : 0;
+    $("stOk").textContent = appts.filter(function(a){return a.status==="ok";}).length;
+    $("stFree").textContent = freedAppts().length;
+    $("stRefill").textContent = appts.filter(function(a){return a.status==="refill";}).length;
+  }
+  function checkResult(){
+    var ok = appts.filter(function(a){return a.status==="ok";}).length;
+    var refill = appts.filter(function(a){return a.status==="refill";}).length;
+    var freed = freedAppts().length;
+    var banner = $("resultBanner");
+    if(refill>0 || (ok>0 && freed===0 && appts.every(function(a){return a.answered || a.status==="refill";}))){
+      banner.classList.remove("hidden");
+      $("resetBtn").classList.remove("hidden");
+      var saved = ok + refill;
+      $("resultText").textContent = refill>0
+        ? refill + (refill===1 ? " atbrīvots laiks → aizpildīts" : " atbrīvoti laiki → aizpildīti") + " no gaidīšanas saraksta"
+        : "Visas vizītes apstiprinātas — neviens laiks nepaliek tukšs";
+      $("moneySaved").textContent = "€" + (saved*AVG_VISIT);
+      $("moneyDetail").textContent = saved + (saved===1 ? " saglabāta vizīte" : " saglabātas vizītes") + " × €" + AVG_VISIT + " (vidējā vizītes vērtība)";
+      $("moneyMonth").textContent = "Ja tā katru darba dienu: ≈ €" + (saved*AVG_VISIT*20) + " mēnesī";
+      if(refill>0) setStep(5);
+    }
+  }
+  $("resetBtn").addEventListener("click", function(){ location.reload(); });
+
+  /* ---------- Init ---------- */
+  renderAppts();
+  updateStats();
+  setGuide(1, GUIDE.g1);
+})();
+</script>
+</body>
+</html>
