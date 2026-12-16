@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ozola galds — restorāns Rīgā | Mūsdienīga latviešu virtuve</title>
+<meta name="description" content="Restorāns Ozola galds Rīgas centrā — sezonāla latviešu virtuve, silta viesmīlība un ēdienkarte no vietējiem produktiem. Rezervē galdiņu: +371 29 123 456.">
+<style>
+  :root{
+    --cream:#faf4e8;
+    --paper:#fffdf7;
+    --brown:#2e1f14;
+    --brown-soft:#5a4633;
+    --terra:#b05227;
+    --terra-dark:#8f3f1d;
+    --amber:#c98a2d;
+    --line:#e7dcc6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--brown);line-height:1.6}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* Top bar + nav */
+  .topbar{background:var(--brown);color:#f3e7d3;font-family:Arial,Helvetica,sans-serif;font-size:.85rem}
+  .topbar .wrap{display:flex;justify-content:space-between;gap:14px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+  .topbar a{color:#f3e7d3;text-decoration:none;font-weight:700}
+  nav{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;flex-wrap:wrap}
+  .logo{font-size:1.55rem;font-weight:700;letter-spacing:.02em;color:var(--brown);text-decoration:none}
+  .logo em{font-style:normal;color:var(--terra)}
+  .nav-links{display:flex;gap:26px;font-family:Arial,Helvetica,sans-serif;font-size:.95rem;flex-wrap:wrap}
+  .nav-links a{color:var(--brown-soft);text-decoration:none}
+  .nav-links a:hover{color:var(--terra)}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:.98rem;text-decoration:none;transition:background .18s ease,transform .18s ease}
+  .btn-terra{background:var(--terra);color:#fff}
+  .btn-terra:hover{background:var(--terra-dark);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--brown);border:2px solid var(--brown)}
+  .btn-ghost:hover{background:var(--brown);color:var(--cream)}
+
+  /* Hero */
+  .hero{
+    background:
+      radial-gradient(700px 320px at 85% 10%, rgba(201,138,45,.35), rgba(201,138,45,0) 60%),
+      radial-gradient(600px 300px at 8% 90%, rgba(176,82,39,.28), rgba(176,82,39,0) 60%),
+      linear-gradient(150deg,#3a2718 0%,#2e1f14 55%,#241708 100%);
+    color:var(--cream);
+  }
+  .hero .wrap{padding:84px 20px 76px;text-align:center}
+  .hero .kicker{font-family:Arial,Helvetica,sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:.8rem;color:var(--amber);margin-bottom:18px}
+  .hero h1{font-size:clamp(2.4rem,6vw,3.9rem);line-height:1.08;font-weight:700;max-width:760px;margin:0 auto}
+  .hero h1 em{font-style:italic;color:#e9b558}
+  .hero p{margin:22px auto 0;max-width:600px;font-size:1.13rem;color:#ead9bd}
+  .hero-cta{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero .btn-ghost{color:var(--cream);border-color:var(--cream)}
+  .hero .btn-ghost:hover{background:var(--cream);color:var(--brown)}
+  .hero-meta{margin-top:36px;font-family:Arial,Helvetica,sans-serif;font-size:.9rem;color:#cdb894}
+
+  section{padding:64px 0}
+  .sec-head{text-align:center;margin-bottom:38px}
+  .sec-head .kicker{font-family:Arial,Helvetica,sans-serif;letter-spacing:.24em;text-transform:uppercase;font-size:.78rem;color:var(--terra);margin-bottom:10px}
+  .sec-head h2{font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.15}
+  .sec-head p{color:var(--brown-soft);max-width:560px;margin:12px auto 0;font-size:1.05rem}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+  .about-grid p{color:var(--brown-soft);font-size:1.06rem;margin-bottom:16px}
+  .about-grid p strong{color:var(--brown)}
+  .about-art{
+    border-radius:18px;min-height:300px;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 14px, rgba(255,255,255,0) 14px 28px),
+      radial-gradient(420px 240px at 70% 20%, rgba(233,181,88,.55), rgba(233,181,88,0) 65%),
+      linear-gradient(160deg,#6b4423,#3a2718);
+    display:flex;align-items:flex-end;padding:26px;color:#f7ead2;
+    box-shadow:0 18px 40px rgba(46,31,20,.25);
+  }
+  .about-art .art-cap{font-style:italic;font-size:1.05rem}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+  .stat .num{font-size:1.7rem;font-weight:700;color:var(--terra)}
+  .stat .lbl{font-family:Arial,Helvetica,sans-serif;font-size:.85rem;color:var(--brown-soft)}
+
+  /* Menu */
+  .menu-band{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:34px 44px}
+  .menu-col h3{font-size:1.25rem;color:var(--terra);border-bottom:2px solid var(--amber);padding-bottom:8px;margin-bottom:18px}
+  .dish{margin-bottom:18px}
+  .dish .row{display:flex;align-items:baseline;gap:10px}
+  .dish .name{font-weight:700;font-size:1.05rem}
+  .dish .dots{flex:1;border-bottom:2px dotted #cbb894}
+  .dish .price{font-weight:700;color:var(--terra);white-space:nowrap}
+  .dish .desc{color:var(--brown-soft);font-size:.94rem;font-style:italic}
+  .menu-note{text-align:center;margin-top:36px;color:var(--brown-soft);font-style:italic}
+
+  /* Gallery */
+  .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .tile{border-radius:16px;min-height:190px;display:flex;align-items:flex-end;padding:18px;color:#fff;box-shadow:0 10px 26px rgba(46,31,20,.18)}
+  .tile span{font-size:1.05rem;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+  .t1{background:radial-gradient(300px 180px at 70% 15%, rgba(255,214,140,.7), rgba(255,214,140,0) 60%),linear-gradient(155deg,#8a4b21,#4a2a12)}
+  .t2{background:radial-gradient(300px 180px at 25% 20%, rgba(255,190,160,.65), rgba(255,190,160,0) 60%),linear-gradient(155deg,#7a3b2e,#3c1d16)}
+  .t3{background:radial-gradient(300px 180px at 75% 80%, rgba(190,220,150,.55), rgba(190,220,150,0) 60%),linear-gradient(155deg,#55663a,#2c3620)}
+  .t4{background:radial-gradient(300px 180px at 30% 75%, rgba(255,225,170,.6), rgba(255,225,170,0) 60%),linear-gradient(155deg,#96682c,#4f3410)}
+  .t5{background:radial-gradient(300px 180px at 70% 25%, rgba(255,170,150,.6), rgba(255,170,150,0) 60%),linear-gradient(155deg,#7c4a3a,#402418)}
+  .t6{background:radial-gradient(300px 180px at 25% 15%, rgba(240,210,150,.65), rgba(240,210,150,0) 60%),linear-gradient(155deg,#5d4630,#2e2013)}
+
+  /* Reviews */
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .review{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .review .stars{color:var(--amber);letter-spacing:.2em;margin-bottom:12px}
+  .review p{font-style:italic;color:var(--brown-soft)}
+  .review .who{margin-top:14px;font-family:Arial,Helvetica,sans-serif;font-size:.9rem;font-weight:700;color:var(--brown)}
+
+  /* Contacts */
+  .contact-band{background:linear-gradient(150deg,#3a2718,#241708);color:var(--cream)}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px}
+  .contact-grid h3{color:#e9b558;margin-bottom:12px;font-size:1.2rem}
+  .contact-grid p,.contact-grid li{color:#ead9bd;font-size:1rem}
+  .contact-grid ul{list-style:none}
+  .contact-grid li{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between}
+  .contact-grid li:last-child{border-bottom:none}
+  .contact-grid a{color:#fff;font-weight:700;text-decoration:none}
+  .contact-grid a:hover{text-decoration:underline}
+
+  footer{background:var(--brown);color:#cdb894;font-family:Arial,Helvetica,sans-serif;font-size:.88rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+  footer .sample{opacity:.75;font-style:italic}
+
+  @media (max-width:760px){
+    .about-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .hero .wrap{padding:56px 20px 52px}
+    section{padding:46px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Brīvības iela 84, Rīga · O–Sv 12.00–23.00</span>
+    <span>Rezervācijas: <a href="tel:+37129123456">+371 29 123 456</a></span>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#">Ozola <em>galds</em></a>
+    <div class="nav-links">
+      <a href="#par-mums">Par mums</a>
+      <a href="#edienkarte">Ēdienkarte</a>
+      <a href="#galerija">Galerija</a>
+      <a href="#atsauksmes">Atsauksmes</a>
+      <a href="#kontakti">Kontakti</a>
+    </div>
+    <a class="btn btn-terra" href="tel:+37129123456">Rezervēt galdiņu</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Restorāns · Rīgas centrs</div>
+    <h1>Latviešu virtuve, <em>kā to gatavo mājās</em> — tikai labāk</h1>
+    <p>Sezonāli ēdieni no Latvijas zemnieku produktiem, silta koka interjera gaisotne un viesmīlība, kuras dēļ pie mums atgriežas.</p>
+    <div class="hero-cta">
+      <a class="btn btn-terra" href="tel:+37129123456">Rezervēt galdiņu</a>
+      <a class="btn btn-ghost" href="#edienkarte">Skatīt ēdienkarti</a>
+    </div>
+    <div class="hero-meta">Pusdienu piedāvājums darbdienās 12.00–15.00 · Terase vasarā · Banketi līdz 40 viesiem</div>
+  </div>
+</header>
+
+<section id="par-mums">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Par mums</div>
+      <h2>Ģimenes restorāns ar sirdi kopš 2012. gada</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p><strong>Ozola galds</strong> sākās kā mazs ģimenes sapnis — pagatavot ēdienu, kas garšo kā svētdienas pusdienas pie vecmāmiņas, bet izskatās kā labākajos Rīgas restorānos.</p>
+        <p>Katru rītu paši izvēlamies produktus Centrāltirgū un pie zemniekiem no Vidzemes. Maizi cepam savā krāsnī, mērces un desertus gatavojam no nulles — nekādu pusfabrikātu.</p>
+        <p>Mūsu šefpavārs Andris Ozols 15 gadus strādājis Latvijas un Skandināvijas virtuvēs. Viņa princips ir vienkāršs: <strong>mazāk sastāvdaļu, vairāk garšas.</strong></p>
+        <div class="stats">
+          <div class="stat"><div class="num">13</div><div class="lbl">gadi Rīgā</div></div>
+          <div class="stat"><div class="num">4,8</div><div class="lbl">Google vērtējums</div></div>
+          <div class="stat"><div class="num">64</div><div class="lbl">sēdvietas + terase</div></div>
+        </div>
+      </div>
+      <div class="about-art"><div class="art-cap">“Ēdiens, kas pulcē ģimeni pie viena galda.”</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="edienkarte" class="menu-band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Ēdienkarte</div>
+      <h2>Šīs sezonas ēdienkarte</h2>
+      <p>Ēdienkarte mainās līdz ar sezonu — šobrīd virtuvē valda rudens: meža sēnes, sakņu dārzeņi un lēni sautēta gaļa.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-col">
+        <h3>Uzkodas</h3>
+        <div class="dish"><div class="row"><span class="name">Baraviku krēmzupa</span><span class="dots"></span><span class="price">€8,50</span></div><div class="desc">Ar trifeļu eļļu un pašu ceptu sēklu maizi</div></div>
+        <div class="dish"><div class="row"><span class="name">Mazsālīts lasis</span><span class="dots"></span><span class="price">€11,00</span></div><div class="desc">Ar diļļu krēmu, marinētu gurķi un rudzu čipsiem</div></div>
+        <div class="dish"><div class="row"><span class="name">Biešu karpačo</span><span class="dots"></span><span class="price">€7,50</span></div><div class="desc">Ar kazas sieru, riekstiem un medus–sinepju mērci</div></div>
+        <div class="dish"><div class="row"><span class="name">Kartupeļu pankūkas</span><span class="dots"></span><span class="price">€6,90</span></div><div class="desc">Ar skābo krējumu un brūkleņu ievārījumu</div></div>
+      </div>
+      <div class="menu-col">
+        <h3>Pamatēdieni</h3>
+        <div class="dish"><div class="row"><span class="name">Lēni sautēti liellopa vaigi</span><span class="dots"></span><span class="price">€19,50</span></div><div class="desc">Sarkanvīna mērcē, ar sakņu dārzeņu biezeni</div></div>
+        <div class="dish"><div class="row"><span class="name">Cepta zandarta fileja</span><span class="dots"></span><span class="price">€17,90</span></div><div class="desc">Ar sviestā ceptiem kartupeļiem un diļļu mērci</div></div>
+        <div class="dish"><div class="row"><span class="name">Cūkgaļas cepetis</span><span class="dots"></span><span class="price">€15,50</span></div><div class="desc">Ar štovētiem kāpostiem un ābolu biezeni</div></div>
+        <div class="dish"><div class="row"><span class="name">Ķirbja risoto</span><span class="dots"></span><span class="price">€13,90</span></div><div class="desc">Ar parmezānu un grauzdētām ķirbju sēklām</div></div>
+      </div>
+      <div class="menu-col">
+        <h3>Deserti un dzērieni</h3>
+        <div class="dish"><div class="row"><span class="name">Rupjmaizes kārtojums</span><span class="dots"></span><span class="price">€6,50</span></div><div class="desc">Ar brūkleņu ievārījumu un putukrējumu</div></div>
+        <div class="dish"><div class="row"><span class="name">Ābolu pīrāgs ar karameli</span><span class="dots"></span><span class="price">€6,90</span></div><div class="desc">Silts, ar vaniļas saldējumu</div></div>
+        <div class="dish"><div class="row"><span class="name">Mājas bērzu sulas limonāde</span><span class="dots"></span><span class="price">€4,00</span></div><div class="desc">Ar piparmētru un citronu</div></div>
+        <div class="dish"><div class="row"><span class="name">Latvijas ābolu sidrs 0,33 l</span><span class="dots"></span><span class="price">€5,50</span></div><div class="desc">No Abavas vīna darītavas</div></div>
+      </div>
+    </div>
+    <p class="menu-note">Alerģiju gadījumā jautājiet viesmīlim — lielāko daļu ēdienu varam pielāgot. Pusdienu piedāvājums darbdienās: zupa + pamatēdiens €9,90.</p>
+  </div>
+</section>
+
+<section id="galerija">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Galerija</div>
+      <h2>No mūsu virtuves un zāles</h2>
+    </div>
+    <div class="gal">
+      <div class="tile t1"><span>Rudens ēdienkarte</span></div>
+      <div class="tile t2"><span>Šefpavāra īpašais</span></div>
+      <div class="tile t3"><span>Svaigi no tirgus</span></div>
+      <div class="tile t4"><span>Deserti katru dienu</span></div>
+      <div class="tile t5"><span>Banketi un svinības</span></div>
+      <div class="tile t6"><span>Mājīgā zāle</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="atsauksmes" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Atsauksmes</div>
+      <h2>Ko saka viesi</h2>
+    </div>
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><p>“Labākā baraviku zupa Rīgā, bez jokiem. Apkalpošana silta, cenas godīgas. Rezervējam galdiņu katru mēnesi.”</p><div class="who">— Līga M., pastāvīgā viese</div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>“Svinējām mammas 60 gadu jubileju 30 viesiem. Ēdiens, telpa un organizācija — viss līmenī, bez neviena stresa mirkļa.”</p><div class="who">— Kaspars B., banketa viesis</div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>“Beidzot vieta, kur ārzemju viesus var vest bez kauna. Latviešu virtuve, ko saprot un slavē visi.”</p><div class="who">— Jānis R., uzņēmējs</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakti" class="contact-band">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:34px">
+      <div class="kicker" style="color:#e9b558">Rezervācija un kontakti</div>
+      <h2 style="color:#fff">Gaidsim ciemos</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <h3>Adrese</h3>
+        <p>Brīvības iela 84<br>Rīga, LV-1001<br><br>Autostāvvieta pagalmā — viesiem bez maksas.</p>
+      </div>
+      <div>
+        <h3>Darba laiks</h3>
+        <ul>
+          <li><span>Otrdiena–Ceturtdiena</span><span>12.00–22.00</span></li>
+          <li><span>Piektdiena–Sestdiena</span><span>12.00–23.00</span></li>
+          <li><span>Svētdiena</span><span>12.00–21.00</span></li>
+          <li><span>Pirmdiena</span><span>Slēgts</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Rezervēt galdiņu</h3>
+        <p>Tālrunis: <a href="tel:+37129123456">+371 29 123 456</a><br>E-pasts: <a href="mailto:galdins@ozolagalds.lv">galdins@ozolagalds.lv</a><br><br>Grupām virs 10 viesiem un banketiem — zvaniet, sastādīsim īpašu ēdienkarti.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Restorāns “Ozola galds” · Brīvības iela 84, Rīga</span>
+    <span class="sample">Paraugs — izveidoja TRILLIAN</span>
+  </div>
+</footer>
+
+</body>
+</html>

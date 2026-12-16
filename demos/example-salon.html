@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURA — skaistumkopšanas salons Rīgā | Mati, nagi, sejas kopšana</title>
+<meta name="description" content="Skaistumkopšanas salons AURA Rīgā — matu griezumi un krāsošana, manikīrs, sejas procedūras un masāža. Pieraksts: +371 27 345 678.">
+<style>
+  :root{
+    --ivory:#faf7f3;
+    --paper:#ffffff;
+    --blush:#f3e2da;
+    --rose:#b76e79;
+    --rose-dark:#9d5561;
+    --gold:#c6a15b;
+    --ink:#33302e;
+    --muted:#7a726c;
+    --line:#eadfd6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,.logo{font-family:Georgia,'Times New Roman',serif;font-weight:600}
+
+  .topbar{background:var(--ink);color:#e9ded4;font-size:.85rem}
+  .topbar .wrap{display:flex;justify-content:space-between;gap:14px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+  .topbar a{color:#fff;text-decoration:none;font-weight:700}
+  nav{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;flex-wrap:wrap}
+  .logo{font-size:1.7rem;letter-spacing:.34em;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--rose)}
+  .nav-links{display:flex;gap:24px;font-size:.95rem;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);text-decoration:none}
+  .nav-links a:hover{color:var(--rose)}
+  .btn{display:inline-block;padding:13px 28px;border-radius:999px;font-weight:700;font-size:.97rem;text-decoration:none;transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+  .btn-rose{background:linear-gradient(150deg,#c9838f,var(--rose-dark));color:#fff;box-shadow:0 6px 18px rgba(183,110,121,.3)}
+  .btn-rose:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(183,110,121,.4)}
+  .btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn-line:hover{background:var(--ink);color:#fff}
+
+  /* Hero */
+  .hero{background:
+      radial-gradient(640px 300px at 88% 8%, rgba(198,161,91,.22), rgba(198,161,91,0) 60%),
+      radial-gradient(700px 340px at 6% 95%, rgba(183,110,121,.20), rgba(183,110,121,0) 62%),
+      linear-gradient(160deg,#fdf3ee,#f7e7de 55%,#f3ded2);
+  }
+  .hero .wrap{padding:78px 20px 70px;text-align:center}
+  .hero .kicker{letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;color:var(--rose);margin-bottom:16px}
+  .hero h1{font-size:clamp(2.3rem,5.6vw,3.6rem);line-height:1.12;max-width:720px;margin:0 auto}
+  .hero h1 em{font-style:italic;color:var(--rose)}
+  .hero p{margin:20px auto 0;max-width:560px;color:var(--muted);font-size:1.1rem}
+  .hero-cta{margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero-meta{margin-top:30px;font-size:.9rem;color:var(--muted)}
+
+  section{padding:62px 0}
+  .sec-head{text-align:center;margin-bottom:38px}
+  .sec-head .kicker{letter-spacing:.26em;text-transform:uppercase;font-size:.76rem;color:var(--rose);margin-bottom:10px}
+  .sec-head h2{font-size:clamp(1.8rem,4vw,2.35rem)}
+  .sec-head p{color:var(--muted);max-width:540px;margin:10px auto 0}
+
+  /* Services */
+  .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .svc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 6px 20px rgba(51,48,46,.05)}
+  .svc h3{font-size:1.3rem;margin-bottom:4px}
+  .svc .sub{color:var(--rose);font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+  .svc .row{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .svc .row:last-child{border-bottom:none}
+  .svc .name{flex:1}
+  .svc .time{color:var(--muted);font-size:.86rem;white-space:nowrap}
+  .svc .price{font-weight:700;color:var(--rose-dark);white-space:nowrap}
+
+  /* Masters */
+  .masters-band{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .masters{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+  .master{text-align:center;background:var(--ivory);border:1px solid var(--line);border-radius:16px;padding:30px 22px}
+  .avatar{width:88px;height:88px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:1.7rem;color:#fff;box-shadow:0 8px 20px rgba(51,48,46,.18)}
+  .a1{background:linear-gradient(150deg,#d29aa4,#9d5561)}
+  .a2{background:linear-gradient(150deg,#d9b878,#a97f35)}
+  .a3{background:linear-gradient(150deg,#a8b8a2,#5f7a58)}
+  .master h3{font-size:1.2rem}
+  .master .role{color:var(--rose);font-size:.9rem;text-transform:uppercase;letter-spacing:.08em;margin:4px 0 10px}
+  .master p{color:var(--muted);font-size:.95rem}
+
+  /* Why us */
+  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .why-item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .why-item .mark{width:40px;height:40px;border-radius:50%;background:var(--blush);color:var(--rose-dark);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:1.15rem;margin-bottom:12px}
+  .why-item h3{font-size:1.08rem;margin-bottom:6px}
+  .why-item p{color:var(--muted);font-size:.95rem}
+
+  /* Booking */
+  .book{background:linear-gradient(150deg,#3a3532,#262220);color:#f3ece5;border-radius:20px;padding:44px 34px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+  .book h2{font-size:1.9rem;margin-bottom:12px}
+  .book p{color:#cfc4b8}
+  .book .details{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:24px}
+  .book .details li{list-style:none;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:12px}
+  .book .details li:last-child{border-bottom:none}
+  .book a{color:#fff;font-weight:700;text-decoration:none}
+  .book a:hover{text-decoration:underline}
+  .book .btn-rose{margin-top:20px}
+
+  footer{background:var(--ink);color:#b7aa9e;font-size:.88rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+  footer .sample{opacity:.75;font-style:italic}
+
+  @media (max-width:760px){
+    .book{grid-template-columns:1fr}
+    .hero .wrap{padding:54px 20px 48px}
+    section{padding:44px 0}
+    .logo{letter-spacing:.22em}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Aleksandra Čaka iela 45, Rīga · P–S 9.00–20.00</span>
+    <span>Pieraksts: <a href="tel:+37127345678">+371 27 345 678</a></span>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#">AUR<span>A</span></a>
+    <div class="nav-links">
+      <a href="#pakalpojumi">Pakalpojumi</a>
+      <a href="#meistari">Meistari</a>
+      <a href="#kapec-mes">Kāpēc mēs</a>
+      <a href="#pieraksts">Pieraksts</a>
+    </div>
+    <a class="btn btn-rose" href="tel:+37127345678">Pierakstīties</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Skaistumkopšanas salons · Rīga</div>
+    <h1>Skaistums, kas sākas ar <em>rūpēm par tevi</em></h1>
+    <p>Mati, nagi, sejas kopšana un masāža vienuviet — mierīgā gaisotnē, bez steigas un ar meistariem, kuri klausās, pirms dara.</p>
+    <div class="hero-cta">
+      <a class="btn btn-rose" href="tel:+37127345678">Pierakstīties vizītei</a>
+      <a class="btn btn-line" href="#pakalpojumi">Skatīt cenas</a>
+    </div>
+    <div class="hero-meta">Pirmajai vizītei −15% matu krāsošanai · Dāvanu kartes no €25 · Strādājam arī svētdienās pēc pieraksta</div>
+  </div>
+</header>
+
+<section id="pakalpojumi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Pakalpojumi un cenas</div>
+      <h2>Viss skaistumam — vienā salonā</h2>
+      <p>Cenas norādītas ar PVN. Precīzu krāsošanas cenu meistars apstiprina pirms procedūras — nekādu pārsteigumu kasē.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc">
+        <h3>Mati</h3>
+        <div class="sub">Griezums · Krāsošana · Kopšana</div>
+        <div class="row"><span class="name">Sieviešu griezums</span><span class="time">60 min</span><span class="price">no €35</span></div>
+        <div class="row"><span class="name">Vīriešu griezums</span><span class="time">40 min</span><span class="price">€22</span></div>
+        <div class="row"><span class="name">Krāsošana vienā tonī</span><span class="time">120 min</span><span class="price">no €65</span></div>
+        <div class="row"><span class="name">Balayage / šķipsnas</span><span class="time">180 min</span><span class="price">no €95</span></div>
+        <div class="row"><span class="name">Keratīna kopšana</span><span class="time">90 min</span><span class="price">no €55</span></div>
+        <div class="row"><span class="name">Vakara frizūra</span><span class="time">60 min</span><span class="price">no €40</span></div>
+      </div>
+      <div class="svc">
+        <h3>Nagi</h3>
+        <div class="sub">Manikīrs · Pedikīrs · Dizains</div>
+        <div class="row"><span class="name">Klasiskais manikīrs</span><span class="time">45 min</span><span class="price">€25</span></div>
+        <div class="row"><span class="name">Gēllakas manikīrs</span><span class="time">75 min</span><span class="price">€38</span></div>
+        <div class="row"><span class="name">Nagu pieaudzēšana</span><span class="time">120 min</span><span class="price">no €55</span></div>
+        <div class="row"><span class="name">Pedikīrs ar gēllaku</span><span class="time">90 min</span><span class="price">€48</span></div>
+        <div class="row"><span class="name">Nagu dizains (par nagu)</span><span class="time">10 min</span><span class="price">no €2</span></div>
+        <div class="row"><span class="name">Gēllakas noņemšana</span><span class="time">20 min</span><span class="price">€8</span></div>
+      </div>
+      <div class="svc">
+        <h3>Seja un ķermenis</h3>
+        <div class="sub">Procedūras · Masāža · Uzacis</div>
+        <div class="row"><span class="name">Sejas tīrīšana</span><span class="time">75 min</span><span class="price">€55</span></div>
+        <div class="row"><span class="name">Mitrinošā sejas procedūra</span><span class="time">60 min</span><span class="price">€48</span></div>
+        <div class="row"><span class="name">Klasiskā masāža (mugura)</span><span class="time">45 min</span><span class="price">€40</span></div>
+        <div class="row"><span class="name">Visa ķermeņa masāža</span><span class="time">90 min</span><span class="price">€65</span></div>
+        <div class="row"><span class="name">Uzacu korekcija un krāsošana</span><span class="time">30 min</span><span class="price">€18</span></div>
+        <div class="row"><span class="name">Skropstu laminēšana</span><span class="time">60 min</span><span class="price">€42</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="meistari" class="masters-band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Meistari</div>
+      <h2>Iepazīsti savu meistaru</h2>
+    </div>
+    <div class="masters">
+      <div class="master">
+        <div class="avatar a1">EK</div>
+        <h3>Elīna Krūmiņa</h3>
+        <div class="role">Matu stiliste · 11 gadi</div>
+        <p>Krāsošanas un balayage speciāliste. Pirms katras krāsošanas — bezmaksas konsultācija par toni, kas piestāv tieši tev.</p>
+      </div>
+      <div class="master">
+        <div class="avatar a2">SB</div>
+        <h3>Santa Bērziņa</h3>
+        <div class="role">Nagu meistare · 8 gadi</div>
+        <p>Gēllakas un dizaina meistare. Strādā ātri un precīzi — manikīrs pusdienu pārtraukumā ir iespējams.</p>
+      </div>
+      <div class="master">
+        <div class="avatar a3">MO</div>
+        <h3>Marta Ozola</h3>
+        <div class="role">Kosmetoloģe · 9 gadi</div>
+        <p>Sejas procedūras un masāža. Sastāda mājas kopšanas plānu katrai klientei — bez liekiem produktiem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kapec-mes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Kāpēc AURA</div>
+      <h2>Mazas lietas, kas maina visu</h2>
+    </div>
+    <div class="why">
+      <div class="why-item"><div class="mark">1</div><h3>Cena zināma iepriekš</h3><p>Meistars apstiprina galīgo cenu pirms darba sākuma. Nekādu “izrādījās dārgāk” pie kases.</p></div>
+      <div class="why-item"><div class="mark">2</div><h3>Atgādinājums pirms vizītes</h3><p>Dienu pirms vizītes atsūtām SMS atgādinājumu — nepalaidīsi garām un varēsi laikus pārcelt.</p></div>
+      <div class="why-item"><div class="mark">3</div><h3>Sterili instrumenti</h3><p>Katram klientam — noslēgts, sterilizēts instrumentu komplekts, ko atver tavā klātbūtnē.</p></div>
+      <div class="why-item"><div class="mark">4</div><h3>Garantija 7 dienas</h3><p>Ja gēllaka vai griezums nedēļas laikā sagādā raizes — salabojam bez maksas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pieraksts" style="padding-top:0">
+  <div class="wrap">
+    <div class="book">
+      <div>
+        <h2>Pieraksties vizītei</h2>
+        <p>Zvani vai raksti WhatsApp — atbildam darba laikā 15 minūšu laikā. Pierakstu var pārcelt bez maksas līdz 4 stundām pirms vizītes.</p>
+        <a class="btn btn-rose" href="tel:+37127345678">+371 27 345 678</a>
+      </div>
+      <ul class="details">
+        <li><span>Adrese</span><span>Aleksandra Čaka iela 45, Rīga</span></li>
+        <li><span>Tālrunis</span><span><a href="tel:+37127345678">+371 27 345 678</a></span></li>
+        <li><span>E-pasts</span><span><a href="mailto:salons@aura.lv">salons@aura.lv</a></span></li>
+        <li><span>Pirmdiena–Piektdiena</span><span>9.00–20.00</span></li>
+        <li><span>Sestdiena</span><span>9.00–18.00</span></li>
+        <li><span>Svētdiena</span><span>pēc pieraksta</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Skaistumkopšanas salons AURA · Aleksandra Čaka iela 45, Rīga</span>
+    <span class="sample">Paraugs — izveidoja TRILLIAN</span>
+  </div>
+</footer>
+
+</body>
+</html>
