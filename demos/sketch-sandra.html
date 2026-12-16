@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandras Dumpes birojs — Grāmatvedības ārpakalpojumi Rīgā un visā Latvijā</title>
+<meta name="description" content="SIA Sandras Dumpes birojs — grāmatvedības ārpakalpojumi juridiskām un fiziskām personām kopš 2005. gada. Dokumentu sakārtošana, atskaites VID, nodokļu konsultācijas, finanšu analīze.">
+<style>
+  :root{
+    --ink:#1e2a32;
+    --ink-soft:#43565f;
+    --teal:#14555a;
+    --teal-dark:#0d3f43;
+    --teal-soft:#e7f0f0;
+    --accent:#c99a3c;
+    --accent-soft:#f7efdd;
+    --bg:#fbfaf7;
+    --card:#ffffff;
+    --line:#dde5e3;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.6;font-size:16.5px;
+  }
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:20;background:rgba(251,250,247,.94);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    width:44px;height:44px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--teal),var(--teal-dark));
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;font-size:21px;font-weight:700;letter-spacing:.5px;
+  }
+  .brand-name{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:700;line-height:1.15}
+  .brand-sub{font-size:12.5px;color:var(--ink-soft);letter-spacing:.4px;text-transform:uppercase}
+  .nav-links{display:flex;gap:26px;align-items:center;font-size:15.5px}
+  .nav-links a{color:var(--ink)}
+  .btn{
+    display:inline-block;background:var(--teal);color:#fff !important;
+    padding:11px 22px;border-radius:10px;font-weight:600;font-size:15.5px;
+    border:1px solid var(--teal);transition:background .15s ease;
+  }
+  .btn:hover{background:var(--teal-dark);text-decoration:none}
+  .btn-gold{background:var(--accent);border-color:var(--accent);color:#fff !important}
+  .btn-gold:hover{background:#b3862f}
+  .btn-ghost{background:transparent;color:var(--teal) !important}
+  .btn-ghost:hover{background:var(--teal-soft)}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 420px at 85% -60px, rgba(201,154,60,.20), transparent 60%),
+      linear-gradient(160deg,#0d3f43 0%, #14555a 58%, #1a6a70 100%);
+    color:#eef5f4;
+  }
+  .hero-inner{padding:74px 0 66px;max-width:760px}
+  .hero .kicker{
+    display:inline-block;font-size:13.5px;letter-spacing:1.6px;text-transform:uppercase;
+    color:#f2d492;border:1px solid rgba(242,212,146,.45);border-radius:999px;padding:5px 14px;margin-bottom:22px;
+  }
+  .hero h1{
+    font-family:Georgia,"Times New Roman",serif;font-weight:700;
+    font-size:clamp(32px,5.2vw,50px);line-height:1.14;margin-bottom:18px;color:#fff;
+  }
+  .hero h1 em{font-style:normal;color:#f2d492}
+  .hero p.lead{font-size:19px;color:#d7e6e4;max-width:640px;margin-bottom:30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px}
+  .hero-badges{display:flex;gap:12px;flex-wrap:wrap}
+  .badge{
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);
+    border-radius:10px;padding:10px 16px;font-size:14.5px;color:#eef5f4;
+  }
+  .badge strong{color:#fff}
+
+  /* ---------- sections ---------- */
+  section{padding:68px 0}
+  .sec-head{max-width:680px;margin-bottom:38px}
+  .sec-head .tag{
+    font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);
+    font-weight:700;margin-bottom:10px;
+  }
+  .sec-head h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,3.6vw,36px);line-height:1.2;margin-bottom:12px}
+  .sec-head p{color:var(--ink-soft)}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 24px;transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .card:hover{box-shadow:0 10px 28px rgba(20,85,90,.10);transform:translateY(-2px)}
+  .card .ico{
+    width:46px;height:46px;border-radius:11px;background:var(--teal-soft);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .card .ico svg{width:24px;height:24px;stroke:var(--teal);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:18.5px;margin-bottom:8px}
+  .card p{font-size:15.5px;color:var(--ink-soft)}
+
+  .why{background:var(--teal-soft)}
+  .why-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 34px}
+  .why-item{display:flex;gap:14px;align-items:flex-start}
+  .why-item .num{
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;
+    background:var(--teal);color:#fff;font-weight:700;font-size:15px;
+    display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .why-item h3{font-size:17.5px;margin-bottom:3px}
+  .why-item p{font-size:15.5px;color:var(--ink-soft)}
+
+  .offer{
+    background:var(--accent-soft);border:1px solid #eadfae;border-radius:var(--radius);
+    padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+  }
+  .offer h3{font-family:Georgia,serif;font-size:23px;margin-bottom:4px}
+  .offer p{color:var(--ink-soft)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{border-left:3px solid var(--accent);padding:4px 0 4px 20px}
+  .step .s-num{font-family:Georgia,serif;font-size:30px;color:var(--accent);line-height:1}
+  .step h3{font-size:17.5px;margin:8px 0 5px}
+  .step p{font-size:15.5px;color:var(--ink-soft)}
+
+  /* ---------- contact ---------- */
+  .contact{background:#fff;border-top:1px solid var(--line)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  .c-row{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
+  .c-row .ico{
+    width:40px;height:40px;flex:0 0 auto;border-radius:10px;background:var(--teal-soft);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .c-row .ico svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .c-row h4{font-size:15px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-soft);margin-bottom:2px}
+  .c-row p{font-size:16.5px}
+  form{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  form h3{font-family:Georgia,serif;font-size:21px;margin-bottom:6px}
+  form p.hint{font-size:14.5px;color:var(--ink-soft);margin-bottom:18px}
+  label{display:block;font-size:14.5px;font-weight:600;margin:14px 0 6px}
+  input,textarea{
+    width:100%;padding:12px 14px;border:1px solid #c8d3d0;border-radius:9px;
+    font:inherit;font-size:15.5px;background:#fff;color:var(--ink);
+  }
+  input:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+  textarea{resize:vertical;min-height:96px}
+  form .btn{width:100%;margin-top:20px;cursor:pointer;font:inherit}
+  .form-note{display:none;margin-top:14px;background:var(--accent-soft);border:1px solid #eadfae;
+    border-radius:9px;padding:12px 14px;font-size:14.5px}
+
+  footer{background:var(--teal-dark);color:#cfe0dd;padding:34px 0;font-size:14.5px}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  footer a{color:#f2d492}
+  .sketch-mark{opacity:.75;font-size:13px}
+
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .nav-links a:not(.btn){display:none}
+  }
+  @media (max-width:560px){
+    .grid,.why-list{grid-template-columns:1fr}
+    .hero-inner{padding:52px 0 48px}
+    section{padding:50px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="brand-mark">SD</div>
+      <div>
+        <div class="brand-name">Sandras Dumpes birojs</div>
+        <div class="brand-sub">Grāmatvedības ārpakalpojumi</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#pakalpojumi">Pakalpojumi</a>
+      <a href="#kapec-mes">Kāpēc mēs</a>
+      <a href="#kontakti">Kontakti</a>
+      <a class="btn" href="#kontakti">Pieteikt konsultāciju</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-inner">
+    <span class="kicker">Kopš 2005. gada</span>
+    <h1>Grāmatvedība, kurai varat <em>uzticēties</em> — kā savējai</h1>
+    <p class="lead">Nodarbojamies ar grāmatvedības ārpakalpojumu sniegšanu gan juridiskām, gan fiziskām personām. Jūs nododat dokumentus — mēs parūpējamies par pārējo.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#kontakti">Piesakies uz konsultāciju</a>
+      <a class="btn btn-ghost" href="#pakalpojumi" style="color:#fff !important;border-color:rgba(255,255,255,.5)">Skatīt pakalpojumus</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge"><strong>20+</strong> gadu pieredze</div>
+      <div class="badge">Civiltiesiskā <strong>apdrošināšana</strong></div>
+      <div class="badge">Sadarbība <strong>visā Latvijā</strong> — arī attālināti</div>
+    </div>
+  </div>
+</div>
+
+<section id="pakalpojumi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Pakalpojumi</div>
+      <h2>Ko mēs varam paņemt uz sevi</h2>
+      <p>Pakalpojumus nodrošinām Rīgā un Rīgas rajonā, bet, atsūtot dokumentus uz mūsu biroja adresi, sadarbība iespējama visā Latvijas teritorijā.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></div>
+        <h3>Dokumentu sakārtošana</h3>
+        <p>Sakārtosim Jūsu iesniegtos grāmatvedības dokumentus atbilstoši likumdošanas prasībām.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Uzskaite programmā Tilde Jumis Pro</h3>
+        <p>Reģistrēsim Jūsu datus licencētā grāmatvedības programmā Tilde Jumis Pro, kas ļauj grāmatvedību veikt arī attālināti.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-8M21 20H3"/></svg></div>
+        <h3>Atskaites un deklarācijas</h3>
+        <p>Sagatavosim finanšu atskaites un iesniegsim VID, kā arī citās institūcijās. Sagatavosim arī gada ienākumu deklarācijas.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Nodokļu konsultācijas</h3>
+        <p>Sniegsim nodokļu konsultācijas, norādot uz iespējamiem nodokļu riskiem vai to optimizēšanas iespējām.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19a8 8 0 1 1 2.3 5.7"/><path d="M4 19l-1 3M4 19l3-1" transform="translate(2 -2)"/><path d="M8 15l3-4 3 2 4-5"/></svg></div>
+        <h3>Finansiālās darbības analīze</h3>
+        <p>Veiksim Jūsu uzņēmuma finansiālās darbības analīzi, lai lēmumus varētu pieņemt ar skaidru ainu par cipariem.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>Uzņēmumu dibināšana un likvidēšana</h3>
+        <p>Palīdzēsim dibināt Jūsu uzņēmumu, kā arī sakārtot vecā uzņēmuma likvidēšanu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="kapec-mes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Kāpēc mēs</div>
+      <h2>Jūs varat mums uzticēties</h2>
+      <p>Grāmatvedība sākas ar iepazīšanos un pāraug ilgtermiņa sadarbībā un savstarpējā uzticībā.</p>
+    </div>
+    <div class="why-list">
+      <div class="why-item">
+        <div class="num">1</div>
+        <div>
+          <h3>Organizēta un disciplinēta komanda</h3>
+          <p>Profesionāla grāmatvežu komanda ar augstu organizētību un disciplīnu ikdienas darbā.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="num">2</div>
+        <div>
+          <h3>Rūpējamies kā par savējām</h3>
+          <p>Ļoti atbildīgi izturamies pret savu darbu un par Jūsu atskaitēm rūpēsimies kā par savējām.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="num">3</div>
+        <div>
+          <h3>Civiltiesiskā apdrošināšana</h3>
+          <p>Uz visiem mūsu sniegtajiem pakalpojumiem pieejama civiltiesiskā apdrošināšana.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="num">4</div>
+        <div>
+          <h3>Konfidencialitāte un drošība</h3>
+          <p>Garantējam Jūsu datu konfidencialitāti un drošību visā sadarbības laikā.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="num">5</div>
+        <div>
+          <h3>Vienmēr aktuāla informācija</h3>
+          <p>Pastāvīgi apmeklējam kursus par grāmatvedību un nodokļiem, tāpēc saņemsiet visjaunāko informāciju.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="num">6</div>
+        <div>
+          <h3>Arī Jūsu telpās, ja vajag</h3>
+          <p>Nepieciešamības gadījumā grāmatvedības kārtošanu varam veikt arī Jūsu telpās.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Sadarbība</div>
+      <h2>Kā sākas sadarbība</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="s-num">01</div>
+        <h3>Iepazīšanās</h3>
+        <p>Grāmatvedība sākas ar iepazīšanos — pārrunājam Jūsu uzņēmuma vajadzības un sadarbības apjomu.</p>
+      </div>
+      <div class="step">
+        <div class="s-num">02</div>
+        <h3>Dokumentu nodošana</h3>
+        <p>Nododat dokumentus klātienē Rīgas birojā vai atsūtāt pa pastu — pārējo sakārtojam mēs.</p>
+      </div>
+      <div class="step">
+        <div class="s-num">03</div>
+        <h3>Ikmēneša apkalpošana</h3>
+        <p>Apmaksa tiek noteikta pēc Jūsu dokumentu skaita un darījumu sarežģītības — cena pēc vienošanās.</p>
+      </div>
+    </div>
+    <div style="height:34px"></div>
+    <div class="offer">
+      <div>
+        <h3>Kļūstiet par mūsu klientu</h3>
+        <p>Jauniem klientiem — 25% atlaide pirmajam sadarbības mēnesim.</p>
+      </div>
+      <a class="btn btn-gold" href="#kontakti">Sazināties</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakti">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Kontakti</div>
+      <h2>Ir jautājumi? Piesakieties uz konsultāciju</h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="c-row">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <div>
+            <h4>Adrese</h4>
+            <p>Tallinas iela 94A, Latgales priekšpilsēta,<br>Rīga, LV-1009</p>
+          </div>
+        </div>
+        <div class="c-row">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+          <div>
+            <h4>Tālrunis</h4>
+            <p>+371 22301365<br>+371 26455081<br>+371 29490480</p>
+          </div>
+        </div>
+        <div class="c-row">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div>
+            <h4>E-pasts</h4>
+            <p><a href="mailto:sdbirojs@inbox.lv">sdbirojs@inbox.lv</a></p>
+          </div>
+        </div>
+        <div class="c-row">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <div>
+            <h4>Darba laiks</h4>
+            <p>Pirmdiena–piektdiena: 9.00–17.00</p>
+          </div>
+        </div>
+      </div>
+      <form id="contact-form" novalidate>
+        <h3>Rakstiet mums</h3>
+        <p class="hint">Aizpildiet formu, un mēs sazināsimies ar Jums tuvākajā darba laikā.</p>
+        <label for="f-name">Vārds, uzvārds</label>
+        <input id="f-name" type="text" name="name" autocomplete="name" placeholder="Jūsu vārds">
+        <label for="f-contact">E-pasts vai tālrunis</label>
+        <input id="f-contact" type="text" name="contact" placeholder="kā ar Jums sazināties">
+        <label for="f-msg">Ziņojums</label>
+        <textarea id="f-msg" name="message" placeholder="Pastāstiet īsi, kāds pakalpojums Jums nepieciešams"></textarea>
+        <button class="btn" type="submit">Nosūtīt pieprasījumu</button>
+        <div class="form-note" id="form-note">Šī ir mājaslapas skice — forma pagaidām neko nesūta. Īstajā versijā pieprasījums nonāks biroja e-pastā.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      SIA "Sandras Dumpes birojs" · Reģ. Nr. 40003730037 · Dibināts 2005. gada 25. februārī<br>
+      <a href="https://www.sdbirojs.lv">www.sdbirojs.lv</a> · <a href="mailto:sdbirojs@inbox.lv">sdbirojs@inbox.lv</a>
+    </div>
+    <div class="sketch-mark">Skice — sagatavoja TRILLIAN</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('form-note').style.display = 'block';
+  });
+</script>
+</body>
+</html>
