@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AURUM — premium auto detailing studija Rīgā | Keramiskais pārklājums un pulēšana</title>
+<meta name="description" content="AURUM — premium auto detailing studija Rīgā: krāsas korekcija, keramiskais pārklājums un salona kopšana. Pieraksts: +371 29 876 543.">
+<style>
+  [hidden]{display:none!important}
+  :root{
+    --bg:#0a0a0c; --bg2:#101014; --panel:#141419; --panel2:#191920;
+    --gold:#e3ac45; --gold-bright:#f3c96b; --gold-deep:#9a6d1e;
+    --ink:#f4efe6; --ink-soft:#cfc8ba; --muted:#9a917f; --line:rgba(227,172,69,.22);
+    --shadow:0 24px 60px rgba(0,0,0,.55);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{line-height:1.18;font-weight:800;letter-spacing:.01em}
+  .kicker{font-size:.8rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .gold-rule{width:64px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px;margin:14px 0 18px}
+
+  /* Top bar */
+  .topbar{background:#060607;color:#b7ad9c;font-size:.82rem;border-bottom:1px solid rgba(255,255,255,.06)}
+  .topbar .wrap{display:flex;justify-content:space-between;gap:14px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
+  .topbar a{color:var(--gold-bright);text-decoration:none;font-weight:700}
+  .topbar a:hover{text-decoration:underline}
+
+  /* Sticky header */
+  header.site{position:sticky;top:0;z-index:60;background:rgba(10,10,12,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 0;flex-wrap:wrap}
+  .logo{font-size:1.55rem;font-weight:800;letter-spacing:.42em;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:26px;font-size:.94rem;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);text-decoration:none;transition:color .18s ease}
+  .nav-links a:hover{color:var(--gold-bright)}
+  .nav-phone{font-weight:700;color:var(--ink);text-decoration:none;font-size:.97rem;white-space:nowrap}
+  .nav-phone:hover{color:var(--gold-bright)}
+  .btn{display:inline-block;padding:14px 30px;border-radius:999px;font-weight:700;font-size:.97rem;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,background .2s ease;cursor:pointer;border:none;font-family:inherit}
+  .btn-gold{background:linear-gradient(150deg,var(--gold-bright),var(--gold-deep));color:#211806;box-shadow:0 10px 26px rgba(227,172,69,.3)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(227,172,69,.42)}
+  .btn-ghost{background:rgba(10,10,12,.35);color:#fff;border:1.5px solid rgba(255,255,255,.75)}
+  .btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+
+  /* Hero with parallax layers */
+  .hero{position:relative;min-height:94vh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+  .hero-bg{position:absolute;inset:-12% 0;z-index:-3;will-change:transform}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06)}
+  .hero-glow{position:absolute;inset:0;z-index:-2;background:
+    radial-gradient(60% 50% at 78% 30%,rgba(227,172,69,.20),transparent 65%),
+    radial-gradient(45% 40% at 12% 82%,rgba(227,172,69,.12),transparent 60%)}
+  .hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,10,12,.62) 0%,rgba(10,10,12,.38) 42%,rgba(10,10,12,.88) 100%)}
+  .hero-in{padding:110px 24px 90px;width:100%}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.3rem);max-width:760px;text-shadow:0 6px 34px rgba(0,0,0,.6)}
+  .hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin-top:20px;font-size:1.13rem;color:var(--ink-soft);max-width:620px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+  .hero-cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+  .hero-meta{margin-top:34px;font-size:.92rem;color:#d9cfb8;letter-spacing:.04em}
+  .hero-meta b{color:var(--gold-bright);font-weight:700}
+
+  /* Sections */
+  section{padding:92px 0}
+  .band{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+  .sec-head{max-width:720px;margin-bottom:44px}
+  .sec-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-top:10px}
+  .sec-head p{color:var(--muted);margin-top:12px;font-size:1.02rem}
+
+  /* 3D tilt service cards */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1200px}
+  .svc{position:relative;background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:30px 28px;transform-style:preserve-3d;transition:transform .35s ease,box-shadow .35s ease;overflow:hidden}
+  .svc::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(227,172,69,.14),transparent 45%);opacity:0;transition:opacity .3s ease;pointer-events:none}
+  .svc:hover::after{opacity:1}
+  .svc .idx{font-size:.78rem;font-weight:800;letter-spacing:.3em;color:var(--gold);transform:translateZ(34px)}
+  .svc h3{font-size:1.28rem;margin:12px 0 8px;transform:translateZ(30px)}
+  .svc p{color:var(--muted);font-size:.97rem;transform:translateZ(22px)}
+  .svc .price{margin-top:18px;font-size:1.3rem;font-weight:800;color:var(--gold-bright);transform:translateZ(28px)}
+
+  /* 3D rotating showcase (coverflow) */
+  .stage{position:relative;height:480px;perspective:1600px;max-width:980px;margin:6px auto 0}
+  .panel3d{position:absolute;left:50%;top:50%;width:min(620px,84vw);aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .8s cubic-bezier(.22,.8,.28,1),opacity .8s ease;will-change:transform;background:#000}
+  .panel3d img{width:100%;height:100%;object-fit:cover;display:block}
+  .panel3d figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 22px 16px;font-weight:700;font-size:1.02rem;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));letter-spacing:.03em}
+  .stage-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(16,16,20,.82);color:var(--gold-bright);font-size:1.7rem;line-height:1;cursor:pointer;transition:background .2s ease,transform .2s ease;font-family:inherit}
+  .stage-btn:hover{background:rgba(227,172,69,.22)}
+  .stage-btn.prev{left:2px}.stage-btn.next{right:2px}
+  .stage-dots{display:flex;gap:9px;justify-content:center;margin-top:20px}
+  .stage-dots i{width:9px;height:9px;border-radius:50%;background:rgba(227,172,69,.3);transition:background .3s ease,transform .3s ease}
+  .stage-dots i.on{background:var(--gold);transform:scale(1.3)}
+
+  /* Process */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .step{background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:16px;padding:28px}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(160deg,var(--gold-bright),var(--gold-deep));color:#211806;font-weight:800;font-size:1.1rem;margin-bottom:14px;box-shadow:0 4px 14px rgba(227,172,69,.35)}
+  .step h3{font-size:1.14rem;margin-bottom:7px}
+  .step p{color:var(--muted);font-size:.97rem}
+
+  /* Booking */
+  .book{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;background:linear-gradient(160deg,#17171d,#101014);border:1px solid var(--line);border-radius:22px;padding:44px;box-shadow:var(--shadow)}
+  .book h2{font-size:clamp(1.7rem,3vw,2.3rem)}
+  .book .book-p{color:var(--muted);margin:12px 0 24px}
+  .book-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .book-form label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;font-weight:700;color:var(--ink-soft);letter-spacing:.03em}
+  .book-form input,.book-form select{background:#0c0c0f;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px 13px;color:var(--ink);font-size:.97rem;font-family:inherit;width:100%}
+  .book-form input:focus,.book-form select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+  .book-form .full{grid-column:1/-1}
+  .form-ok{grid-column:1/-1;background:rgba(227,172,69,.13);border:1px solid var(--gold);color:var(--gold-bright);border-radius:10px;padding:12px 14px;font-weight:700}
+  .details{list-style:none}
+  .details li{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.97rem}
+  .details li span:first-child{color:var(--muted)}
+  .details li span:last-child{font-weight:600;text-align:right}
+  .details a{color:var(--gold-bright);text-decoration:none}
+  .details a:hover{text-decoration:underline}
+
+  footer{padding:36px 0 44px;color:var(--muted);font-size:.93rem;border-top:1px solid rgba(255,255,255,.07)}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer .sample{color:var(--gold);font-weight:700;letter-spacing:.04em}
+
+  /* Scroll reveal */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr}
+    .book{grid-template-columns:1fr;padding:32px 24px}
+    .stage{height:400px}
+  }
+  @media (max-width:600px){
+    .svc-grid{grid-template-columns:1fr}
+    .book-form{grid-template-columns:1fr}
+    .hero-in{padding:84px 24px 70px}
+    .stage{height:330px}
+    section{padding:64px 0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+    .svc,.panel3d{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== LV ==================== -->
+<div id="lang-lv" lang="lv">
+<div class="topbar">
+  <div class="wrap">
+    <span>Krišjāņa Barona iela 88, Rīgā · Pr–Se 9.00–19.00</span>
+    <span>Pieraksts: <a href="tel:+37129876543">+371 29 876 543</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-in">
+    <a class="logo" href="#">AURUM<span>.</span></a>
+    <div class="nav-links">
+      <a href="#services-lv">Pakalpojumi</a>
+      <a href="#showcase-lv">Galerija</a>
+      <a href="#process-lv">Process</a>
+      <a href="#booking-lv">Pieraksts</a>
+    </div>
+    <a class="nav-phone" href="tel:+37129876543">+371 29 876 543</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg" data-plx="0.22"><img src="./ex-3d-hero.webp" alt="AURUM Detailing studio"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="kicker rv">Premium auto detailing · Rīga</div>
+    <div class="gold-rule rv"></div>
+    <h1 class="rv">Tavs auto — atdzimis <em>spoguļa spīdumā</em></h1>
+    <p class="rv">Krāsas korekcija, keramiskais pārklājums un salona kopšana studijas līmenī. Mēs auto nemazgājam — mēs to atgriežam tādā stāvoklī, kādā tas izbrauca no salona.</p>
+    <div class="hero-cta rv">
+      <a class="btn btn-gold" href="#booking-lv">Pierakstīties</a>
+      <a class="btn btn-ghost" href="#services-lv">Skatīt cenas</a>
+    </div>
+    <div class="hero-meta rv">Keramiskais pārklājums ar 5 gadu garantiju · Krāsas korekcija · Salona kopšana</div>
+  </div>
+</div>
+
+<section id="services-lv">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Pakalpojumi un cenas</div>
+      <h2>Studijas pakalpojumi</h2>
+      <p>Katra cena ir fiksēta, pirms sākam. Nekādu pārsteigumu nodošanas brīdī.</p>
+    </div>
+    <div class="svc-grid">
+        <div class="svc tilt rv">
+          <div class="idx">01</div>
+          <h3>Signature mazgāšana</h3>
+          <p>Mazgāšana ar rokām, māla apstrāde, vasks, diski un stikli.</p>
+          <div class="price">no €49</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">02</div>
+          <h3>Krāsas korekcija</h3>
+          <p>Vairāku posmu pulēšana ar iekārtu. Noņem virpuļus, skrāpējumus un matējumu.</p>
+          <div class="price">no €299</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">03</div>
+          <h3>Keramiskais pārklājums</h3>
+          <p>9H keramikas slānis ar dziļu spīdumu un aizsardzību līdz 5 gadiem.</p>
+          <div class="price">no €499</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">04</div>
+          <h3>Salona kopšana</h3>
+          <p>Dziļā tīrīšana ar ekstrakciju, ādas kopšana un ozona apstrāde.</p>
+          <div class="price">no €129</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">05</div>
+          <h3>Lukturu atjaunošana</h3>
+          <p>Pulēšana un UV hermetizācija kristāldzidriem lukturiem.</p>
+          <div class="price">€59</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">06</div>
+          <h3>AURUM Signature</h3>
+          <p>Pilnā programma: korekcija, keramiskais pārklājums un salons.</p>
+          <div class="price">no €899</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase-lv" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Galerija</div>
+      <h2>Apskati no visiem leņķiem</h2>
+      <p>Spied bultiņas vai vienkārši skaties — skatuve griežas pati.</p>
+    </div>
+    <div class="stage rv" data-stage>
+        <figure class="panel3d"><img src="./ex-3d-hero.webp" alt="AURUM Detailing — Studija"><figcaption>Studija</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-coating.webp" alt="AURUM Detailing — Keramiskais pārklājums"><figcaption>Keramiskais pārklājums</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-interior.webp" alt="AURUM Detailing — Salons"><figcaption>Salons</figcaption></figure>
+      <button class="stage-btn prev" type="button" data-prev aria-label="Previous">&#8249;</button>
+      <button class="stage-btn next" type="button" data-next aria-label="Next">&#8250;</button>
+      <div class="stage-dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="process-lv">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Kā mēs strādājam</div>
+      <h2>Trīs soļi līdz spoguļa spīdumam</h2>
+    </div>
+    <div class="steps">
+        <div class="step rv"><div class="num">1</div><h3>Apsekošana un mazgāšana</h3><p>Apsekot krāsu studijas gaismā un mazgājam auto ar rokām.</p></div>
+        <div class="step rv"><div class="num">2</div><h3>Korekcija un pārklājums</h3><p>Pulēšana noņem defektus; keramikas slānis nofiksē spīdumu.</p></div>
+        <div class="step rv"><div class="num">3</div><h3>Nodošana</h3><p>Galīgā pārbaude gaismā, garantijas karte un kopšanas norādījumi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="booking-lv" style="padding-top:0">
+  <div class="wrap">
+    <div class="book rv">
+      <div>
+        <h2>Pieraksties vizītei</h2>
+        <p class="book-p">Atstājiet savus datus — atzvanīsim vienas darba dienas laikā un apstiprināsim precīzu cenu, pirms sākam darbu.</p>
+        <form class="book-form" novalidate>
+          <label>Vārds<input type="text" name="name" autocomplete="name"></label>
+          <label>Tālrunis<input type="tel" name="phone" autocomplete="tel"></label>
+          <label>Auto modelis<input type="text" name="car"></label>
+          <label>Vēlamais datums<input type="date" name="date"></label>
+          <label class="full">Pakalpojums
+            <select name="service">
+              <option>Signature mazgāšana</option>
+              <option>Krāsas korekcija</option>
+              <option>Keramiskais pārklājums</option>
+              <option>Salona kopšana</option>
+              <option>Lukturu atjaunošana</option>
+              <option>AURUM Signature</option>
+            </select>
+          </label>
+          <div class="full"><button class="btn btn-gold" type="submit">Nosūtīt pieprasījumu</button></div>
+          <p class="form-ok" hidden>Paldies! Atzvanīsim vienas darba dienas laikā.</p>
+        </form>
+      </div>
+      <ul class="details">
+        <li><span>Adrese</span><span>Krišjāņa Barona iela 88, Rīgā</span></li>
+        <li><span>Tālrunis</span><span><a href="tel:+37129876543">+371 29 876 543</a></span></li>
+        <li><span>E-pasts</span><span><a href="mailto:hello@aurum.lv">hello@aurum.lv</a></span></li>
+        <li><span>Pirmd.–Piektd.</span><span>9.00–19.00</span></li>
+        <li><span>Sestdiena</span><span>9.00–17.00</span></li>
+        <li><span>Svētdiena</span><span>slēgts</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AURUM Detailing · Krišjāņa Barona iela 88, Rīgā</span>
+    <span class="sample">Paraugs — izveidoja TRILLIAN</span>
+  </div>
+</footer>
+</div><!-- /lang-lv -->
+
+<!-- ==================== EN ==================== -->
+<div id="lang-en" lang="en" hidden>
+<div class="topbar">
+  <div class="wrap">
+    <span>Krišjāņa Barona iela 88, Riga · Mon–Sat 9.00–19.00</span>
+    <span>Bookings: <a href="tel:+37129876543">+371 29 876 543</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-in">
+    <a class="logo" href="#">AURUM<span>.</span></a>
+    <div class="nav-links">
+      <a href="#services-en">Services</a>
+      <a href="#showcase-en">Showcase</a>
+      <a href="#process-en">Process</a>
+      <a href="#booking-en">Booking</a>
+    </div>
+    <a class="nav-phone" href="tel:+37129876543">+371 29 876 543</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg" data-plx="0.22"><img src="./ex-3d-hero.webp" alt="AURUM Detailing studio"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="kicker rv">Premium car detailing · Riga</div>
+    <div class="gold-rule rv"></div>
+    <h1 class="rv">Your car, reborn in <em>mirror gloss</em></h1>
+    <p class="rv">Paint correction, ceramic coating and interior care at studio level. We don't wash cars — we restore them to the day they left the showroom.</p>
+    <div class="hero-cta rv">
+      <a class="btn btn-gold" href="#booking-en">Book a detailing</a>
+      <a class="btn btn-ghost" href="#services-en">See prices</a>
+    </div>
+    <div class="hero-meta rv">Ceramic coating with 5-year warranty · Paint correction · Interior detailing</div>
+  </div>
+</div>
+
+<section id="services-en">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Services and prices</div>
+      <h2>Studio services</h2>
+      <p>Every price is fixed before we start. No surprises at handover — ever.</p>
+    </div>
+    <div class="svc-grid">
+        <div class="svc tilt rv">
+          <div class="idx">01</div>
+          <h3>Signature Wash</h3>
+          <p>Two-bucket hand wash, clay treatment, wax, wheels and glass.</p>
+          <div class="price">from €49</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">02</div>
+          <h3>Paint Correction</h3>
+          <p>Multi-stage machine polishing. Swirls, scratches and haze removed.</p>
+          <div class="price">from €299</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">03</div>
+          <h3>Ceramic Coating</h3>
+          <p>9H ceramic layer with up to 5 years of deep gloss and protection.</p>
+          <div class="price">from €499</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">04</div>
+          <h3>Interior Detailing</h3>
+          <p>Deep extraction clean, leather care and ozone treatment.</p>
+          <div class="price">from €129</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">05</div>
+          <h3>Headlight Restoration</h3>
+          <p>Polishing and UV sealing for crystal-clear lenses.</p>
+          <div class="price">€59</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">06</div>
+          <h3>AURUM Signature</h3>
+          <p>The full programme: correction, ceramic coating and interior.</p>
+          <div class="price">from €899</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase-en" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Showcase</div>
+      <h2>See it from every angle</h2>
+      <p>Tap the arrows or just watch — the stage turns by itself.</p>
+    </div>
+    <div class="stage rv" data-stage>
+        <figure class="panel3d"><img src="./ex-3d-hero.webp" alt="AURUM Detailing — The studio"><figcaption>The studio</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-coating.webp" alt="AURUM Detailing — Ceramic coating"><figcaption>Ceramic coating</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-interior.webp" alt="AURUM Detailing — Interior"><figcaption>Interior</figcaption></figure>
+      <button class="stage-btn prev" type="button" data-prev aria-label="Previous">&#8249;</button>
+      <button class="stage-btn next" type="button" data-next aria-label="Next">&#8250;</button>
+      <div class="stage-dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="process-en">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">How we work</div>
+      <h2>Three steps to mirror gloss</h2>
+    </div>
+    <div class="steps">
+        <div class="step rv"><div class="num">1</div><h3>Inspection & wash</h3><p>We inspect the paint under studio light and wash the car by hand.</p></div>
+        <div class="step rv"><div class="num">2</div><h3>Correction & coating</h3><p>Polishing removes defects; the ceramic layer locks in the gloss.</p></div>
+        <div class="step rv"><div class="num">3</div><h3>Handover</h3><p>Final check under light, warranty card and care instructions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="booking-en" style="padding-top:0">
+  <div class="wrap">
+    <div class="book rv">
+      <div>
+        <h2>Book your slot</h2>
+        <p class="book-p">Leave your details — we call back within one working day and confirm the exact price before any work starts.</p>
+        <form class="book-form" novalidate>
+          <label>Name<input type="text" name="name" autocomplete="name"></label>
+          <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+          <label>Car model<input type="text" name="car"></label>
+          <label>Preferred date<input type="date" name="date"></label>
+          <label class="full">Service
+            <select name="service">
+              <option>Signature Wash</option>
+              <option>Paint Correction</option>
+              <option>Ceramic Coating</option>
+              <option>Interior Detailing</option>
+              <option>Headlight Restoration</option>
+              <option>AURUM Signature</option>
+            </select>
+          </label>
+          <div class="full"><button class="btn btn-gold" type="submit">Send request</button></div>
+          <p class="form-ok" hidden>Thank you! We will call you back within one working day.</p>
+        </form>
+      </div>
+      <ul class="details">
+        <li><span>Address</span><span>Krišjāņa Barona iela 88, Riga</span></li>
+        <li><span>Phone</span><span><a href="tel:+37129876543">+371 29 876 543</a></span></li>
+        <li><span>Email</span><span><a href="mailto:hello@aurum.lv">hello@aurum.lv</a></span></li>
+        <li><span>Monday–Friday</span><span>9.00–19.00</span></li>
+        <li><span>Saturday</span><span>9.00–17.00</span></li>
+        <li><span>Sunday</span><span>closed</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AURUM Detailing · Krišjāņa Barona iela 88, Riga</span>
+    <span class="sample">Example — created by TRILLIAN</span>
+  </div>
+</footer>
+</div><!-- /lang-en -->
+
+<!-- ==================== DE ==================== -->
+<div id="lang-de" lang="de" hidden>
+<div class="topbar">
+  <div class="wrap">
+    <span>Krišjāņa Barona iela 88, Riga · Mo–Sa 9.00–19.00</span>
+    <span>Termine: <a href="tel:+37129876543">+371 29 876 543</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-in">
+    <a class="logo" href="#">AURUM<span>.</span></a>
+    <div class="nav-links">
+      <a href="#services-de">Leistungen</a>
+      <a href="#showcase-de">Galerie</a>
+      <a href="#process-de">Ablauf</a>
+      <a href="#booking-de">Termin</a>
+    </div>
+    <a class="nav-phone" href="tel:+37129876543">+371 29 876 543</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg" data-plx="0.22"><img src="./ex-3d-hero.webp" alt="AURUM Detailing studio"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="kicker rv">Premium Auto-Detailing · Riga</div>
+    <div class="gold-rule rv"></div>
+    <h1 class="rv">Ihr Auto, wiedergeboren in <em>Spiegelglanz</em></h1>
+    <p class="rv">Lackkorrektur, Keramikversiegelung und Innenraumpflege auf Studio-Niveau. Wir waschen keine Autos — wir versetzen sie in den Zustand zurück, in dem sie den Showroom verlassen haben.</p>
+    <div class="hero-cta rv">
+      <a class="btn btn-gold" href="#booking-de">Termin buchen</a>
+      <a class="btn btn-ghost" href="#services-de">Preise ansehen</a>
+    </div>
+    <div class="hero-meta rv">Keramikversiegelung mit 5 Jahren Garantie · Lackkorrektur · Innenraumpflege</div>
+  </div>
+</div>
+
+<section id="services-de">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Leistungen und Preise</div>
+      <h2>Studio-Leistungen</h2>
+      <p>Jeder Preis steht fest, bevor wir beginnen. Keine Überraschungen bei der Übergabe.</p>
+    </div>
+    <div class="svc-grid">
+        <div class="svc tilt rv">
+          <div class="idx">01</div>
+          <h3>Signature Wäsche</h3>
+          <p>Handwäsche mit Zwei-Eimer-Methode, Knetbehandlung, Wachs, Felgen und Glas.</p>
+          <div class="price">ab 49 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">02</div>
+          <h3>Lackkorrektur</h3>
+          <p>Mehrstufige Maschinenpolitur. Wirbel, Kratzer und Schleier werden entfernt.</p>
+          <div class="price">ab 299 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">03</div>
+          <h3>Keramikversiegelung</h3>
+          <p>9H-Keramikschicht mit tiefem Glanz und Schutz für bis zu 5 Jahre.</p>
+          <div class="price">ab 499 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">04</div>
+          <h3>Innenraumpflege</h3>
+          <p>Tiefenreinigung mit Extraktion, Lederpflege und Ozonbehandlung.</p>
+          <div class="price">ab 129 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">05</div>
+          <h3>Scheinwerfer-Aufbereitung</h3>
+          <p>Politur und UV-Versiegelung für kristallklare Scheinwerfer.</p>
+          <div class="price">59 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">06</div>
+          <h3>AURUM Signature</h3>
+          <p>Das volle Programm: Korrektur, Keramikversiegelung und Innenraum.</p>
+          <div class="price">ab 899 €</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase-de" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Galerie</div>
+      <h2>Aus jedem Blickwinkel</h2>
+      <p>Tippen Sie auf die Pfeile oder schauen Sie einfach zu — die Bühne dreht sich von selbst.</p>
+    </div>
+    <div class="stage rv" data-stage>
+        <figure class="panel3d"><img src="./ex-3d-hero.webp" alt="AURUM Detailing — Das Studio"><figcaption>Das Studio</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-coating.webp" alt="AURUM Detailing — Keramikversiegelung"><figcaption>Keramikversiegelung</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-interior.webp" alt="AURUM Detailing — Innenraum"><figcaption>Innenraum</figcaption></figure>
+      <button class="stage-btn prev" type="button" data-prev aria-label="Previous">&#8249;</button>
+      <button class="stage-btn next" type="button" data-next aria-label="Next">&#8250;</button>
+      <div class="stage-dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="process-de">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">So arbeiten wir</div>
+      <h2>Drei Schritte zum Spiegelglanz</h2>
+    </div>
+    <div class="steps">
+        <div class="step rv"><div class="num">1</div><h3>Inspektion & Wäsche</h3><p>Wir prüfen den Lack unter Studiolicht und waschen das Auto von Hand.</p></div>
+        <div class="step rv"><div class="num">2</div><h3>Korrektur & Versiegelung</h3><p>Die Politur entfernt Defekte; die Keramikschicht versiegelt den Glanz.</p></div>
+        <div class="step rv"><div class="num">3</div><h3>Übergabe</h3><p>Endkontrolle unter Licht, Garantiekarte und Pflegeanleitung.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="booking-de" style="padding-top:0">
+  <div class="wrap">
+    <div class="book rv">
+      <div>
+        <h2>Termin sichern</h2>
+        <p class="book-p">Hinterlassen Sie Ihre Daten — wir rufen innerhalb eines Werktages zurück und bestätigen den genauen Preis, bevor wir beginnen.</p>
+        <form class="book-form" novalidate>
+          <label>Name<input type="text" name="name" autocomplete="name"></label>
+          <label>Telefon<input type="tel" name="phone" autocomplete="tel"></label>
+          <label>Fahrzeugmodell<input type="text" name="car"></label>
+          <label>Wunschtermin<input type="date" name="date"></label>
+          <label class="full">Leistung
+            <select name="service">
+              <option>Signature Wäsche</option>
+              <option>Lackkorrektur</option>
+              <option>Keramikversiegelung</option>
+              <option>Innenraumpflege</option>
+              <option>Scheinwerfer-Aufbereitung</option>
+              <option>AURUM Signature</option>
+            </select>
+          </label>
+          <div class="full"><button class="btn btn-gold" type="submit">Anfrage senden</button></div>
+          <p class="form-ok" hidden>Vielen Dank! Wir rufen innerhalb eines Werktages zurück.</p>
+        </form>
+      </div>
+      <ul class="details">
+        <li><span>Adresse</span><span>Krišjāņa Barona iela 88, Riga</span></li>
+        <li><span>Telefon</span><span><a href="tel:+37129876543">+371 29 876 543</a></span></li>
+        <li><span>E-Mail</span><span><a href="mailto:hello@aurum.lv">hello@aurum.lv</a></span></li>
+        <li><span>Montag–Freitag</span><span>9.00–19.00</span></li>
+        <li><span>Samstag</span><span>9.00–17.00</span></li>
+        <li><span>Sonntag</span><span>geschlossen</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AURUM Detailing · Krišjāņa Barona iela 88, Riga</span>
+    <span class="sample">Beispiel — erstellt von TRILLIAN</span>
+  </div>
+</footer>
+</div><!-- /lang-de -->
+
+<!-- ==================== ES ==================== -->
+<div id="lang-es" lang="es" hidden>
+<div class="topbar">
+  <div class="wrap">
+    <span>Krišjāņa Barona iela 88, Riga · Lun–Sáb 9.00–19.00</span>
+    <span>Reservas: <a href="tel:+37129876543">+371 29 876 543</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-in">
+    <a class="logo" href="#">AURUM<span>.</span></a>
+    <div class="nav-links">
+      <a href="#services-es">Servicios</a>
+      <a href="#showcase-es">Galería</a>
+      <a href="#process-es">Proceso</a>
+      <a href="#booking-es">Reserva</a>
+    </div>
+    <a class="nav-phone" href="tel:+37129876543">+371 29 876 543</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg" data-plx="0.22"><img src="./ex-3d-hero.webp" alt="AURUM Detailing studio"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="kicker rv">Detailing premium · Riga</div>
+    <div class="gold-rule rv"></div>
+    <h1 class="rv">Tu coche, renacido en <em>brillo espejo</em></h1>
+    <p class="rv">Corrección de pintura, recubrimiento cerámico y cuidado del interior a nivel de estudio. No lavamos coches — los devolvemos al estado en el que salieron del concesionario.</p>
+    <div class="hero-cta rv">
+      <a class="btn btn-gold" href="#booking-es">Reservar</a>
+      <a class="btn btn-ghost" href="#services-es">Ver precios</a>
+    </div>
+    <div class="hero-meta rv">Recubrimiento cerámico con 5 años de garantía · Corrección de pintura · Detailing interior</div>
+  </div>
+</div>
+
+<section id="services-es">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Servicios y precios</div>
+      <h2>Servicios del estudio</h2>
+      <p>Cada precio queda fijado antes de empezar. Sin sorpresas en la entrega.</p>
+    </div>
+    <div class="svc-grid">
+        <div class="svc tilt rv">
+          <div class="idx">01</div>
+          <h3>Lavado Signature</h3>
+          <p>Lavado a mano con dos cubos, tratamiento con clay, cera, llantas y cristales.</p>
+          <div class="price">desde 49 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">02</div>
+          <h3>Corrección de pintura</h3>
+          <p>Pulido a máquina en varias etapas. Elimina remolinos, arañazos y veladuras.</p>
+          <div class="price">desde 299 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">03</div>
+          <h3>Recubrimiento cerámico</h3>
+          <p>Capa cerámica 9H con brillo profundo y protección hasta 5 años.</p>
+          <div class="price">desde 499 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">04</div>
+          <h3>Detailing interior</h3>
+          <p>Limpieza profunda con extracción, cuidado del cuero y ozono.</p>
+          <div class="price">desde 129 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">05</div>
+          <h3>Restauración de faros</h3>
+          <p>Pulido y sellado UV para unos faros cristalinos.</p>
+          <div class="price">59 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">06</div>
+          <h3>AURUM Signature</h3>
+          <p>El programa completo: corrección, cerámica e interior.</p>
+          <div class="price">desde 899 €</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase-es" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Galería</div>
+      <h2>Míralo desde todos los ángulos</h2>
+      <p>Toca las flechas o simplemente mira — el escenario gira solo.</p>
+    </div>
+    <div class="stage rv" data-stage>
+        <figure class="panel3d"><img src="./ex-3d-hero.webp" alt="AURUM Detailing — El estudio"><figcaption>El estudio</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-coating.webp" alt="AURUM Detailing — Recubrimiento cerámico"><figcaption>Recubrimiento cerámico</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-interior.webp" alt="AURUM Detailing — Interior"><figcaption>Interior</figcaption></figure>
+      <button class="stage-btn prev" type="button" data-prev aria-label="Previous">&#8249;</button>
+      <button class="stage-btn next" type="button" data-next aria-label="Next">&#8250;</button>
+      <div class="stage-dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="process-es">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Cómo trabajamos</div>
+      <h2>Tres pasos al brillo espejo</h2>
+    </div>
+    <div class="steps">
+        <div class="step rv"><div class="num">1</div><h3>Inspección y lavado</h3><p>Inspeccionamos la pintura bajo la luz del estudio y lavamos el coche a mano.</p></div>
+        <div class="step rv"><div class="num">2</div><h3>Corrección y recubrimiento</h3><p>El pulido elimina los defectos; la capa cerámica sella el brillo.</p></div>
+        <div class="step rv"><div class="num">3</div><h3>Entrega</h3><p>Control final bajo la luz, tarjeta de garantía e instrucciones de cuidado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="booking-es" style="padding-top:0">
+  <div class="wrap">
+    <div class="book rv">
+      <div>
+        <h2>Reserva tu plaza</h2>
+        <p class="book-p">Deje sus datos — le llamamos en un día laborable y confirmamos el precio exacto antes de empezar.</p>
+        <form class="book-form" novalidate>
+          <label>Nombre<input type="text" name="name" autocomplete="name"></label>
+          <label>Teléfono<input type="tel" name="phone" autocomplete="tel"></label>
+          <label>Modelo del coche<input type="text" name="car"></label>
+          <label>Fecha preferida<input type="date" name="date"></label>
+          <label class="full">Servicio
+            <select name="service">
+              <option>Lavado Signature</option>
+              <option>Corrección de pintura</option>
+              <option>Recubrimiento cerámico</option>
+              <option>Detailing interior</option>
+              <option>Restauración de faros</option>
+              <option>AURUM Signature</option>
+            </select>
+          </label>
+          <div class="full"><button class="btn btn-gold" type="submit">Enviar solicitud</button></div>
+          <p class="form-ok" hidden>¡Gracias! Le llamaremos en un día laborable.</p>
+        </form>
+      </div>
+      <ul class="details">
+        <li><span>Dirección</span><span>Krišjāņa Barona iela 88, Riga</span></li>
+        <li><span>Teléfono</span><span><a href="tel:+37129876543">+371 29 876 543</a></span></li>
+        <li><span>Email</span><span><a href="mailto:hello@aurum.lv">hello@aurum.lv</a></span></li>
+        <li><span>Lunes–Viernes</span><span>9.00–19.00</span></li>
+        <li><span>Sábado</span><span>9.00–17.00</span></li>
+        <li><span>Domingo</span><span>cerrado</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AURUM Detailing · Krišjāņa Barona iela 88, Riga</span>
+    <span class="sample">Ejemplo — creado por TRILLIAN</span>
+  </div>
+</footer>
+</div><!-- /lang-es -->
+
+<!-- ==================== FR ==================== -->
+<div id="lang-fr" lang="fr" hidden>
+<div class="topbar">
+  <div class="wrap">
+    <span>Krišjāņa Barona iela 88, Riga · Lun–Sam 9.00–19.00</span>
+    <span>Réservations : <a href="tel:+37129876543">+371 29 876 543</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-in">
+    <a class="logo" href="#">AURUM<span>.</span></a>
+    <div class="nav-links">
+      <a href="#services-fr">Services</a>
+      <a href="#showcase-fr">Galerie</a>
+      <a href="#process-fr">Méthode</a>
+      <a href="#booking-fr">Réservation</a>
+    </div>
+    <a class="nav-phone" href="tel:+37129876543">+371 29 876 543</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg" data-plx="0.22"><img src="./ex-3d-hero.webp" alt="AURUM Detailing studio"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="kicker rv">Detailing premium · Riga</div>
+    <div class="gold-rule rv"></div>
+    <h1 class="rv">Votre voiture, renée dans un <em>éclat miroir</em></h1>
+    <p class="rv">Correction de peinture, revêtement céramique et soin de l'habitacle au niveau studio. Nous ne lavons pas les voitures — nous les ramenons à l'état où elles ont quitté le showroom.</p>
+    <div class="hero-cta rv">
+      <a class="btn btn-gold" href="#booking-fr">Réserver</a>
+      <a class="btn btn-ghost" href="#services-fr">Voir les tarifs</a>
+    </div>
+    <div class="hero-meta rv">Revêtement céramique avec 5 ans de garantie · Correction de peinture · Soin de l'habitacle</div>
+  </div>
+</div>
+
+<section id="services-fr">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Services et tarifs</div>
+      <h2>Services du studio</h2>
+      <p>Chaque prix est fixé avant de commencer. Aucune surprise à la remise.</p>
+    </div>
+    <div class="svc-grid">
+        <div class="svc tilt rv">
+          <div class="idx">01</div>
+          <h3>Lavage Signature</h3>
+          <p>Lavage à la main aux deux seaux, décontamination, cire, jantes et vitres.</p>
+          <div class="price">à partir de 49 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">02</div>
+          <h3>Correction de peinture</h3>
+          <p>Polissage machine en plusieurs étapes. Tourbillons, rayures et voile éliminés.</p>
+          <div class="price">à partir de 299 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">03</div>
+          <h3>Revêtement céramique</h3>
+          <p>Couche céramique 9H, éclat profond et protection jusqu'à 5 ans.</p>
+          <div class="price">à partir de 499 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">04</div>
+          <h3>Soin de l'habitacle</h3>
+          <p>Nettoyage profond par extraction, soin du cuir et traitement à l'ozone.</p>
+          <div class="price">à partir de 129 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">05</div>
+          <h3>Rénovation des phares</h3>
+          <p>Polissage et scellage UV pour des optiques cristallines.</p>
+          <div class="price">59 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">06</div>
+          <h3>AURUM Signature</h3>
+          <p>Le programme complet : correction, céramique et habitacle.</p>
+          <div class="price">à partir de 899 €</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase-fr" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Galerie</div>
+      <h2>Sous tous les angles</h2>
+      <p>Touchez les flèches ou regardez simplement — la scène tourne toute seule.</p>
+    </div>
+    <div class="stage rv" data-stage>
+        <figure class="panel3d"><img src="./ex-3d-hero.webp" alt="AURUM Detailing — Le studio"><figcaption>Le studio</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-coating.webp" alt="AURUM Detailing — Revêtement céramique"><figcaption>Revêtement céramique</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-interior.webp" alt="AURUM Detailing — Habitacle"><figcaption>Habitacle</figcaption></figure>
+      <button class="stage-btn prev" type="button" data-prev aria-label="Previous">&#8249;</button>
+      <button class="stage-btn next" type="button" data-next aria-label="Next">&#8250;</button>
+      <div class="stage-dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="process-fr">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Notre méthode</div>
+      <h2>Trois étapes vers l'éclat miroir</h2>
+    </div>
+    <div class="steps">
+        <div class="step rv"><div class="num">1</div><h3>Inspection et lavage</h3><p>Nous inspectons la peinture sous la lumière du studio et lavons la voiture à la main.</p></div>
+        <div class="step rv"><div class="num">2</div><h3>Correction et revêtement</h3><p>Le polissage élimine les défauts ; la couche céramique scelle l'éclat.</p></div>
+        <div class="step rv"><div class="num">3</div><h3>Remise</h3><p>Contrôle final sous la lumière, carte de garantie et conseils d'entretien.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="booking-fr" style="padding-top:0">
+  <div class="wrap">
+    <div class="book rv">
+      <div>
+        <h2>Réservez votre créneau</h2>
+        <p class="book-p">Laissez vos coordonnées — nous rappelons sous un jour ouvré et confirmons le prix exact avant de commencer.</p>
+        <form class="book-form" novalidate>
+          <label>Nom<input type="text" name="name" autocomplete="name"></label>
+          <label>Téléphone<input type="tel" name="phone" autocomplete="tel"></label>
+          <label>Modèle de voiture<input type="text" name="car"></label>
+          <label>Date souhaitée<input type="date" name="date"></label>
+          <label class="full">Service
+            <select name="service">
+              <option>Lavage Signature</option>
+              <option>Correction de peinture</option>
+              <option>Revêtement céramique</option>
+              <option>Soin de l'habitacle</option>
+              <option>Rénovation des phares</option>
+              <option>AURUM Signature</option>
+            </select>
+          </label>
+          <div class="full"><button class="btn btn-gold" type="submit">Envoyer la demande</button></div>
+          <p class="form-ok" hidden>Merci ! Nous vous rappellerons sous un jour ouvré.</p>
+        </form>
+      </div>
+      <ul class="details">
+        <li><span>Adresse</span><span>Krišjāņa Barona iela 88, Riga</span></li>
+        <li><span>Téléphone</span><span><a href="tel:+37129876543">+371 29 876 543</a></span></li>
+        <li><span>Email</span><span><a href="mailto:hello@aurum.lv">hello@aurum.lv</a></span></li>
+        <li><span>Lundi–Vendredi</span><span>9.00–19.00</span></li>
+        <li><span>Samedi</span><span>9.00–17.00</span></li>
+        <li><span>Dimanche</span><span>fermé</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AURUM Detailing · Krišjāņa Barona iela 88, Riga</span>
+    <span class="sample">Exemple — créé par TRILLIAN</span>
+  </div>
+</footer>
+</div><!-- /lang-fr -->
+
+<!-- ==================== PL ==================== -->
+<div id="lang-pl" lang="pl" hidden>
+<div class="topbar">
+  <div class="wrap">
+    <span>Krišjāņa Barona iela 88, Riga · Pon–Sob 9.00–19.00</span>
+    <span>Rezerwacje: <a href="tel:+37129876543">+371 29 876 543</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-in">
+    <a class="logo" href="#">AURUM<span>.</span></a>
+    <div class="nav-links">
+      <a href="#services-pl">Usługi</a>
+      <a href="#showcase-pl">Galeria</a>
+      <a href="#process-pl">Proces</a>
+      <a href="#booking-pl">Rezerwacja</a>
+    </div>
+    <a class="nav-phone" href="tel:+37129876543">+371 29 876 543</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg" data-plx="0.22"><img src="./ex-3d-hero.webp" alt="AURUM Detailing studio"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="kicker rv">Premium detailing · Ryga</div>
+    <div class="gold-rule rv"></div>
+    <h1 class="rv">Twój samochód odrodzony w <em>lustrzanym połysku</em></h1>
+    <p class="rv">Korekta lakieru, powłoka ceramiczna i pielęgnacja wnętrza na poziomie studia. Nie myjemy samochodów — przywracamy je do stanu, w jakim wyjechały z salonu.</p>
+    <div class="hero-cta rv">
+      <a class="btn btn-gold" href="#booking-pl">Umów wizytę</a>
+      <a class="btn btn-ghost" href="#services-pl">Zobacz ceny</a>
+    </div>
+    <div class="hero-meta rv">Powłoka ceramiczna z 5-letnią gwarancją · Korekta lakieru · Pielęgnacja wnętrza</div>
+  </div>
+</div>
+
+<section id="services-pl">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Usługi i ceny</div>
+      <h2>Usługi studia</h2>
+      <p>Każda cena jest ustalona, zanim zaczniemy. Żadnych niespodzianek przy odbiorze.</p>
+    </div>
+    <div class="svc-grid">
+        <div class="svc tilt rv">
+          <div class="idx">01</div>
+          <h3>Mycie Signature</h3>
+          <p>Mycie ręczne na dwa wiadra, glinkowanie, wosk, felgi i szyby.</p>
+          <div class="price">od 49 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">02</div>
+          <h3>Korekta lakieru</h3>
+          <p>Wieloetapowe polerowanie maszynowe. Usuwa rysy, zarysowania i zamglenia.</p>
+          <div class="price">od 299 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">03</div>
+          <h3>Powłoka ceramiczna</h3>
+          <p>Warstwa ceramiczna 9H z głębokim połyskiem i ochroną do 5 lat.</p>
+          <div class="price">od 499 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">04</div>
+          <h3>Pielęgnacja wnętrza</h3>
+          <p>Głębokie czyszczenie ekstrakcyjne, pielęgnacja skóry i ozonowanie.</p>
+          <div class="price">od 129 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">05</div>
+          <h3>Renowacja reflektorów</h3>
+          <p>Polerowanie i zabezpieczenie UV dla krystalicznie czystych reflektorów.</p>
+          <div class="price">59 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">06</div>
+          <h3>AURUM Signature</h3>
+          <p>Pełny program: korekta, powłoka ceramiczna i wnętrze.</p>
+          <div class="price">od 899 €</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase-pl" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Galeria</div>
+      <h2>Zobacz z każdej strony</h2>
+      <p>Dotknij strzałek albo po prostu patrz — scena obraca się sama.</p>
+    </div>
+    <div class="stage rv" data-stage>
+        <figure class="panel3d"><img src="./ex-3d-hero.webp" alt="AURUM Detailing — Studio"><figcaption>Studio</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-coating.webp" alt="AURUM Detailing — Powłoka ceramiczna"><figcaption>Powłoka ceramiczna</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-interior.webp" alt="AURUM Detailing — Wnętrze"><figcaption>Wnętrze</figcaption></figure>
+      <button class="stage-btn prev" type="button" data-prev aria-label="Previous">&#8249;</button>
+      <button class="stage-btn next" type="button" data-next aria-label="Next">&#8250;</button>
+      <div class="stage-dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="process-pl">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Jak pracujemy</div>
+      <h2>Trzy kroki do lustrzanego połysku</h2>
+    </div>
+    <div class="steps">
+        <div class="step rv"><div class="num">1</div><h3>Inspekcja i mycie</h3><p>Sprawdzamy lakier w świetle studyjnym i myjemy samochód ręcznie.</p></div>
+        <div class="step rv"><div class="num">2</div><h3>Korekta i powłoka</h3><p>Polerowanie usuwa defekty; warstwa ceramiczna utrwala połysk.</p></div>
+        <div class="step rv"><div class="num">3</div><h3>Odbiór</h3><p>Kontrola końcowa w świetle, karta gwarancyjna i instrukcja pielęgnacji.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="booking-pl" style="padding-top:0">
+  <div class="wrap">
+    <div class="book rv">
+      <div>
+        <h2>Zarezerwuj termin</h2>
+        <p class="book-p">Zostaw swoje dane — oddzwonimy w ciągu jednego dnia roboczego i potwierdzimy dokładną cenę, zanim zaczniemy.</p>
+        <form class="book-form" novalidate>
+          <label>Imię<input type="text" name="name" autocomplete="name"></label>
+          <label>Telefon<input type="tel" name="phone" autocomplete="tel"></label>
+          <label>Model samochodu<input type="text" name="car"></label>
+          <label>Preferowana data<input type="date" name="date"></label>
+          <label class="full">Usługa
+            <select name="service">
+              <option>Mycie Signature</option>
+              <option>Korekta lakieru</option>
+              <option>Powłoka ceramiczna</option>
+              <option>Pielęgnacja wnętrza</option>
+              <option>Renowacja reflektorów</option>
+              <option>AURUM Signature</option>
+            </select>
+          </label>
+          <div class="full"><button class="btn btn-gold" type="submit">Wyślij zgłoszenie</button></div>
+          <p class="form-ok" hidden>Dziękujemy! Oddzwonimy w ciągu jednego dnia roboczego.</p>
+        </form>
+      </div>
+      <ul class="details">
+        <li><span>Adres</span><span>Krišjāņa Barona iela 88, Riga</span></li>
+        <li><span>Telefon</span><span><a href="tel:+37129876543">+371 29 876 543</a></span></li>
+        <li><span>Email</span><span><a href="mailto:hello@aurum.lv">hello@aurum.lv</a></span></li>
+        <li><span>Pon.–Pt.</span><span>9.00–19.00</span></li>
+        <li><span>Sobota</span><span>9.00–17.00</span></li>
+        <li><span>Niedziela</span><span>zamknięte</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AURUM Detailing · Krišjāņa Barona iela 88, Riga</span>
+    <span class="sample">Przykład — utworzony przez TRILLIAN</span>
+  </div>
+</footer>
+</div><!-- /lang-pl -->
+
+<!-- ==================== TR ==================== -->
+<div id="lang-tr" lang="tr" hidden>
+<div class="topbar">
+  <div class="wrap">
+    <span>Krišjāņa Barona iela 88, Riga · Pzt–Cmt 9.00–19.00</span>
+    <span>Randevu: <a href="tel:+37129876543">+371 29 876 543</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-in">
+    <a class="logo" href="#">AURUM<span>.</span></a>
+    <div class="nav-links">
+      <a href="#services-tr">Hizmetler</a>
+      <a href="#showcase-tr">Galeri</a>
+      <a href="#process-tr">Süreç</a>
+      <a href="#booking-tr">Randevu</a>
+    </div>
+    <a class="nav-phone" href="tel:+37129876543">+371 29 876 543</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg" data-plx="0.22"><img src="./ex-3d-hero.webp" alt="AURUM Detailing studio"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="kicker rv">Premium oto detailing · Riga</div>
+    <div class="gold-rule rv"></div>
+    <h1 class="rv">Aracınız <em>ayna parlaklığıyla</em> yeniden doğar</h1>
+    <p class="rv">Stüdyo seviyesinde boya düzeltme, seramik kaplama ve iç mekan bakımı. Biz araba yıkamıyoruz — onları showroom'dan çıktıkları güne geri döndürüyoruz.</p>
+    <div class="hero-cta rv">
+      <a class="btn btn-gold" href="#booking-tr">Randevu al</a>
+      <a class="btn btn-ghost" href="#services-tr">Fiyatları gör</a>
+    </div>
+    <div class="hero-meta rv">5 yıl garantili seramik kaplama · Boya düzeltme · İç mekan bakımı</div>
+  </div>
+</div>
+
+<section id="services-tr">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Hizmetler ve fiyatlar</div>
+      <h2>Stüdyo hizmetleri</h2>
+      <p>Her fiyat, başlamadan önce sabittir. Teslimde sürpriz yok.</p>
+    </div>
+    <div class="svc-grid">
+        <div class="svc tilt rv">
+          <div class="idx">01</div>
+          <h3>Signature Yıkama</h3>
+          <p>İki kovalı el yıkama, kil uygulaması, wax, jantlar ve camlar.</p>
+          <div class="price">49 €'den başlayan</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">02</div>
+          <h3>Boya Düzeltme</h3>
+          <p>Çok aşamalı makine polisajı. Hareler, çizikler ve matlık giderilir.</p>
+          <div class="price">299 €'den başlayan</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">03</div>
+          <h3>Seramik Kaplama</h3>
+          <p>5 yıla kadar derin parlaklık ve koruma sağlayan 9H seramik katman.</p>
+          <div class="price">499 €'den başlayan</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">04</div>
+          <h3>İç Mekan Detay</h3>
+          <p>Derin ekstraksiyon temizliği, deri bakımı ve ozon uygulaması.</p>
+          <div class="price">129 €'den başlayan</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">05</div>
+          <h3>Far Yenileme</h3>
+          <p>Kristal berraklığında farlar için polisaj ve UV mühürleme.</p>
+          <div class="price">59 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">06</div>
+          <h3>AURUM Signature</h3>
+          <p>Tam program: düzeltme, seramik kaplama ve iç mekan.</p>
+          <div class="price">899 €'den başlayan</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase-tr" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Galeri</div>
+      <h2>Her açıdan görün</h2>
+      <p>Oklara dokunun ya da sadece izleyin — sahne kendi kendine döner.</p>
+    </div>
+    <div class="stage rv" data-stage>
+        <figure class="panel3d"><img src="./ex-3d-hero.webp" alt="AURUM Detailing — Stüdyo"><figcaption>Stüdyo</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-coating.webp" alt="AURUM Detailing — Seramik kaplama"><figcaption>Seramik kaplama</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-interior.webp" alt="AURUM Detailing — İç mekan"><figcaption>İç mekan</figcaption></figure>
+      <button class="stage-btn prev" type="button" data-prev aria-label="Previous">&#8249;</button>
+      <button class="stage-btn next" type="button" data-next aria-label="Next">&#8250;</button>
+      <div class="stage-dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="process-tr">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Nasıl çalışırız</div>
+      <h2>Ayna parlaklığına üç adım</h2>
+    </div>
+    <div class="steps">
+        <div class="step rv"><div class="num">1</div><h3>İnceleme ve yıkama</h3><p>Boyayı stüdyo ışığında inceler ve aracı elle yıkarız.</p></div>
+        <div class="step rv"><div class="num">2</div><h3>Düzeltme ve kaplama</h3><p>Polisaj kusurları giderir; seramik katman parlaklığı kilitler.</p></div>
+        <div class="step rv"><div class="num">3</div><h3>Teslim</h3><p>Işık altında son kontrol, garanti kartı ve bakım talimatları.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="booking-tr" style="padding-top:0">
+  <div class="wrap">
+    <div class="book rv">
+      <div>
+        <h2>Yerinizi ayırtın</h2>
+        <p class="book-p">Bilgilerinizi bırakın — bir iş günü içinde sizi arar ve başlamadan önce kesin fiyatı onaylarız.</p>
+        <form class="book-form" novalidate>
+          <label>Adınız<input type="text" name="name" autocomplete="name"></label>
+          <label>Telefon<input type="tel" name="phone" autocomplete="tel"></label>
+          <label>Araç modeli<input type="text" name="car"></label>
+          <label>Tercih edilen tarih<input type="date" name="date"></label>
+          <label class="full">Hizmet
+            <select name="service">
+              <option>Signature Yıkama</option>
+              <option>Boya Düzeltme</option>
+              <option>Seramik Kaplama</option>
+              <option>İç Mekan Detay</option>
+              <option>Far Yenileme</option>
+              <option>AURUM Signature</option>
+            </select>
+          </label>
+          <div class="full"><button class="btn btn-gold" type="submit">Talebi gönder</button></div>
+          <p class="form-ok" hidden>Teşekkürler! Bir iş günü içinde sizi arayacağız.</p>
+        </form>
+      </div>
+      <ul class="details">
+        <li><span>Adres</span><span>Krišjāņa Barona iela 88, Riga</span></li>
+        <li><span>Telefon</span><span><a href="tel:+37129876543">+371 29 876 543</a></span></li>
+        <li><span>E-posta</span><span><a href="mailto:hello@aurum.lv">hello@aurum.lv</a></span></li>
+        <li><span>Pazartesi–Cuma</span><span>9.00–19.00</span></li>
+        <li><span>Cumartesi</span><span>9.00–17.00</span></li>
+        <li><span>Pazar</span><span>kapalı</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AURUM Detailing · Krišjāņa Barona iela 88, Riga</span>
+    <span class="sample">Örnek — TRILLIAN tarafından oluşturuldu</span>
+  </div>
+</footer>
+</div><!-- /lang-tr -->
+
+<!-- ==================== ET ==================== -->
+<div id="lang-et" lang="et" hidden>
+<div class="topbar">
+  <div class="wrap">
+    <span>Krišjāņa Barona iela 88, Riga · E–L 9.00–19.00</span>
+    <span>Broneerimine: <a href="tel:+37129876543">+371 29 876 543</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-in">
+    <a class="logo" href="#">AURUM<span>.</span></a>
+    <div class="nav-links">
+      <a href="#services-et">Teenused</a>
+      <a href="#showcase-et">Galerii</a>
+      <a href="#process-et">Protsess</a>
+      <a href="#booking-et">Broneering</a>
+    </div>
+    <a class="nav-phone" href="tel:+37129876543">+371 29 876 543</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg" data-plx="0.22"><img src="./ex-3d-hero.webp" alt="AURUM Detailing studio"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="kicker rv">Premium auto detailing · Riia</div>
+    <div class="gold-rule rv"></div>
+    <h1 class="rv">Teie auto, taassündinud <em>peegelläikes</em></h1>
+    <p class="rv">Värvikorrektsioon, keraamiline kate ja salongihooldus stuudio tasemel. Me ei pese autosid — me taastame need selliseks, nagu nad salongist välja sõitsid.</p>
+    <div class="hero-cta rv">
+      <a class="btn btn-gold" href="#booking-et">Broneeri aeg</a>
+      <a class="btn btn-ghost" href="#services-et">Vaata hindu</a>
+    </div>
+    <div class="hero-meta rv">Keraamiline kate 5-aastase garantiiga · Värvikorrektsioon · Salongihooldus</div>
+  </div>
+</div>
+
+<section id="services-et">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Teenused ja hinnad</div>
+      <h2>Stuudio teenused</h2>
+      <p>Iga hind on enne alustamist fikseeritud. Üleandmisel üllatusi ei ole.</p>
+    </div>
+    <div class="svc-grid">
+        <div class="svc tilt rv">
+          <div class="idx">01</div>
+          <h3>Signature pesu</h3>
+          <p>Kahe ämbri käsipesu, savi töötlus, vaha, veljed ja klaasid.</p>
+          <div class="price">alates 49 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">02</div>
+          <h3>Värvikorrektsioon</h3>
+          <p>Mitmeetapiline masinpoleerimine. Eemaldab keerised, kriimud ja tuhmuse.</p>
+          <div class="price">alates 299 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">03</div>
+          <h3>Keraamiline kate</h3>
+          <p>9H keraamiline kiht sügava läike ja kuni 5-aastase kaitsega.</p>
+          <div class="price">alates 499 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">04</div>
+          <h3>Salongihooldus</h3>
+          <p>Sügavpuhastus ekstraktsiooniga, nahahooldus ja osoonitöötlus.</p>
+          <div class="price">alates 129 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">05</div>
+          <h3>Esitulede taastamine</h3>
+          <p>Poleerimine ja UV-kaitse kristallselgete tulede jaoks.</p>
+          <div class="price">59 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">06</div>
+          <h3>AURUM Signature</h3>
+          <p>Täielik programm: korrektsioon, keraamiline kate ja salong.</p>
+          <div class="price">alates 899 €</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase-et" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Galerii</div>
+      <h2>Vaata iga nurga alt</h2>
+      <p>Puuduta nooli või lihtsalt vaata — lava pöörleb ise.</p>
+    </div>
+    <div class="stage rv" data-stage>
+        <figure class="panel3d"><img src="./ex-3d-hero.webp" alt="AURUM Detailing — Stuudio"><figcaption>Stuudio</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-coating.webp" alt="AURUM Detailing — Keraamiline kate"><figcaption>Keraamiline kate</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-interior.webp" alt="AURUM Detailing — Salong"><figcaption>Salong</figcaption></figure>
+      <button class="stage-btn prev" type="button" data-prev aria-label="Previous">&#8249;</button>
+      <button class="stage-btn next" type="button" data-next aria-label="Next">&#8250;</button>
+      <div class="stage-dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="process-et">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Kuidas me töötame</div>
+      <h2>Kolm sammu peegelläikeni</h2>
+    </div>
+    <div class="steps">
+        <div class="step rv"><div class="num">1</div><h3>Ülevaatus ja pesu</h3><p>Kontrollime värvi stuudiovalguses ja peseme auto käsitsi.</p></div>
+        <div class="step rv"><div class="num">2</div><h3>Korrektsioon ja kate</h3><p>Poleerimine eemaldab defektid; keraamiline kiht lukustab läike.</p></div>
+        <div class="step rv"><div class="num">3</div><h3>Üleandmine</h3><p>Lõplik kontroll valguses, garantiikaart ja hooldusjuhised.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="booking-et" style="padding-top:0">
+  <div class="wrap">
+    <div class="book rv">
+      <div>
+        <h2>Broneeri oma aeg</h2>
+        <p class="book-p">Jätke oma andmed — helistame ühe tööpäeva jooksul tagasi ja kinnitame täpse hinna enne töö alustamist.</p>
+        <form class="book-form" novalidate>
+          <label>Nimi<input type="text" name="name" autocomplete="name"></label>
+          <label>Telefon<input type="tel" name="phone" autocomplete="tel"></label>
+          <label>Auto mudel<input type="text" name="car"></label>
+          <label>Soovitud kuupäev<input type="date" name="date"></label>
+          <label class="full">Teenus
+            <select name="service">
+              <option>Signature pesu</option>
+              <option>Värvikorrektsioon</option>
+              <option>Keraamiline kate</option>
+              <option>Salongihooldus</option>
+              <option>Esitulede taastamine</option>
+              <option>AURUM Signature</option>
+            </select>
+          </label>
+          <div class="full"><button class="btn btn-gold" type="submit">Saada päring</button></div>
+          <p class="form-ok" hidden>Aitäh! Helistame ühe tööpäeva jooksul tagasi.</p>
+        </form>
+      </div>
+      <ul class="details">
+        <li><span>Aadress</span><span>Krišjāņa Barona iela 88, Riga</span></li>
+        <li><span>Telefon</span><span><a href="tel:+37129876543">+371 29 876 543</a></span></li>
+        <li><span>E-post</span><span><a href="mailto:hello@aurum.lv">hello@aurum.lv</a></span></li>
+        <li><span>E–R</span><span>9.00–19.00</span></li>
+        <li><span>Laupäev</span><span>9.00–17.00</span></li>
+        <li><span>Pühapäev</span><span>suletud</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AURUM Detailing · Krišjāņa Barona iela 88, Riga</span>
+    <span class="sample">Näide — loodud TRILLIAN poolt</span>
+  </div>
+</footer>
+</div><!-- /lang-et -->
+
+<!-- ==================== LT ==================== -->
+<div id="lang-lt" lang="lt" hidden>
+<div class="topbar">
+  <div class="wrap">
+    <span>Krišjāņa Barona iela 88, Riga · Pr–Št 9.00–19.00</span>
+    <span>Rezervacija: <a href="tel:+37129876543">+371 29 876 543</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-in">
+    <a class="logo" href="#">AURUM<span>.</span></a>
+    <div class="nav-links">
+      <a href="#services-lt">Paslaugos</a>
+      <a href="#showcase-lt">Galerija</a>
+      <a href="#process-lt">Procesas</a>
+      <a href="#booking-lt">Rezervacija</a>
+    </div>
+    <a class="nav-phone" href="tel:+37129876543">+371 29 876 543</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg" data-plx="0.22"><img src="./ex-3d-hero.webp" alt="AURUM Detailing studio"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="kicker rv">Premium automobilių detailingas · Ryga</div>
+    <div class="gold-rule rv"></div>
+    <h1 class="rv">Jūsų automobilis, atgimęs <em>veidrodiniame blizgesyje</em></h1>
+    <p class="rv">Dažų korekcija, keraminė danga ir salono priežiūra studijos lygiu. Mes automobilių neplauname — mes grąžiname juos į tokią būklę, kokios jie išvažiavo iš salono.</p>
+    <div class="hero-cta rv">
+      <a class="btn btn-gold" href="#booking-lt">Rezervuoti laiką</a>
+      <a class="btn btn-ghost" href="#services-lt">Žiūrėti kainas</a>
+    </div>
+    <div class="hero-meta rv">Keraminė danga su 5 metų garantija · Dažų korekcija · Salono priežiūra</div>
+  </div>
+</div>
+
+<section id="services-lt">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Paslaugos ir kainos</div>
+      <h2>Studijos paslaugos</h2>
+      <p>Kiekviena kaina fiksuojama prieš pradedant. Jokių staigmenų atiduodant.</p>
+    </div>
+    <div class="svc-grid">
+        <div class="svc tilt rv">
+          <div class="idx">01</div>
+          <h3>Signature plovimas</h3>
+          <p>Plovimas rankomis dviem kibirais, molio apdorojimas, vaškas, ratlankiai ir stiklai.</p>
+          <div class="price">nuo 49 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">02</div>
+          <h3>Dažų korekcija</h3>
+          <p>Daugiapakopis mašininis poliravimas. Pašalina sūkurius, įbrėžimus ir matinį sluoksnį.</p>
+          <div class="price">nuo 299 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">03</div>
+          <h3>Keraminė danga</h3>
+          <p>9H keraminis sluoksnis su giliu blizgesiu ir apsauga iki 5 metų.</p>
+          <div class="price">nuo 499 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">04</div>
+          <h3>Salono priežiūra</h3>
+          <p>Giluminis valymas ekstrakcija, odos priežiūra ir ozono apdorojimas.</p>
+          <div class="price">nuo 129 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">05</div>
+          <h3>Žibintų atnaujinimas</h3>
+          <p>Poliravimas ir UV sandarinimas krištolinio skaidrumo žibintams.</p>
+          <div class="price">59 €</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">06</div>
+          <h3>AURUM Signature</h3>
+          <p>Pilna programa: korekcija, keraminė danga ir salonas.</p>
+          <div class="price">nuo 899 €</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase-lt" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Galerija</div>
+      <h2>Pamatykite iš visų pusių</h2>
+      <p>Palieskite rodykles arba tiesiog žiūrėkite — scena sukasi pati.</p>
+    </div>
+    <div class="stage rv" data-stage>
+        <figure class="panel3d"><img src="./ex-3d-hero.webp" alt="AURUM Detailing — Studija"><figcaption>Studija</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-coating.webp" alt="AURUM Detailing — Keraminė danga"><figcaption>Keraminė danga</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-interior.webp" alt="AURUM Detailing — Salonas"><figcaption>Salonas</figcaption></figure>
+      <button class="stage-btn prev" type="button" data-prev aria-label="Previous">&#8249;</button>
+      <button class="stage-btn next" type="button" data-next aria-label="Next">&#8250;</button>
+      <div class="stage-dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="process-lt">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Kaip dirbame</div>
+      <h2>Trys žingsniai iki veidrodinio blizgesio</h2>
+    </div>
+    <div class="steps">
+        <div class="step rv"><div class="num">1</div><h3>Apžiūra ir plovimas</h3><p>Apžiūrime dažus studijos šviesoje ir plauname automobilį rankomis.</p></div>
+        <div class="step rv"><div class="num">2</div><h3>Korekcija ir danga</h3><p>Poliravimas pašalina defektus; keraminis sluoksnis užfiksuoja blizgesį.</p></div>
+        <div class="step rv"><div class="num">3</div><h3>Atidavimas</h3><p>Galutinė patikra šviesoje, garantijos kortelė ir priežiūros nurodymai.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="booking-lt" style="padding-top:0">
+  <div class="wrap">
+    <div class="book rv">
+      <div>
+        <h2>Rezervuokite laiką</h2>
+        <p class="book-p">Palikite savo duomenis — perskambinsime per vieną darbo dieną ir patvirtinsime tikslią kainą prieš pradedant.</p>
+        <form class="book-form" novalidate>
+          <label>Vardas<input type="text" name="name" autocomplete="name"></label>
+          <label>Telefonas<input type="tel" name="phone" autocomplete="tel"></label>
+          <label>Automobilio modelis<input type="text" name="car"></label>
+          <label>Pageidaujama data<input type="date" name="date"></label>
+          <label class="full">Paslauga
+            <select name="service">
+              <option>Signature plovimas</option>
+              <option>Dažų korekcija</option>
+              <option>Keraminė danga</option>
+              <option>Salono priežiūra</option>
+              <option>Žibintų atnaujinimas</option>
+              <option>AURUM Signature</option>
+            </select>
+          </label>
+          <div class="full"><button class="btn btn-gold" type="submit">Siųsti užklausą</button></div>
+          <p class="form-ok" hidden>Ačiū! Perskambinsime per vieną darbo dieną.</p>
+        </form>
+      </div>
+      <ul class="details">
+        <li><span>Adresas</span><span>Krišjāņa Barona iela 88, Riga</span></li>
+        <li><span>Telefonas</span><span><a href="tel:+37129876543">+371 29 876 543</a></span></li>
+        <li><span>El. paštas</span><span><a href="mailto:hello@aurum.lv">hello@aurum.lv</a></span></li>
+        <li><span>Pr–Pn</span><span>9.00–19.00</span></li>
+        <li><span>Šeštadienis</span><span>9.00–17.00</span></li>
+        <li><span>Sekmadienis</span><span>uždaryta</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AURUM Detailing · Krišjāņa Barona iela 88, Riga</span>
+    <span class="sample">Pavyzdys — sukurta TRILLIAN</span>
+  </div>
+</footer>
+</div><!-- /lang-lt -->
+
+<!-- ==================== ZH ==================== -->
+<div id="lang-zh" lang="zh" hidden>
+<div class="topbar">
+  <div class="wrap">
+    <span>Krišjāņa Barona iela 88, Riga · 周一至周六 9.00–19.00</span>
+    <span>预约: <a href="tel:+37129876543">+371 29 876 543</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-in">
+    <a class="logo" href="#">AURUM<span>.</span></a>
+    <div class="nav-links">
+      <a href="#services-zh">服务</a>
+      <a href="#showcase-zh">展示</a>
+      <a href="#process-zh">流程</a>
+      <a href="#booking-zh">预约</a>
+    </div>
+    <a class="nav-phone" href="tel:+37129876543">+371 29 876 543</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg" data-plx="0.22"><img src="./ex-3d-hero.webp" alt="AURUM Detailing studio"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="kicker rv">高端汽车美容 · 里加</div>
+    <div class="gold-rule rv"></div>
+    <h1 class="rv">您的爱车,在<em>镜面光泽</em>中重生</h1>
+    <p class="rv">工作室级别的漆面修复、陶瓷涂层和内饰护理。我们不只是洗车——我们让爱车恢复到刚出展厅时的状态。</p>
+    <div class="hero-cta rv">
+      <a class="btn btn-gold" href="#booking-zh">预约美容</a>
+      <a class="btn btn-ghost" href="#services-zh">查看价格</a>
+    </div>
+    <div class="hero-meta rv">陶瓷涂层,5年质保 · 漆面修复 · 内饰护理</div>
+  </div>
+</div>
+
+<section id="services-zh">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">服务与价格</div>
+      <h2>工作室服务</h2>
+      <p>每项价格在开工前确定。交付时绝无意外收费。</p>
+    </div>
+    <div class="svc-grid">
+        <div class="svc tilt rv">
+          <div class="idx">01</div>
+          <h3>招牌洗车</h3>
+          <p>双桶手洗、柏油去除、打蜡、轮毂和玻璃护理。</p>
+          <div class="price">€49 起</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">02</div>
+          <h3>漆面修复</h3>
+          <p>多阶段机器抛光,去除旋纹、划痕和雾面。</p>
+          <div class="price">€299 起</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">03</div>
+          <h3>陶瓷涂层</h3>
+          <p>9H陶瓷层,深邃光泽,保护长达5年。</p>
+          <div class="price">€499 起</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">04</div>
+          <h3>内饰护理</h3>
+          <p>深度抽洗清洁、皮革护理和臭氧处理。</p>
+          <div class="price">€129 起</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">05</div>
+          <h3>大灯翻新</h3>
+          <p>抛光和UV密封,让大灯晶莹剔透。</p>
+          <div class="price">€59</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">06</div>
+          <h3>AURUM Signature</h3>
+          <p>全套方案:修复、陶瓷涂层和内饰护理。</p>
+          <div class="price">€899 起</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase-zh" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">展示</div>
+      <h2>从每个角度欣赏</h2>
+      <p>点击箭头或静静欣赏——舞台会自动旋转。</p>
+    </div>
+    <div class="stage rv" data-stage>
+        <figure class="panel3d"><img src="./ex-3d-hero.webp" alt="AURUM Detailing — 工作室"><figcaption>工作室</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-coating.webp" alt="AURUM Detailing — 陶瓷涂层"><figcaption>陶瓷涂层</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-interior.webp" alt="AURUM Detailing — 内饰"><figcaption>内饰</figcaption></figure>
+      <button class="stage-btn prev" type="button" data-prev aria-label="Previous">&#8249;</button>
+      <button class="stage-btn next" type="button" data-next aria-label="Next">&#8250;</button>
+      <div class="stage-dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="process-zh">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">我们的工作方式</div>
+      <h2>三步达致镜面光泽</h2>
+    </div>
+    <div class="steps">
+        <div class="step rv"><div class="num">1</div><h3>检查与清洗</h3><p>在工作室灯光下检查漆面,手工清洗车辆。</p></div>
+        <div class="step rv"><div class="num">2</div><h3>修复与涂层</h3><p>抛光去除瑕疵;陶瓷层锁住光泽。</p></div>
+        <div class="step rv"><div class="num">3</div><h3>交付</h3><p>灯光下最终检查,保修卡和护理说明。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="booking-zh" style="padding-top:0">
+  <div class="wrap">
+    <div class="book rv">
+      <div>
+        <h2>预约您的时段</h2>
+        <p class="book-p">留下您的信息——我们会在一个工作日内回电,并在开工前确认准确价格。</p>
+        <form class="book-form" novalidate>
+          <label>姓名<input type="text" name="name" autocomplete="name"></label>
+          <label>电话<input type="tel" name="phone" autocomplete="tel"></label>
+          <label>车型<input type="text" name="car"></label>
+          <label>期望日期<input type="date" name="date"></label>
+          <label class="full">服务
+            <select name="service">
+              <option>招牌洗车</option>
+              <option>漆面修复</option>
+              <option>陶瓷涂层</option>
+              <option>内饰护理</option>
+              <option>大灯翻新</option>
+              <option>AURUM Signature</option>
+            </select>
+          </label>
+          <div class="full"><button class="btn btn-gold" type="submit">发送请求</button></div>
+          <p class="form-ok" hidden>谢谢!我们会在一个工作日内回电。</p>
+        </form>
+      </div>
+      <ul class="details">
+        <li><span>地址</span><span>Krišjāņa Barona iela 88, Riga</span></li>
+        <li><span>电话</span><span><a href="tel:+37129876543">+371 29 876 543</a></span></li>
+        <li><span>电子邮件</span><span><a href="mailto:hello@aurum.lv">hello@aurum.lv</a></span></li>
+        <li><span>周一至周五</span><span>9.00–19.00</span></li>
+        <li><span>周六</span><span>9.00–17.00</span></li>
+        <li><span>周日</span><span>休息</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AURUM Detailing · Krišjāņa Barona iela 88, Riga</span>
+    <span class="sample">示例 — 由 TRILLIAN 创建</span>
+  </div>
+</footer>
+</div><!-- /lang-zh -->
+
+<!-- ==================== HI ==================== -->
+<div id="lang-hi" lang="hi" hidden>
+<div class="topbar">
+  <div class="wrap">
+    <span>Krišjāņa Barona iela 88, Riga · सोम–शनि 9.00–19.00</span>
+    <span>बुकिंग: <a href="tel:+37129876543">+371 29 876 543</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-in">
+    <a class="logo" href="#">AURUM<span>.</span></a>
+    <div class="nav-links">
+      <a href="#services-hi">सेवाएँ</a>
+      <a href="#showcase-hi">शोकेस</a>
+      <a href="#process-hi">प्रक्रिया</a>
+      <a href="#booking-hi">बुकिंग</a>
+    </div>
+    <a class="nav-phone" href="tel:+37129876543">+371 29 876 543</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-bg" data-plx="0.22"><img src="./ex-3d-hero.webp" alt="AURUM Detailing studio"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <div class="kicker rv">प्रीमियम कार डिटेलिंग · रीगा</div>
+    <div class="gold-rule rv"></div>
+    <h1 class="rv">आपकी कार, <em>दर्पण जैसी चमक</em> में फिर से जीवंत</h1>
+    <p class="rv">स्टूडियो स्तर पर पेंट करेक्शन, सिरेमिक कोटिंग और इंटीरियर केयर। हम कारें धोते नहीं हैं — हम उन्हें उसी हालत में लौटाते हैं, जैसी वे शोरूम से निकली थीं।</p>
+    <div class="hero-cta rv">
+      <a class="btn btn-gold" href="#booking-hi">बुकिंग करें</a>
+      <a class="btn btn-ghost" href="#services-hi">कीमतें देखें</a>
+    </div>
+    <div class="hero-meta rv">5 साल की वारंटी के साथ सिरेमिक कोटिंग · पेंट करेक्शन · इंटीरियर केयर</div>
+  </div>
+</div>
+
+<section id="services-hi">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">सेवाएँ और कीमतें</div>
+      <h2>स्टूडियो सेवाएँ</h2>
+      <p>हर कीमत शुरू करने से पहले तय होती है। डिलीवरी पर कोई आश्चर्य नहीं।</p>
+    </div>
+    <div class="svc-grid">
+        <div class="svc tilt rv">
+          <div class="idx">01</div>
+          <h3>सिग्नेचर वॉश</h3>
+          <p>दो-बाल्टी हैंड वॉश, क्ले ट्रीटमेंट, वैक्स, पहिए और शीशे।</p>
+          <div class="price">€49 से शुरू</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">02</div>
+          <h3>पेंट करेक्शन</h3>
+          <p>मल्टी-स्टेज मशीन पॉलिशिंग। स्वर्ल, खरोंच और धुंधलापन दूर।</p>
+          <div class="price">€299 से शुरू</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">03</div>
+          <h3>सिरेमिक कोटिंग</h3>
+          <p>9H सिरेमिक परत, गहरी चमक और 5 साल तक सुरक्षा।</p>
+          <div class="price">€499 से शुरू</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">04</div>
+          <h3>इंटीरियर केयर</h3>
+          <p>डीप एक्सट्रैक्शन सफाई, लेदर केयर और ओज़ोन ट्रीटमेंट।</p>
+          <div class="price">€129 से शुरू</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">05</div>
+          <h3>हेडलाइट रेस्टोरेशन</h3>
+          <p>क्रिस्टल-साफ़ लेंस के लिए पॉलिशिंग और UV सीलिंग।</p>
+          <div class="price">€59</div>
+        </div>
+        <div class="svc tilt rv">
+          <div class="idx">06</div>
+          <h3>AURUM Signature</h3>
+          <p>पूरा प्रोग्राम: करेक्शन, सिरेमिक कोटिंग और इंटीरियर।</p>
+          <div class="price">€899 से शुरू</div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="showcase-hi" class="band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">शोकेस</div>
+      <h2>हर कोण से देखें</h2>
+      <p>तीरों पर टैप करें या बस देखें — मंच अपने आप घूमता है।</p>
+    </div>
+    <div class="stage rv" data-stage>
+        <figure class="panel3d"><img src="./ex-3d-hero.webp" alt="AURUM Detailing — स्टूडियो"><figcaption>स्टूडियो</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-coating.webp" alt="AURUM Detailing — सिरेमिक कोटिंग"><figcaption>सिरेमिक कोटिंग</figcaption></figure>
+        <figure class="panel3d"><img src="./ex-3d-interior.webp" alt="AURUM Detailing — इंटीरियर"><figcaption>इंटीरियर</figcaption></figure>
+      <button class="stage-btn prev" type="button" data-prev aria-label="Previous">&#8249;</button>
+      <button class="stage-btn next" type="button" data-next aria-label="Next">&#8250;</button>
+      <div class="stage-dots"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="process-hi">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">हम कैसे काम करते हैं</div>
+      <h2>दर्पण जैसी चमक के तीन चरण</h2>
+    </div>
+    <div class="steps">
+        <div class="step rv"><div class="num">1</div><h3>निरीक्षण और धुलाई</h3><p>स्टूडियो लाइट में पेंट की जांच करते हैं और कार को हाथ से धोते हैं।</p></div>
+        <div class="step rv"><div class="num">2</div><h3>करेक्शन और कोटिंग</h3><p>पॉलिशिंग खामियाँ दूर करती है; सिरेमिक परत चमक को लॉक करती है।</p></div>
+        <div class="step rv"><div class="num">3</div><h3>सुपुर्दगी</h3><p>लाइट में अंतिम जांच, वारंटी कार्ड और देखभाल निर्देश।</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="booking-hi" style="padding-top:0">
+  <div class="wrap">
+    <div class="book rv">
+      <div>
+        <h2>अपना स्लॉट बुक करें</h2>
+        <p class="book-p">अपनी जानकारी छोड़ें — हम एक कार्यदिवस के भीतर कॉल करेंगे और काम शुरू होने से पहले सटीक कीमत की पुष्टि करेंगे।</p>
+        <form class="book-form" novalidate>
+          <label>नाम<input type="text" name="name" autocomplete="name"></label>
+          <label>फ़ोन<input type="tel" name="phone" autocomplete="tel"></label>
+          <label>कार मॉडल<input type="text" name="car"></label>
+          <label>पसंदीदा तारीख<input type="date" name="date"></label>
+          <label class="full">सेवा
+            <select name="service">
+              <option>सिग्नेचर वॉश</option>
+              <option>पेंट करेक्शन</option>
+              <option>सिरेमिक कोटिंग</option>
+              <option>इंटीरियर केयर</option>
+              <option>हेडलाइट रेस्टोरेशन</option>
+              <option>AURUM Signature</option>
+            </select>
+          </label>
+          <div class="full"><button class="btn btn-gold" type="submit">अनुरोध भेजें</button></div>
+          <p class="form-ok" hidden>धन्यवाद! हम एक कार्यदिवस के भीतर कॉल करेंगे।</p>
+        </form>
+      </div>
+      <ul class="details">
+        <li><span>पता</span><span>Krišjāņa Barona iela 88, Riga</span></li>
+        <li><span>फ़ोन</span><span><a href="tel:+37129876543">+371 29 876 543</a></span></li>
+        <li><span>ईमेल</span><span><a href="mailto:hello@aurum.lv">hello@aurum.lv</a></span></li>
+        <li><span>सोम–शुक्र</span><span>9.00–19.00</span></li>
+        <li><span>शनिवार</span><span>9.00–17.00</span></li>
+        <li><span>रविवार</span><span>बंद</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 AURUM Detailing · Krišjāņa Barona iela 88, Riga</span>
+    <span class="sample">उदाहरण — TRILLIAN द्वारा निर्मित</span>
+  </div>
+</footer>
+</div><!-- /lang-hi -->
+
+<script>
+(function () {
+  var titles = {"lv": "AURUM — premium auto detailing studija Rīgā | Keramiskais pārklājums un pulēšana", "en": "AURUM — premium car detailing studio in Riga | Ceramic coating & polishing", "de": "AURUM — Premium Auto-Detailing in Riga | Keramikversiegelung & Politur", "es": "AURUM — detailing premium en Riga | Cerámica y pulido", "fr": "AURUM — detailing premium à Riga | Céramique et polissage", "pl": "AURUM — premium detailing w Rydze | Ceramika i polerowanie", "tr": "AURUM — Riga'da premium oto detailing | Seramik kaplama ve polisaj", "et": "AURUM — premium auto detailing Riias | Keraamiline kate ja poleerimine", "lt": "AURUM — premium automobilių detailingas Rygoje | Keraminė danga ir poliravimas", "zh": "AURUM — 里加高端汽车美容 | 陶瓷涂层与抛光", "hi": "AURUM — रीगा में प्रीमियम कार डिटेलिंग | सिरेमिक कोटिंग और पॉलिशिंग"};
+  var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
+  var prefix = nav.split('-')[0];
+  var lang = Object.prototype.hasOwnProperty.call(titles, prefix) ? prefix : 'en';
+  Object.keys(titles).forEach(function (code) {
+    var el = document.getElementById('lang-' + code);
+    if (el) el.hidden = code !== lang;
+  });
+  document.documentElement.lang = lang;
+  document.title = titles[lang];
+})();
+</script>
+
+<script>
+(function () {
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* Scroll reveal */
+  var rvEls = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !RM) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    rvEls.forEach(function (el) { io.observe(el); });
+  } else {
+    rvEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* Parallax hero layers */
+  if (!RM) {
+    var layers = Array.prototype.slice.call(document.querySelectorAll('[data-plx]'));
+    var ticking = false;
+    function upd() {
+      var y = window.scrollY || window.pageYOffset;
+      layers.forEach(function (l) {
+        var f = parseFloat(l.getAttribute('data-plx')) || 0.2;
+        l.style.transform = 'translateY(' + (y * f) + 'px)';
+      });
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { window.requestAnimationFrame(upd); ticking = true; }
+    }, { passive: true });
+    upd();
+  }
+
+  /* 3D tilt cards */
+  if (FINE && !RM) {
+    document.querySelectorAll('.tilt').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width;
+        var py = (e.clientY - r.top) / r.height;
+        card.style.transform = 'rotateY(' + ((px - 0.5) * 10) + 'deg) rotateX(' + ((0.5 - py) * 10) + 'deg) translateY(-3px)';
+        card.style.setProperty('--mx', (px * 100) + '%');
+        card.style.setProperty('--my', (py * 100) + '%');
+      });
+      card.addEventListener('mouseleave', function () { card.style.transform = ''; });
+    });
+  }
+
+  /* 3D rotating showcase (coverflow) */
+  document.querySelectorAll('[data-stage]').forEach(function (stage) {
+    var panels = Array.prototype.slice.call(stage.querySelectorAll('.panel3d'));
+    var dots = Array.prototype.slice.call(stage.querySelectorAll('.stage-dots i'));
+    var idx = 0, timer = null;
+    function layout() {
+      panels.forEach(function (p, i) {
+        var off = i - idx;
+        if (off < -1) off += panels.length;
+        if (off > 1) off -= panels.length;
+        var t, o, z;
+        if (off === 0) { t = 'translate(-50%,-50%) translateZ(90px) rotateY(0deg)'; o = 1; z = 3; }
+        else if (off === -1) { t = 'translate(-108%,-50%) translateZ(-60px) rotateY(42deg)'; o = 0.55; z = 2; }
+        else { t = 'translate(8%,-50%) translateZ(-60px) rotateY(-42deg)'; o = 0.55; z = 2; }
+        p.style.transform = t; p.style.opacity = o; p.style.zIndex = z;
+      });
+      dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+    }
+    function go(n) { idx = (n + panels.length) % panels.length; layout(); }
+    var prev = stage.querySelector('[data-prev]'), next = stage.querySelector('[data-next]');
+    if (prev) prev.addEventListener('click', function () { go(idx - 1); restart(); });
+    if (next) next.addEventListener('click', function () { go(idx + 1); restart(); });
+    function restart() {
+      if (timer) window.clearInterval(timer);
+      if (!RM) timer = window.setInterval(function () { go(idx + 1); }, 4500);
+    }
+    stage.addEventListener('mouseenter', function () { if (timer) window.clearInterval(timer); });
+    stage.addEventListener('mouseleave', restart);
+    layout(); restart();
+  });
+
+  /* Demo booking forms */
+  document.querySelectorAll('.book-form').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = form.querySelector('.form-ok');
+      if (ok) ok.hidden = false;
+    });
+  });
+})();
+</script>
+
+
+</body>
+</html>
