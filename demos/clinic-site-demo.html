@@ -180,6 +180,34 @@
   footer a{color:#cfe0e4}
   footer .fine{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);font-size:.82rem;color:#8fa8ae;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
 </style>
+<style>
+  /* ===== TRILLIAN bright clinical premium theme ===== */
+  :root{
+    --radius:20px;
+    --shadow:0 18px 44px rgba(14,90,100,.14);
+    --line:#d9ebed;
+  }
+  body{background:linear-gradient(180deg,#eefafa 0,#f7fbfb 340px,#f7fbfb 100%)}
+  header{box-shadow:0 6px 24px rgba(14,90,100,.07)}
+  .logo .mark{background:linear-gradient(135deg,#12a5b4,#0a5d64);box-shadow:0 6px 16px rgba(14,124,134,.35)}
+  .btn{box-shadow:0 10px 22px rgba(14,124,134,.28)}
+  .btn.ghost{box-shadow:none}
+  .hero{background:radial-gradient(760px 360px at 88% -40px,rgba(14,124,134,.16),transparent 62%),radial-gradient(520px 300px at 6% 110%,rgba(242,181,68,.12),transparent 60%),linear-gradient(160deg,#e9f7f7 0%,#f7fbfb 58%,#ffffff 100%)}
+  .badge{box-shadow:0 4px 14px rgba(14,90,100,.08)}
+  .hero-card{box-shadow:0 26px 56px rgba(14,90,100,.16);border-color:#cfe7ea}
+  .card{box-shadow:0 12px 32px rgba(14,90,100,.09);border-color:#d9ebed}
+  .member{box-shadow:0 12px 32px rgba(14,90,100,.09)}
+  .review{box-shadow:0 8px 24px rgba(14,90,100,.06)}
+  .info-box{box-shadow:0 12px 32px rgba(14,90,100,.09)}
+  form.appointment{box-shadow:0 22px 50px rgba(14,90,100,.15)}
+  input,select{box-shadow:inset 0 1px 3px rgba(14,90,100,.05)}
+  /* reveal on scroll + card tilt */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+  .card{transform-style:preserve-3d}
+  @media (prefers-reduced-motion: reduce){ .rv{opacity:1;transform:none;transition:none} }
+</style>
+
 </head>
 <body>
 
@@ -424,10 +452,10 @@
   <div class="wrap bar">
     <a class="logo" href="#">
       <span class="mark">🦷</span>
-      <span>Smaida<small>dental clinic</small></span>
+      <span>Modern Dentistry Center<small>dental clinic</small></span>
     </a>
     <span class="spacer"></span>
-    <a class="phone" href="tel:+37120123456">+371 20 123 456</a>
+    <a class="phone" href="tel:+15125550147">+1 (512) 555-0147</a>
     <a class="btn" href="#booking-en">Book an appointment</a>
   </div>
 </header>
@@ -437,7 +465,7 @@
     <div>
       <span class="badge"><span class="star">★</span> 4.9 · more than 320 patient reviews</span>
       <h1>A healthy smile <span class="accent">without the wait</span> and no price surprises</h1>
-      <p class="lead">Modern dentistry in the centre of Riga. Prices known before your visit, online booking in two clicks — or by phone, if you prefer.</p>
+      <p class="lead">Modern dentistry in the centre of Austin. Prices known before your visit, online booking in two clicks — or by phone, if you prefer.</p>
       <div class="hero-cta">
         <a class="btn" href="#booking-en">Book an appointment</a>
         <a class="btn ghost" href="#services-en">See prices</a>
@@ -454,7 +482,7 @@
       <div class="row"><span>Professional hygiene</span><b>from €65</b></div>
       <div class="row"><span>Fillings</span><b>from €80</b></div>
       <div class="row"><span>Implant with crown</span><b>from €450</b></div>
-      <div class="note">In acute pain? Call us — we will try to see you the same day: +371 20 123 456</div>
+      <div class="note">In acute pain? Call us — we will try to see you the same day: +1 (512) 555-0147</div>
     </div>
   </div>
 </div>
@@ -588,19 +616,19 @@
 <section id="booking-en">
   <div class="wrap">
     <h2>Opening hours, contacts and booking</h2>
-    <p class="sec-sub">We are in the centre of Riga, a 5-minute walk from the Central Station. Parking in the courtyard.</p>
+    <p class="sec-sub">We are in the centre of Austin, a 5-minute walk from the Central Station. Parking in the courtyard.</p>
     <div class="contact-grid">
       <div class="info-box">
         <h3>Opening hours</h3>
         <div class="hours"><span>Monday – Friday</span><b>9.00–19.00</b></div>
         <div class="hours"><span>Saturday</span><b>10.00–15.00</b></div>
         <div class="hours"><span>Sunday</span><span class="closed">Closed</span></div>
-        <div class="contact-line">📍 Brīvības iela 42, Rīga, LV-1011</div>
-        <div class="contact-line">📞 <a href="tel:+37120123456">+371 20 123 456</a></div>
-        <div class="contact-line">✉️ <a href="mailto:pieraksts@smaida-zobarstnieciba.lv">pieraksts@smaida-zobarstnieciba.lv</a></div>
+        <div class="contact-line">📍 214 Congress Ave, Austin, TX 78701</div>
+        <div class="contact-line">📞 <a href="tel:+15125550147">+1 (512) 555-0147</a></div>
+        <div class="contact-line">✉️ <a href="mailto:booking@moderndentistrycenter.com">booking@moderndentistrycenter.com</a></div>
         <div class="map">
           <span class="pin">📍</span>
-          <span><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga<br>(map placeholder in this demo)</span>
+          <span><b>Modern Dentistry Center</b><br>214 Congress Ave, Austin<br>(map placeholder in this demo)</span>
         </div>
       </div>
       <form class="appointment" id="apptForm-en" novalidate>
@@ -609,7 +637,7 @@
         <label for="f-name-en">Full name</label>
         <input id="f-name-en" name="name" type="text" placeholder="For example, Anna Liepa" required>
         <label for="f-phone-en">Phone</label>
-        <input id="f-phone-en" name="phone" type="tel" placeholder="+371 2x xxx xxx" required>
+        <input id="f-phone-en" name="phone" type="tel" placeholder="+1 (512) 555-xxxx" required>
         <label for="f-service-en">Service</label>
         <select id="f-service-en" name="service" required>
           <option value="">— Choose a service —</option>
@@ -640,12 +668,12 @@
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga, LV-1011</div>
-      <div><b>Contacts</b><br>+371 20 123 456<br>pieraksts@smaida-zobarstnieciba.lv</div>
+      <div><b>Modern Dentistry Center</b><br>214 Congress Ave, Austin, TX 78701</div>
+      <div><b>Contacts</b><br>+1 (512) 555-0147<br>booking@moderndentistrycenter.com</div>
       <div><b>Opening hours</b><br>Mon–Fri 9:00–19:00<br>Sat 10:00–15:00</div>
     </div>
     <div class="fine">
-      <span>© 2026 Smaida zobārstniecība. A fictional clinic — all details are invented for this demo.</span>
+      <span>© 2026 Modern Dentistry Center. A fictional clinic — all details are invented for this demo.</span>
       <span>Demo page — TRILLIAN</span>
     </div>
   </div>
@@ -659,10 +687,10 @@
   <div class="wrap bar">
     <a class="logo" href="#">
       <span class="mark">🦷</span>
-      <span>Smaida<small>Zahnklinik</small></span>
+      <span>Zahnzentrum Berlin<small>Zahnklinik</small></span>
     </a>
     <span class="spacer"></span>
-    <a class="phone" href="tel:+37120123456">+371 20 123 456</a>
+    <a class="phone" href="tel:+49305550147">+49 30 5550147</a>
     <a class="btn" href="#booking-de">Termin buchen</a>
   </div>
 </header>
@@ -672,7 +700,7 @@
     <div>
       <span class="badge"><span class="star">★</span> 4,9 · mehr als 320 Patientenbewertungen</span>
       <h1>Ein gesundes Lächeln <span class="accent">ohne Wartezeit</span> und ohne Preisüberraschungen</h1>
-      <p class="lead">Moderne Zahnmedizin im Zentrum von Riga. Die Preise kennen Sie vor dem Termin, Online-Buchung in zwei Klicks — oder telefonisch, wenn Ihnen das lieber ist.</p>
+      <p class="lead">Moderne Zahnmedizin im Zentrum von Berlin. Die Preise kennen Sie vor dem Termin, Online-Buchung in zwei Klicks — oder telefonisch, wenn Ihnen das lieber ist.</p>
       <div class="hero-cta">
         <a class="btn" href="#booking-de">Termin buchen</a>
         <a class="btn ghost" href="#services-de">Preise ansehen</a>
@@ -689,7 +717,7 @@
       <div class="row"><span>Professionelle Zahnreinigung</span><b>ab €65</b></div>
       <div class="row"><span>Füllungen</span><b>ab €80</b></div>
       <div class="row"><span>Implantat mit Krone</span><b>ab €450</b></div>
-      <div class="note">Akute Schmerzen? Rufen Sie an — wir versuchen, Sie noch am selben Tag zu behandeln: +371 20 123 456</div>
+      <div class="note">Akute Schmerzen? Rufen Sie an — wir versuchen, Sie noch am selben Tag zu behandeln: +49 30 5550147</div>
     </div>
   </div>
 </div>
@@ -823,19 +851,19 @@
 <section id="booking-de">
   <div class="wrap">
     <h2>Öffnungszeiten, Kontakt und Buchung</h2>
-    <p class="sec-sub">Wir sind im Zentrum von Riga, 5 Gehminuten vom Hauptbahnhof. Parkplatz im Hof.</p>
+    <p class="sec-sub">Wir sind im Zentrum von Berlin, 5 Gehminuten vom Hauptbahnhof. Parkplatz im Hof.</p>
     <div class="contact-grid">
       <div class="info-box">
         <h3>Öffnungszeiten</h3>
         <div class="hours"><span>Montag – Freitag</span><b>9.00–19.00</b></div>
         <div class="hours"><span>Samstag</span><b>10.00–15.00</b></div>
         <div class="hours"><span>Sonntag</span><span class="closed">Geschlossen</span></div>
-        <div class="contact-line">📍 Brīvības iela 42, Rīga, LV-1011</div>
-        <div class="contact-line">📞 <a href="tel:+37120123456">+371 20 123 456</a></div>
-        <div class="contact-line">✉️ <a href="mailto:pieraksts@smaida-zobarstnieciba.lv">pieraksts@smaida-zobarstnieciba.lv</a></div>
+        <div class="contact-line">📍 Friedrichstraße 88, 10117 Berlin</div>
+        <div class="contact-line">📞 <a href="tel:+49305550147">+49 30 5550147</a></div>
+        <div class="contact-line">✉️ <a href="mailto:termin@zahnzentrum-berlin.de">termin@zahnzentrum-berlin.de</a></div>
         <div class="map">
           <span class="pin">📍</span>
-          <span><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga<br>(Kartenplatzhalter in dieser Demo)</span>
+          <span><b>Zahnzentrum Berlin</b><br>Friedrichstraße 88, Berlin<br>(Kartenplatzhalter in dieser Demo)</span>
         </div>
       </div>
       <form class="appointment" id="apptForm-de" novalidate>
@@ -844,7 +872,7 @@
         <label for="f-name-de">Vor- und Nachname</label>
         <input id="f-name-de" name="name" type="text" placeholder="z. B. Anna Liepa" required>
         <label for="f-phone-de">Telefon</label>
-        <input id="f-phone-de" name="phone" type="tel" placeholder="+371 2x xxx xxx" required>
+        <input id="f-phone-de" name="phone" type="tel" placeholder="+49 30 xxxxxxxx" required>
         <label for="f-service-de">Leistung</label>
         <select id="f-service-de" name="service" required>
           <option value="">— Leistung wählen —</option>
@@ -875,12 +903,12 @@
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga, LV-1011</div>
-      <div><b>Kontakt</b><br>+371 20 123 456<br>pieraksts@smaida-zobarstnieciba.lv</div>
+      <div><b>Zahnzentrum Berlin</b><br>Friedrichstraße 88, 10117 Berlin</div>
+      <div><b>Kontakt</b><br>+49 30 5550147<br>termin@zahnzentrum-berlin.de</div>
       <div><b>Öffnungszeiten</b><br>Mo.–Fr. 9.00–19.00<br>Sa. 10.00–15.00</div>
     </div>
     <div class="fine">
-      <span>© 2026 Smaida zobārstniecība. Eine fiktive Klinik — alle Angaben sind für diese Demo erfunden.</span>
+      <span>© 2026 Zahnzentrum Berlin. Eine fiktive Klinik — alle Angaben sind für diese Demo erfunden.</span>
       <span>Demo-Seite — TRILLIAN</span>
     </div>
   </div>
@@ -894,10 +922,10 @@
   <div class="wrap bar">
     <a class="logo" href="#">
       <span class="mark">🦷</span>
-      <span>Smaida<small>clínica dental</small></span>
+      <span>Clínica Dental Madrid<small>clínica dental</small></span>
     </a>
     <span class="spacer"></span>
-    <a class="phone" href="tel:+37120123456">+371 20 123 456</a>
+    <a class="phone" href="tel:+34910555147">+34 910 555 147</a>
     <a class="btn" href="#booking-es">Reservar una cita</a>
   </div>
 </header>
@@ -907,7 +935,7 @@
     <div>
       <span class="badge"><span class="star">★</span> 4,9 · más de 320 reseñas de pacientes</span>
       <h1>Una sonrisa sana <span class="accent">sin esperas</span> y sin sorpresas en el precio</h1>
-      <p class="lead">Odontología moderna en el centro de Riga. Precios conocidos antes de la visita, reserva en línea en dos clics — o por teléfono, si lo prefiere.</p>
+      <p class="lead">Odontología moderna en el centro de Madrid. Precios conocidos antes de la visita, reserva en línea en dos clics — o por teléfono, si lo prefiere.</p>
       <div class="hero-cta">
         <a class="btn" href="#booking-es">Reservar una cita</a>
         <a class="btn ghost" href="#services-es">Ver precios</a>
@@ -924,7 +952,7 @@
       <div class="row"><span>Higiene profesional</span><b>desde €65</b></div>
       <div class="row"><span>Empastes</span><b>desde €80</b></div>
       <div class="row"><span>Implante con corona</span><b>desde €450</b></div>
-      <div class="note">¿Dolor agudo? Llámenos — intentaremos atenderle el mismo día: +371 20 123 456</div>
+      <div class="note">¿Dolor agudo? Llámenos — intentaremos atenderle el mismo día: +34 910 555 147</div>
     </div>
   </div>
 </div>
@@ -1058,19 +1086,19 @@
 <section id="booking-es">
   <div class="wrap">
     <h2>Horario, contacto y reserva</h2>
-    <p class="sec-sub">Estamos en el centro de Riga, a 5 minutos a pie de la estación central. Aparcamiento en el patio.</p>
+    <p class="sec-sub">Estamos en el centro de Madrid, a 5 minutos a pie de la estación central. Aparcamiento en el patio.</p>
     <div class="contact-grid">
       <div class="info-box">
         <h3>Horario</h3>
         <div class="hours"><span>Lunes – Viernes</span><b>9.00–19.00</b></div>
         <div class="hours"><span>Sábado</span><b>10.00–15.00</b></div>
         <div class="hours"><span>Domingo</span><span class="closed">Cerrado</span></div>
-        <div class="contact-line">📍 Brīvības iela 42, Rīga, LV-1011</div>
-        <div class="contact-line">📞 <a href="tel:+37120123456">+371 20 123 456</a></div>
-        <div class="contact-line">✉️ <a href="mailto:pieraksts@smaida-zobarstnieciba.lv">pieraksts@smaida-zobarstnieciba.lv</a></div>
+        <div class="contact-line">📍 Calle de Alcalá 120, 28009 Madrid</div>
+        <div class="contact-line">📞 <a href="tel:+34910555147">+34 910 555 147</a></div>
+        <div class="contact-line">✉️ <a href="mailto:citas@clinicadentalmadrid.es">citas@clinicadentalmadrid.es</a></div>
         <div class="map">
           <span class="pin">📍</span>
-          <span><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga<br>(espacio para el mapa en esta demo)</span>
+          <span><b>Clínica Dental Madrid</b><br>Calle de Alcalá 120, Madrid<br>(espacio para el mapa en esta demo)</span>
         </div>
       </div>
       <form class="appointment" id="apptForm-es" novalidate>
@@ -1079,7 +1107,7 @@
         <label for="f-name-es">Nombre y apellidos</label>
         <input id="f-name-es" name="name" type="text" placeholder="Por ejemplo, Anna Liepa" required>
         <label for="f-phone-es">Teléfono</label>
-        <input id="f-phone-es" name="phone" type="tel" placeholder="+371 2x xxx xxx" required>
+        <input id="f-phone-es" name="phone" type="tel" placeholder="+34 6xx xxx xxx" required>
         <label for="f-service-es">Servicio</label>
         <select id="f-service-es" name="service" required>
           <option value="">— Elija un servicio —</option>
@@ -1110,12 +1138,12 @@
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga, LV-1011</div>
-      <div><b>Contacto</b><br>+371 20 123 456<br>pieraksts@smaida-zobarstnieciba.lv</div>
+      <div><b>Clínica Dental Madrid</b><br>Calle de Alcalá 120, 28009 Madrid</div>
+      <div><b>Contacto</b><br>+34 910 555 147<br>citas@clinicadentalmadrid.es</div>
       <div><b>Horario</b><br>Lun.–Vie. 9.00–19.00<br>Sáb. 10.00–15.00</div>
     </div>
     <div class="fine">
-      <span>© 2026 Smaida zobārstniecība. Una clínica ficticia: todos los datos son inventados para esta demo.</span>
+      <span>© 2026 Clínica Dental Madrid. Una clínica ficticia: todos los datos son inventados para esta demo.</span>
       <span>Página de demostración — TRILLIAN</span>
     </div>
   </div>
@@ -1129,10 +1157,10 @@
   <div class="wrap bar">
     <a class="logo" href="#">
       <span class="mark">🦷</span>
-      <span>Smaida<small>clinique dentaire</small></span>
+      <span>Centre Dentaire Paris<small>clinique dentaire</small></span>
     </a>
     <span class="spacer"></span>
-    <a class="phone" href="tel:+37120123456">+371 20 123 456</a>
+    <a class="phone" href="tel:+33155550147">+33 1 55 55 01 47</a>
     <a class="btn" href="#booking-fr">Prendre rendez-vous</a>
   </div>
 </header>
@@ -1142,7 +1170,7 @@
     <div>
       <span class="badge"><span class="star">★</span> 4,9 · plus de 320 avis de patients</span>
       <h1>Un sourire en bonne santé <span class="accent">sans attente</span> et sans surprise sur le prix</h1>
-      <p class="lead">Dentisterie moderne au centre de Riga. Prix connus avant la visite, réservation en ligne en deux clics — ou par téléphone, si vous préférez.</p>
+      <p class="lead">Dentisterie moderne au centre de Paris. Prix connus avant la visite, réservation en ligne en deux clics — ou par téléphone, si vous préférez.</p>
       <div class="hero-cta">
         <a class="btn" href="#booking-fr">Prendre rendez-vous</a>
         <a class="btn ghost" href="#services-fr">Voir les prix</a>
@@ -1159,7 +1187,7 @@
       <div class="row"><span>Hygiène professionnelle</span><b>dès €65</b></div>
       <div class="row"><span>Plombages</span><b>dès €80</b></div>
       <div class="row"><span>Implant avec couronne</span><b>dès €450</b></div>
-      <div class="note">Douleur aiguë ? Appelez-nous — nous essaierons de vous recevoir le jour même : +371 20 123 456</div>
+      <div class="note">Douleur aiguë ? Appelez-nous — nous essaierons de vous recevoir le jour même : +33 1 55 55 01 47</div>
     </div>
   </div>
 </div>
@@ -1293,19 +1321,19 @@
 <section id="booking-fr">
   <div class="wrap">
     <h2>Horaires, contact et réservation</h2>
-    <p class="sec-sub">Nous sommes au centre de Riga, à 5 minutes à pied de la gare centrale. Parking dans la cour.</p>
+    <p class="sec-sub">Nous sommes au centre de Paris, à 5 minutes à pied de la gare centrale. Parking dans la cour.</p>
     <div class="contact-grid">
       <div class="info-box">
         <h3>Horaires</h3>
         <div class="hours"><span>Lundi – Vendredi</span><b>9.00–19.00</b></div>
         <div class="hours"><span>Samedi</span><b>10.00–15.00</b></div>
         <div class="hours"><span>Dimanche</span><span class="closed">Fermé</span></div>
-        <div class="contact-line">📍 Brīvības iela 42, Rīga, LV-1011</div>
-        <div class="contact-line">📞 <a href="tel:+37120123456">+371 20 123 456</a></div>
-        <div class="contact-line">✉️ <a href="mailto:pieraksts@smaida-zobarstnieciba.lv">pieraksts@smaida-zobarstnieciba.lv</a></div>
+        <div class="contact-line">📍 24 Rue de la Paix, 75002 Paris</div>
+        <div class="contact-line">📞 <a href="tel:+33155550147">+33 1 55 55 01 47</a></div>
+        <div class="contact-line">✉️ <a href="mailto:rendez-vous@centredentaireparis.fr">rendez-vous@centredentaireparis.fr</a></div>
         <div class="map">
           <span class="pin">📍</span>
-          <span><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga<br>(emplacement de la carte dans cette démo)</span>
+          <span><b>Centre Dentaire Paris</b><br>24 Rue de la Paix, Paris<br>(emplacement de la carte dans cette démo)</span>
         </div>
       </div>
       <form class="appointment" id="apptForm-fr" novalidate>
@@ -1314,7 +1342,7 @@
         <label for="f-name-fr">Nom et prénom</label>
         <input id="f-name-fr" name="name" type="text" placeholder="Par exemple, Anna Liepa" required>
         <label for="f-phone-fr">Téléphone</label>
-        <input id="f-phone-fr" name="phone" type="tel" placeholder="+371 2x xxx xxx" required>
+        <input id="f-phone-fr" name="phone" type="tel" placeholder="+33 6 xx xx xx xx" required>
         <label for="f-service-fr">Service</label>
         <select id="f-service-fr" name="service" required>
           <option value="">— Choisissez un service —</option>
@@ -1345,12 +1373,12 @@
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga, LV-1011</div>
-      <div><b>Contact</b><br>+371 20 123 456<br>pieraksts@smaida-zobarstnieciba.lv</div>
+      <div><b>Centre Dentaire Paris</b><br>24 Rue de la Paix, 75002 Paris</div>
+      <div><b>Contact</b><br>+33 1 55 55 01 47<br>rendez-vous@centredentaireparis.fr</div>
       <div><b>Horaires</b><br>Lun.–Ven. 9h00–19h00<br>Sam. 10h00–15h00</div>
     </div>
     <div class="fine">
-      <span>© 2026 Smaida zobārstniecība. Une clinique fictive — toutes les données sont inventées pour cette démo.</span>
+      <span>© 2026 Centre Dentaire Paris. Une clinique fictive — toutes les données sont inventées pour cette démo.</span>
       <span>Page de démonstration — TRILLIAN</span>
     </div>
   </div>
@@ -1364,10 +1392,10 @@
   <div class="wrap bar">
     <a class="logo" href="#">
       <span class="mark">🦷</span>
-      <span>Smaida<small>klinika stomatologiczna</small></span>
+      <span>Centrum Stomatologii<small>klinika stomatologiczna</small></span>
     </a>
     <span class="spacer"></span>
-    <a class="phone" href="tel:+37120123456">+371 20 123 456</a>
+    <a class="phone" href="tel:+48225550147">+48 22 555 01 47</a>
     <a class="btn" href="#booking-pl">Umów wizytę</a>
   </div>
 </header>
@@ -1377,7 +1405,7 @@
     <div>
       <span class="badge"><span class="star">★</span> 4,9 · ponad 320 opinii pacjentów</span>
       <h1>Zdrowy uśmiech <span class="accent">bez czekania</span> i bez niespodzianek w cenie</h1>
-      <p class="lead">Nowoczesna stomatologia w centrum Rygi. Ceny znane przed wizytą, rejestracja online w dwóch kliknięciach — lub telefonicznie, jeśli tak wygodniej.</p>
+      <p class="lead">Nowoczesna stomatologia w centrum Warszawy. Ceny znane przed wizytą, rejestracja online w dwóch kliknięciach — lub telefonicznie, jeśli tak wygodniej.</p>
       <div class="hero-cta">
         <a class="btn" href="#booking-pl">Umów wizytę</a>
         <a class="btn ghost" href="#services-pl">Zobacz ceny</a>
@@ -1394,7 +1422,7 @@
       <div class="row"><span>Higiena profesjonalna</span><b>od €65</b></div>
       <div class="row"><span>Plombowanie</span><b>od €80</b></div>
       <div class="row"><span>Implant z koroną</span><b>od €450</b></div>
-      <div class="note">Ostry ból? Zadzwoń — postaramy się przyjąć Cię tego samego dnia: +371 20 123 456</div>
+      <div class="note">Ostry ból? Zadzwoń — postaramy się przyjąć Cię tego samego dnia: +48 22 555 01 47</div>
     </div>
   </div>
 </div>
@@ -1528,19 +1556,19 @@
 <section id="booking-pl">
   <div class="wrap">
     <h2>Godziny otwarcia, kontakt i rejestracja</h2>
-    <p class="sec-sub">Jesteśmy w centrum Rygi, 5 minut spacerem od dworca centralnego. Parking na podwórku.</p>
+    <p class="sec-sub">Jesteśmy w centrum Warszawy, 5 minut spacerem od dworca centralnego. Parking na podwórku.</p>
     <div class="contact-grid">
       <div class="info-box">
         <h3>Godziny otwarcia</h3>
         <div class="hours"><span>Poniedziałek – Piątek</span><b>9.00–19.00</b></div>
         <div class="hours"><span>Sobota</span><b>10.00–15.00</b></div>
         <div class="hours"><span>Niedziela</span><span class="closed">Zamknięte</span></div>
-        <div class="contact-line">📍 Brīvības iela 42, Rīga, LV-1011</div>
-        <div class="contact-line">📞 <a href="tel:+37120123456">+371 20 123 456</a></div>
-        <div class="contact-line">✉️ <a href="mailto:pieraksts@smaida-zobarstnieciba.lv">pieraksts@smaida-zobarstnieciba.lv</a></div>
+        <div class="contact-line">📍 ul. Marszałkowska 58, 00-683 Warszawa</div>
+        <div class="contact-line">📞 <a href="tel:+48225550147">+48 22 555 01 47</a></div>
+        <div class="contact-line">✉️ <a href="mailto:rejestracja@stomatologia-warszawa.pl">rejestracja@stomatologia-warszawa.pl</a></div>
         <div class="map">
           <span class="pin">📍</span>
-          <span><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga<br>(miejsce na mapę w tej wersji demo)</span>
+          <span><b>Centrum Stomatologii</b><br>ul. Marszałkowska 58, Warszawa<br>(miejsce na mapę w tej wersji demo)</span>
         </div>
       </div>
       <form class="appointment" id="apptForm-pl" novalidate>
@@ -1549,7 +1577,7 @@
         <label for="f-name-pl">Imię i nazwisko</label>
         <input id="f-name-pl" name="name" type="text" placeholder="Na przykład Anna Liepa" required>
         <label for="f-phone-pl">Telefon</label>
-        <input id="f-phone-pl" name="phone" type="tel" placeholder="+371 2x xxx xxx" required>
+        <input id="f-phone-pl" name="phone" type="tel" placeholder="+48 5xx xxx xxx" required>
         <label for="f-service-pl">Usługa</label>
         <select id="f-service-pl" name="service" required>
           <option value="">— Wybierz usługę —</option>
@@ -1580,12 +1608,12 @@
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga, LV-1011</div>
-      <div><b>Kontakt</b><br>+371 20 123 456<br>pieraksts@smaida-zobarstnieciba.lv</div>
+      <div><b>Centrum Stomatologii</b><br>ul. Marszałkowska 58, 00-683 Warszawa</div>
+      <div><b>Kontakt</b><br>+48 22 555 01 47<br>rejestracja@stomatologia-warszawa.pl</div>
       <div><b>Godziny otwarcia</b><br>Pon.–Pt. 9.00–19.00<br>Sob. 10.00–15.00</div>
     </div>
     <div class="fine">
-      <span>© 2026 Smaida zobārstniecība. Fikcyjna klinika — wszystkie dane wymyślono na potrzeby demo.</span>
+      <span>© 2026 Centrum Stomatologii. Fikcyjna klinika — wszystkie dane wymyślono na potrzeby demo.</span>
       <span>Strona demonstracyjna — TRILLIAN</span>
     </div>
   </div>
@@ -1599,10 +1627,10 @@
   <div class="wrap bar">
     <a class="logo" href="#">
       <span class="mark">🦷</span>
-      <span>Smaida<small>diş kliniği</small></span>
+      <span>İstanbul Diş Merkezi<small>diş kliniği</small></span>
     </a>
     <span class="spacer"></span>
-    <a class="phone" href="tel:+37120123456">+371 20 123 456</a>
+    <a class="phone" href="tel:+902125550147">+90 212 555 01 47</a>
     <a class="btn" href="#booking-tr">Randevu al</a>
   </div>
 </header>
@@ -1612,7 +1640,7 @@
     <div>
       <span class="badge"><span class="star">★</span> 4,9 · 320'den fazla hasta yorumu</span>
       <h1>Sağlıklı bir gülümseme <span class="accent">beklemeden</span> ve fiyat sürprizi olmadan</h1>
-      <p class="lead">Riga merkezinde modern diş hekimliği. Fiyatlar ziyaretten önce belli, iki tıkla çevrimiçi randevu — ya da isterseniz telefonla.</p>
+      <p class="lead">İstanbul merkezinde modern diş hekimliği. Fiyatlar ziyaretten önce belli, iki tıkla çevrimiçi randevu — ya da isterseniz telefonla.</p>
       <div class="hero-cta">
         <a class="btn" href="#booking-tr">Randevu al</a>
         <a class="btn ghost" href="#services-tr">Fiyatları gör</a>
@@ -1629,7 +1657,7 @@
       <div class="row"><span>Profesyonel diş temizliği</span><b>€65'den başlayan</b></div>
       <div class="row"><span>Dolgu</span><b>€80'den başlayan</b></div>
       <div class="row"><span>Kronlu implant</span><b>€450'den başlayan</b></div>
-      <div class="note">Şiddetli ağrınız mı var? Arayın — aynı gün kabul etmeye çalışalım: +371 20 123 456</div>
+      <div class="note">Şiddetli ağrınız mı var? Arayın — aynı gün kabul etmeye çalışalım: +90 212 555 01 47</div>
     </div>
   </div>
 </div>
@@ -1763,19 +1791,19 @@
 <section id="booking-tr">
   <div class="wrap">
     <h2>Çalışma saatleri, iletişim ve randevu</h2>
-    <p class="sec-sub">Riga merkezindeyiz, Merkez İstasyonu'na 5 dakika yürüme mesafesinde. Avluda otopark var.</p>
+    <p class="sec-sub">İstanbul merkezindeyiz, Merkez İstasyonu'na 5 dakika yürüme mesafesinde. Avluda otopark var.</p>
     <div class="contact-grid">
       <div class="info-box">
         <h3>Çalışma saatleri</h3>
         <div class="hours"><span>Pazartesi – Cuma</span><b>9.00–19.00</b></div>
         <div class="hours"><span>Cumartesi</span><b>10.00–15.00</b></div>
         <div class="hours"><span>Pazar</span><span class="closed">Kapalı</span></div>
-        <div class="contact-line">📍 Brīvības iela 42, Rīga, LV-1011</div>
-        <div class="contact-line">📞 <a href="tel:+37120123456">+371 20 123 456</a></div>
-        <div class="contact-line">✉️ <a href="mailto:pieraksts@smaida-zobarstnieciba.lv">pieraksts@smaida-zobarstnieciba.lv</a></div>
+        <div class="contact-line">📍 Bağdat Caddesi 112, Kadıköy, İstanbul</div>
+        <div class="contact-line">📞 <a href="tel:+902125550147">+90 212 555 01 47</a></div>
+        <div class="contact-line">✉️ <a href="mailto:randevu@istanbuldismerkezi.com">randevu@istanbuldismerkezi.com</a></div>
         <div class="map">
           <span class="pin">📍</span>
-          <span><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga<br>(bu tanıtımda harita alanı)</span>
+          <span><b>İstanbul Diş Merkezi</b><br>Bağdat Caddesi 112, İstanbul<br>(bu tanıtımda harita alanı)</span>
         </div>
       </div>
       <form class="appointment" id="apptForm-tr" novalidate>
@@ -1784,7 +1812,7 @@
         <label for="f-name-tr">Ad ve soyad</label>
         <input id="f-name-tr" name="name" type="text" placeholder="Örneğin, Anna Liepa" required>
         <label for="f-phone-tr">Telefon</label>
-        <input id="f-phone-tr" name="phone" type="tel" placeholder="+371 2x xxx xxx" required>
+        <input id="f-phone-tr" name="phone" type="tel" placeholder="+90 5xx xxx xx xx" required>
         <label for="f-service-tr">Hizmet</label>
         <select id="f-service-tr" name="service" required>
           <option value="">— Bir hizmet seçin —</option>
@@ -1815,12 +1843,12 @@
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga, LV-1011</div>
-      <div><b>İletişim</b><br>+371 20 123 456<br>pieraksts@smaida-zobarstnieciba.lv</div>
+      <div><b>İstanbul Diş Merkezi</b><br>Bağdat Caddesi 112, Kadıköy, İstanbul</div>
+      <div><b>İletişim</b><br>+90 212 555 01 47<br>randevu@istanbuldismerkezi.com</div>
       <div><b>Çalışma saatleri</b><br>Pzt.–Cum. 9.00–19.00<br>Cmt. 10.00–15.00</div>
     </div>
     <div class="fine">
-      <span>© 2026 Smaida zobārstniecība. Hayalî bir klinik — tüm veriler bu tanıtım için uydurulmuştur.</span>
+      <span>© 2026 İstanbul Diş Merkezi. Hayalî bir klinik — tüm veriler bu tanıtım için uydurulmuştur.</span>
       <span>Tanıtım sayfası — TRILLIAN</span>
     </div>
   </div>
@@ -1834,10 +1862,10 @@
   <div class="wrap bar">
     <a class="logo" href="#">
       <span class="mark">🦷</span>
-      <span>Smaida<small>hambaravi</small></span>
+      <span>Tallinna Hambakliinik<small>hambaravi</small></span>
     </a>
     <span class="spacer"></span>
-    <a class="phone" href="tel:+37120123456">+371 20 123 456</a>
+    <a class="phone" href="tel:+37255501470">+372 5550 1470</a>
     <a class="btn" href="#booking-et">Broneeri visiit</a>
   </div>
 </header>
@@ -1847,7 +1875,7 @@
     <div>
       <span class="badge"><span class="star">★</span> 4,9 · üle 320 patsiendi arvustuse</span>
       <h1>Terve naeratus <span class="accent">ilma ootamiseta</span> ja ilma hinnaüllatusteta</h1>
-      <p class="lead">Kaasaegne hambaravi Riia kesklinnas. Hinnad on enne visiiti teada, veebibroneering kahe klõpsuga — või telefoni teel, kui nii on mugavam.</p>
+      <p class="lead">Kaasaegne hambaravi Tallinna kesklinnas. Hinnad on enne visiiti teada, veebibroneering kahe klõpsuga — või telefoni teel, kui nii on mugavam.</p>
       <div class="hero-cta">
         <a class="btn" href="#booking-et">Broneeri visiit</a>
         <a class="btn ghost" href="#services-et">Vaata hindu</a>
@@ -1864,7 +1892,7 @@
       <div class="row"><span>Professionaalne hügieen</span><b>alates €65</b></div>
       <div class="row"><span>Plombeerimine</span><b>alates €80</b></div>
       <div class="row"><span>Implantaat koos krooniga</span><b>alates €450</b></div>
-      <div class="note">Äge valu? Helistage — püüame teid samal päeval vastu võtta: +371 20 123 456</div>
+      <div class="note">Äge valu? Helistage — püüame teid samal päeval vastu võtta: +372 5550 1470</div>
     </div>
   </div>
 </div>
@@ -1998,19 +2026,19 @@
 <section id="booking-et">
   <div class="wrap">
     <h2>Lahtiolekuajad, kontaktid ja broneerimine</h2>
-    <p class="sec-sub">Asume Riia kesklinnas, 5 minuti jalutuskäigu kaugusel keskjaamast. Parkimine hoovis.</p>
+    <p class="sec-sub">Asume Tallinna kesklinnas, 5 minuti jalutuskäigu kaugusel keskjaamast. Parkimine hoovis.</p>
     <div class="contact-grid">
       <div class="info-box">
         <h3>Lahtiolekuajad</h3>
         <div class="hours"><span>Esmaspäev – Reede</span><b>9.00–19.00</b></div>
         <div class="hours"><span>Laupäev</span><b>10.00–15.00</b></div>
         <div class="hours"><span>Pühapäev</span><span class="closed">Suletud</span></div>
-        <div class="contact-line">📍 Brīvības iela 42, Rīga, LV-1011</div>
-        <div class="contact-line">📞 <a href="tel:+37120123456">+371 20 123 456</a></div>
-        <div class="contact-line">✉️ <a href="mailto:pieraksts@smaida-zobarstnieciba.lv">pieraksts@smaida-zobarstnieciba.lv</a></div>
+        <div class="contact-line">📍 Pärnu maantee 36, 10119 Tallinn</div>
+        <div class="contact-line">📞 <a href="tel:+37255501470">+372 5550 1470</a></div>
+        <div class="contact-line">✉️ <a href="mailto:broneering@tallinnahambakliinik.ee">broneering@tallinnahambakliinik.ee</a></div>
         <div class="map">
           <span class="pin">📍</span>
-          <span><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga<br>(kaardi koht selles demos)</span>
+          <span><b>Tallinna Hambakliinik</b><br>Pärnu maantee 36, Tallinn<br>(kaardi koht selles demos)</span>
         </div>
       </div>
       <form class="appointment" id="apptForm-et" novalidate>
@@ -2019,7 +2047,7 @@
         <label for="f-name-et">Ees- ja perekonnanimi</label>
         <input id="f-name-et" name="name" type="text" placeholder="Näiteks Anna Liepa" required>
         <label for="f-phone-et">Telefon</label>
-        <input id="f-phone-et" name="phone" type="tel" placeholder="+371 2x xxx xxx" required>
+        <input id="f-phone-et" name="phone" type="tel" placeholder="+372 5xxx xxxx" required>
         <label for="f-service-et">Teenus</label>
         <select id="f-service-et" name="service" required>
           <option value="">— Valige teenus —</option>
@@ -2050,12 +2078,12 @@
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga, LV-1011</div>
-      <div><b>Kontaktid</b><br>+371 20 123 456<br>pieraksts@smaida-zobarstnieciba.lv</div>
+      <div><b>Tallinna Hambakliinik</b><br>Pärnu maantee 36, 10119 Tallinn</div>
+      <div><b>Kontaktid</b><br>+372 5550 1470<br>broneering@tallinnahambakliinik.ee</div>
       <div><b>Lahtiolekuajad</b><br>E–R 9.00–19.00<br>L 10.00–15.00</div>
     </div>
     <div class="fine">
-      <span>© 2026 Smaida zobārstniecība. Väljamõeldud kliinik — kõik andmed on demo jaoks välja mõeldud.</span>
+      <span>© 2026 Tallinna Hambakliinik. Väljamõeldud kliinik — kõik andmed on demo jaoks välja mõeldud.</span>
       <span>Demoleht — TRILLIAN</span>
     </div>
   </div>
@@ -2069,10 +2097,10 @@
   <div class="wrap bar">
     <a class="logo" href="#">
       <span class="mark">🦷</span>
-      <span>Smaida<small>odontologijos klinika</small></span>
+      <span>Vilniaus odontologijos centras<small>odontologijos klinika</small></span>
     </a>
     <span class="spacer"></span>
-    <a class="phone" href="tel:+37120123456">+371 20 123 456</a>
+    <a class="phone" href="tel:+37055550147">+370 5 555 0147</a>
     <a class="btn" href="#booking-lt">Registruotis vizitui</a>
   </div>
 </header>
@@ -2082,7 +2110,7 @@
     <div>
       <span class="badge"><span class="star">★</span> 4,9 · daugiau nei 320 pacientų atsiliepimų</span>
       <h1>Sveika šypsena <span class="accent">be laukimo</span> ir be kainos staigmenų</h1>
-      <p class="lead">Šiuolaikinė odontologija Rygos centre. Kainos žinomos prieš vizitą, registracija internetu dviem paspaudimais — arba telefonu, jei taip patogiau.</p>
+      <p class="lead">Šiuolaikinė odontologija Vilniaus centre. Kainos žinomos prieš vizitą, registracija internetu dviem paspaudimais — arba telefonu, jei taip patogiau.</p>
       <div class="hero-cta">
         <a class="btn" href="#booking-lt">Registruotis vizitui</a>
         <a class="btn ghost" href="#services-lt">Žiūrėti kainas</a>
@@ -2099,7 +2127,7 @@
       <div class="row"><span>Profesionali higiena</span><b>nuo €65</b></div>
       <div class="row"><span>Plombavimas</span><b>nuo €80</b></div>
       <div class="row"><span>Implantas su vainikėliu</span><b>nuo €450</b></div>
-      <div class="note">Ūmus skausmas? Skambinkite — stengsimės priimti tą pačią dieną: +371 20 123 456</div>
+      <div class="note">Ūmus skausmas? Skambinkite — stengsimės priimti tą pačią dieną: +370 5 555 0147</div>
     </div>
   </div>
 </div>
@@ -2233,19 +2261,19 @@
 <section id="booking-lt">
   <div class="wrap">
     <h2>Darbo laikas, kontaktai ir registracija</h2>
-    <p class="sec-sub">Esame Rygos centre, 5 minutės pėsčiomis nuo Centrinės stoties. Automobilių stovėjimas kieme.</p>
+    <p class="sec-sub">Esame Vilniaus centre, 5 minutės pėsčiomis nuo Centrinės stoties. Automobilių stovėjimas kieme.</p>
     <div class="contact-grid">
       <div class="info-box">
         <h3>Darbo laikas</h3>
         <div class="hours"><span>Pirmadienis – Penktadienis</span><b>9.00–19.00</b></div>
         <div class="hours"><span>Šeštadienis</span><b>10.00–15.00</b></div>
         <div class="hours"><span>Sekmadienis</span><span class="closed">Uždaryta</span></div>
-        <div class="contact-line">📍 Brīvības iela 42, Rīga, LV-1011</div>
-        <div class="contact-line">📞 <a href="tel:+37120123456">+371 20 123 456</a></div>
-        <div class="contact-line">✉️ <a href="mailto:pieraksts@smaida-zobarstnieciba.lv">pieraksts@smaida-zobarstnieciba.lv</a></div>
+        <div class="contact-line">📍 Gedimino pr. 24, 01103 Vilnius</div>
+        <div class="contact-line">📞 <a href="tel:+37055550147">+370 5 555 0147</a></div>
+        <div class="contact-line">✉️ <a href="mailto:registracija@vilniausodontologija.lt">registracija@vilniausodontologija.lt</a></div>
         <div class="map">
           <span class="pin">📍</span>
-          <span><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga<br>(žemėlapio vieta šioje demonstracijoje)</span>
+          <span><b>Vilniaus odontologijos centras</b><br>Gedimino pr. 24, Vilnius<br>(žemėlapio vieta šioje demonstracijoje)</span>
         </div>
       </div>
       <form class="appointment" id="apptForm-lt" novalidate>
@@ -2254,7 +2282,7 @@
         <label for="f-name-lt">Vardas ir pavardė</label>
         <input id="f-name-lt" name="name" type="text" placeholder="Pavyzdžiui, Anna Liepa" required>
         <label for="f-phone-lt">Telefonas</label>
-        <input id="f-phone-lt" name="phone" type="tel" placeholder="+371 2x xxx xxx" required>
+        <input id="f-phone-lt" name="phone" type="tel" placeholder="+370 6xx xxxxx" required>
         <label for="f-service-lt">Paslauga</label>
         <select id="f-service-lt" name="service" required>
           <option value="">— Pasirinkite paslaugą —</option>
@@ -2285,12 +2313,12 @@
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga, LV-1011</div>
-      <div><b>Kontaktai</b><br>+371 20 123 456<br>pieraksts@smaida-zobarstnieciba.lv</div>
+      <div><b>Vilniaus odontologijos centras</b><br>Gedimino pr. 24, 01103 Vilnius</div>
+      <div><b>Kontaktai</b><br>+370 5 555 0147<br>registracija@vilniausodontologija.lt</div>
       <div><b>Darbo laikas</b><br>Pr.–Pn. 9.00–19.00<br>Št. 10.00–15.00</div>
     </div>
     <div class="fine">
-      <span>© 2026 Smaida zobārstniecība. Išgalvota klinika — visi duomenys sukurti demonstracijai.</span>
+      <span>© 2026 Vilniaus odontologijos centras. Išgalvota klinika — visi duomenys sukurti demonstracijai.</span>
       <span>Demonstracinis puslapis — TRILLIAN</span>
     </div>
   </div>
@@ -2304,10 +2332,10 @@
   <div class="wrap bar">
     <a class="logo" href="#">
       <span class="mark">🦷</span>
-      <span>Smaida<small>牙科诊所</small></span>
+      <span>Modern Dentistry Center<small>牙科诊所</small></span>
     </a>
     <span class="spacer"></span>
-    <a class="phone" href="tel:+37120123456">+371 20 123 456</a>
+    <a class="phone" href="tel:+15125550147">+1 (512) 555-0147</a>
     <a class="btn" href="#booking-zh">预约就诊</a>
   </div>
 </header>
@@ -2317,7 +2345,7 @@
     <div>
       <span class="badge"><span class="star">★</span> 4.9 · 320多条患者评价</span>
       <h1>健康的笑容 <span class="accent">无需等待</span> ，也没有价格意外</h1>
-      <p class="lead">里加市中心的现代牙科。就诊前价格明确，两次点击在线预约——也可以打电话预约。</p>
+      <p class="lead">奥斯汀市中心的现代牙科。就诊前价格明确，两次点击在线预约——也可以打电话预约。</p>
       <div class="hero-cta">
         <a class="btn" href="#booking-zh">预约就诊</a>
         <a class="btn ghost" href="#services-zh">查看价格</a>
@@ -2334,7 +2362,7 @@
       <div class="row"><span>专业洁牙</span><b>€65起</b></div>
       <div class="row"><span>补牙</span><b>€80起</b></div>
       <div class="row"><span>种植牙含牙冠</span><b>€450起</b></div>
-      <div class="note">急性牙痛？请致电——我们会尽量当天接诊：+371 20 123 456</div>
+      <div class="note">急性牙痛？请致电——我们会尽量当天接诊：+1 (512) 555-0147</div>
     </div>
   </div>
 </div>
@@ -2468,19 +2496,19 @@
 <section id="booking-zh">
   <div class="wrap">
     <h2>营业时间、联系方式与预约</h2>
-    <p class="sec-sub">我们位于里加市中心，距中央车站步行5分钟。院内可停车。</p>
+    <p class="sec-sub">我们位于奥斯汀市中心，距中央车站步行5分钟。院内可停车。</p>
     <div class="contact-grid">
       <div class="info-box">
         <h3>营业时间</h3>
         <div class="hours"><span>周一 – 周五</span><b>9.00–19.00</b></div>
         <div class="hours"><span>周六</span><b>10.00–15.00</b></div>
         <div class="hours"><span>周日</span><span class="closed">休息</span></div>
-        <div class="contact-line">📍 Brīvības iela 42, Rīga, LV-1011</div>
-        <div class="contact-line">📞 <a href="tel:+37120123456">+371 20 123 456</a></div>
-        <div class="contact-line">✉️ <a href="mailto:pieraksts@smaida-zobarstnieciba.lv">pieraksts@smaida-zobarstnieciba.lv</a></div>
+        <div class="contact-line">📍 214 Congress Ave, Austin, TX 78701</div>
+        <div class="contact-line">📞 <a href="tel:+15125550147">+1 (512) 555-0147</a></div>
+        <div class="contact-line">✉️ <a href="mailto:booking@moderndentistrycenter.com">booking@moderndentistrycenter.com</a></div>
         <div class="map">
           <span class="pin">📍</span>
-          <span><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga<br>（本演示中的地图位置）</span>
+          <span><b>Modern Dentistry Center</b><br>214 Congress Ave, Austin<br>（本演示中的地图位置）</span>
         </div>
       </div>
       <form class="appointment" id="apptForm-zh" novalidate>
@@ -2489,7 +2517,7 @@
         <label for="f-name-zh">姓名</label>
         <input id="f-name-zh" name="name" type="text" placeholder="例如：Anna Liepa" required>
         <label for="f-phone-zh">电话</label>
-        <input id="f-phone-zh" name="phone" type="tel" placeholder="+371 2x xxx xxx" required>
+        <input id="f-phone-zh" name="phone" type="tel" placeholder="+1 (512) 555-xxxx" required>
         <label for="f-service-zh">服务</label>
         <select id="f-service-zh" name="service" required>
           <option value="">— 请选择服务 —</option>
@@ -2520,12 +2548,12 @@
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga, LV-1011</div>
-      <div><b>联系方式</b><br>+371 20 123 456<br>pieraksts@smaida-zobarstnieciba.lv</div>
+      <div><b>Modern Dentistry Center</b><br>214 Congress Ave, Austin, TX 78701</div>
+      <div><b>联系方式</b><br>+1 (512) 555-0147<br>booking@moderndentistrycenter.com</div>
       <div><b>营业时间</b><br>周一至周五 9.00–19.00<br>周六 10.00–15.00</div>
     </div>
     <div class="fine">
-      <span>© 2026 Smaida zobārstniecība。一家虚构的诊所——所有数据均为本演示虚构。</span>
+      <span>© 2026 Modern Dentistry Center。一家虚构的诊所——所有数据均为本演示虚构。</span>
       <span>演示页面 — TRILLIAN</span>
     </div>
   </div>
@@ -2539,10 +2567,10 @@
   <div class="wrap bar">
     <a class="logo" href="#">
       <span class="mark">🦷</span>
-      <span>Smaida<small>डेंटल क्लिनिक</small></span>
+      <span>Modern Dentistry Center<small>डेंटल क्लिनिक</small></span>
     </a>
     <span class="spacer"></span>
-    <a class="phone" href="tel:+37120123456">+371 20 123 456</a>
+    <a class="phone" href="tel:+15125550147">+1 (512) 555-0147</a>
     <a class="btn" href="#booking-hi">अपॉइंटमेंट बुक करें</a>
   </div>
 </header>
@@ -2552,7 +2580,7 @@
     <div>
       <span class="badge"><span class="star">★</span> 4.9 · 320 से अधिक मरीज़ों की समीक्षाएँ</span>
       <h1>स्वस्थ मुस्कान <span class="accent">बिना प्रतीक्षा के</span> और कीमत में कोई आश्चर्य नहीं</h1>
-      <p class="lead">रीगा के केंद्र में आधुनिक दंत चिकित्सा। विज़िट से पहले कीमतें पता होती हैं, दो क्लिक में ऑनलाइन बुकिंग — या फोन से, यदि वह अधिक सुविधाजनक हो।</p>
+      <p class="lead">ऑस्टिन के केंद्र में आधुनिक दंत चिकित्सा। विज़िट से पहले कीमतें पता होती हैं, दो क्लिक में ऑनलाइन बुकिंग — या फोन से, यदि वह अधिक सुविधाजनक हो।</p>
       <div class="hero-cta">
         <a class="btn" href="#booking-hi">अपॉइंटमेंट बुक करें</a>
         <a class="btn ghost" href="#services-hi">कीमतें देखें</a>
@@ -2569,7 +2597,7 @@
       <div class="row"><span>प्रोफेशनल सफाई</span><b>€65 से शुरू</b></div>
       <div class="row"><span>फिलिंग</span><b>€80 से शुरू</b></div>
       <div class="row"><span>क्राउन सहित इम्प्लांट</span><b>€450 से शुरू</b></div>
-      <div class="note">तीव्र दर्द है? कॉल करें — हम उसी दिन देखने का प्रयास करेंगे: +371 20 123 456</div>
+      <div class="note">तीव्र दर्द है? कॉल करें — हम उसी दिन देखने का प्रयास करेंगे: +1 (512) 555-0147</div>
     </div>
   </div>
 </div>
@@ -2703,19 +2731,19 @@
 <section id="booking-hi">
   <div class="wrap">
     <h2>कार्य समय, संपर्क और बुकिंग</h2>
-    <p class="sec-sub">हम रीगा के केंद्र में हैं, सेंट्रल स्टेशन से 5 मिनट की पैदल दूरी पर। आँगन में पार्किंग है।</p>
+    <p class="sec-sub">हम ऑस्टिन के केंद्र में हैं, सेंट्रल स्टेशन से 5 मिनट की पैदल दूरी पर। आँगन में पार्किंग है।</p>
     <div class="contact-grid">
       <div class="info-box">
         <h3>कार्य समय</h3>
         <div class="hours"><span>सोमवार – शुक्रवार</span><b>9.00–19.00</b></div>
         <div class="hours"><span>शनिवार</span><b>10.00–15.00</b></div>
         <div class="hours"><span>रविवार</span><span class="closed">बंद</span></div>
-        <div class="contact-line">📍 Brīvības iela 42, Rīga, LV-1011</div>
-        <div class="contact-line">📞 <a href="tel:+37120123456">+371 20 123 456</a></div>
-        <div class="contact-line">✉️ <a href="mailto:pieraksts@smaida-zobarstnieciba.lv">pieraksts@smaida-zobarstnieciba.lv</a></div>
+        <div class="contact-line">📍 214 Congress Ave, Austin, TX 78701</div>
+        <div class="contact-line">📞 <a href="tel:+15125550147">+1 (512) 555-0147</a></div>
+        <div class="contact-line">✉️ <a href="mailto:booking@moderndentistrycenter.com">booking@moderndentistrycenter.com</a></div>
         <div class="map">
           <span class="pin">📍</span>
-          <span><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga<br>(इस डेमो में मानचित्र का स्थान)</span>
+          <span><b>Modern Dentistry Center</b><br>214 Congress Ave, Austin<br>(इस डेमो में मानचित्र का स्थान)</span>
         </div>
       </div>
       <form class="appointment" id="apptForm-hi" novalidate>
@@ -2724,7 +2752,7 @@
         <label for="f-name-hi">पूरा नाम</label>
         <input id="f-name-hi" name="name" type="text" placeholder="उदाहरण के लिए, Anna Liepa" required>
         <label for="f-phone-hi">फोन</label>
-        <input id="f-phone-hi" name="phone" type="tel" placeholder="+371 2x xxx xxx" required>
+        <input id="f-phone-hi" name="phone" type="tel" placeholder="+1 (512) 555-xxxx" required>
         <label for="f-service-hi">सेवा</label>
         <select id="f-service-hi" name="service" required>
           <option value="">— सेवा चुनें —</option>
@@ -2755,12 +2783,12 @@
 <footer>
   <div class="wrap">
     <div class="fgrid">
-      <div><b>Smaida zobārstniecība</b><br>Brīvības iela 42, Rīga, LV-1011</div>
-      <div><b>संपर्क</b><br>+371 20 123 456<br>pieraksts@smaida-zobarstnieciba.lv</div>
+      <div><b>Modern Dentistry Center</b><br>214 Congress Ave, Austin, TX 78701</div>
+      <div><b>संपर्क</b><br>+1 (512) 555-0147<br>booking@moderndentistrycenter.com</div>
       <div><b>कार्य समय</b><br>सोम.–शुक्र. 9.00–19.00<br>शनि. 10.00–15.00</div>
     </div>
     <div class="fine">
-      <span>© 2026 Smaida zobārstniecība। एक काल्पनिक क्लिनिक — सभी डेटा इस डेमो के लिए बनाए गए हैं।</span>
+      <span>© 2026 Modern Dentistry Center। एक काल्पनिक क्लिनिक — सभी डेटा इस डेमो के लिए बनाए गए हैं।</span>
       <span>डेमो पेज — TRILLIAN</span>
     </div>
   </div>
@@ -2772,20 +2800,20 @@
 (function () {
   var titles = {
     "lv": "Smaida zobārstniecība — zobārstniecība Rīgā",
-    "en": "Smaida zobārstniecība — Dental Clinic in Riga",
-    "de": "Smaida zobārstniecība — Zahnklinik in Riga",
-    "es": "Smaida zobārstniecība — Clínica dental en Riga",
-    "fr": "Smaida zobārstniecība — Clinique dentaire à Riga",
-    "pl": "Smaida zobārstniecība — Klinika stomatologiczna w Rydze",
-    "tr": "Smaida zobārstniecība — Riga'da diş kliniği",
-    "et": "Smaida zobārstniecība — Hambaravi Riias",
-    "lt": "Smaida zobārstniecība — Odontologijos klinika Rygoje",
-    "zh": "Smaida zobārstniecība — 里加牙科诊所",
-    "hi": "Smaida zobārstniecība — रीगा में डेंटल क्लिनिक"
+    "en": "Modern Dentistry Center — Dental Clinic in Austin",
+    "de": "Zahnzentrum Berlin — Zahnklinik in Berlin",
+    "es": "Clínica Dental Madrid — Clínica dental en Madrid",
+    "fr": "Centre Dentaire Paris — Clinique dentaire à Paris",
+    "pl": "Centrum Stomatologii — Klinika stomatologiczna w Warszawie",
+    "tr": "İstanbul Diş Merkezi — İstanbul'da diş kliniği",
+    "et": "Tallinna Hambakliinik — Hambaravi Tallinnas",
+    "lt": "Vilniaus odontologijos centras — Odontologijos klinika Vilniuje",
+    "zh": "Modern Dentistry Center — 奥斯汀牙科诊所",
+    "hi": "Modern Dentistry Center — ऑस्टिन में डेंटल क्लिनिक"
 };
   var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
   var prefix = nav.split('-')[0];
-  var lang = Object.prototype.hasOwnProperty.call(titles, prefix) ? prefix : 'en';
+  var lang = prefix === 'lv' ? 'lv' : 'en';
   Object.keys(titles).forEach(function (code) {
     var el = document.getElementById('lang-' + code);
     if (el) el.hidden = code !== lang;
@@ -2896,6 +2924,93 @@
       box.scrollIntoView({behavior: 'smooth', block: 'nearest'});
     });
   });
+})();
+</script>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.card, .member, .review, .why-item, .info-box, form.appointment, .hero-card');
+  if (!reduce && 'IntersectionObserver' in window) {
+    els.forEach(function (el) { el.classList.add('rv'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  if (!reduce && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.card').forEach(function (card) {
+      card.addEventListener('mousemove', function (ev) {
+        var r = card.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - 0.5;
+        var y = (ev.clientY - r.top) / r.height - 0.5;
+        card.style.transition = 'transform .12s ease-out';
+        card.style.transform = 'perspective(800px) rotateX(' + (-y * 6).toFixed(2) + 'deg) rotateY(' + (x * 6).toFixed(2) + 'deg) translateY(-2px)';
+      });
+      card.addEventListener('mouseleave', function () { card.style.transform = ''; });
+    });
+  }
+})();
+</script>
+
+<!-- ===== TRILLIAN CTA bar + LV/EN toggle ===== -->
+<style>
+  #trCtaBar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:12px 16px;background:rgba(10,10,13,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(227,172,69,.45);color:#f4efe6;font-family:inherit;box-sizing:border-box}
+  #trCtaBar .tr-cta-q{font-size:15px;font-weight:600}
+  #trCtaBar a.tr-cta-btn{background:linear-gradient(135deg,#f0c35e,#c98f2b);color:#171204;font-weight:800;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:14.5px;white-space:nowrap}
+  #trCtaBar a.tr-cta-mail{color:#f0c35e;font-weight:700;text-decoration:none;border:1.5px solid rgba(227,172,69,.6);padding:9px 16px;border-radius:999px;font-size:14.5px;white-space:nowrap}
+  body{padding-bottom:92px!important}
+  @media(max-width:560px){ body{padding-bottom:124px!important} #trCtaBar{gap:9px;padding:10px 12px} }
+  #trLangToggle{position:fixed;top:74px;right:12px;z-index:10001;display:flex;gap:2px;background:rgba(10,10,13,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px;font-family:inherit;box-sizing:border-box}
+  #trLangToggle button{border:0;background:transparent;color:#d8d2c2;font:inherit;font-size:12px;font-weight:700;letter-spacing:.5px;padding:4px 11px;border-radius:999px;cursor:pointer}
+  #trLangToggle button.on{background:linear-gradient(135deg,#f0c35e,#c98f2b);color:#171204}
+  @media print{ #trCtaBar{display:none!important} #trLangToggle{display:none!important} body{padding-bottom:0!important} }
+  
+</style>
+<div id="trLangToggle" role="group" aria-label="Language / Valoda">
+  <button type="button" id="trTgLv">LV</button>
+  <button type="button" id="trTgEn">EN</button>
+</div>
+<script>if(!/^lv/i.test(navigator.language||'')){var _ttg=document.getElementById('trLangToggle');if(_ttg)_ttg.style.display='none';}</script>
+<div id="trCtaBar" role="complementary" aria-label="TRILLIAN">
+  <span class="tr-cta-q" id="trCtaQ"></span>
+  <a class="tr-cta-btn" id="trCtaBtn" href="index.html"></a>
+  <a class="tr-cta-mail" id="trCtaMail" href="mailto:trillianautomation@gmail.com"></a>
+</div>
+<script>
+(function () {
+  var CTA = {
+    "lv": ["Gribi tādu savam uzņēmumam?", "Skatīt piedāvājumus un cenas", "Rakstīt e-pastu"],
+    "en": ["Want this for YOUR business?", "See offers & prices", "Email us"]
+  };
+  var TITLES = {"lv": "Smaida zobārstniecība — zobārstniecība Rīgā", "en": "Modern Dentistry Center — Dental Clinic in Austin"};
+  var CODES = ["lv", "en", "de", "es", "fr", "pl", "tr", "et", "lt", "zh", "hi"];
+  function served() {
+    var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    return nav.split('-')[0] === 'lv' ? 'lv' : 'en';
+  }
+  function setCta(code) {
+    var t = code === 'lv' ? CTA.lv : CTA.en;
+    document.getElementById('trCtaQ').textContent = t[0];
+    document.getElementById('trCtaBtn').textContent = t[1];
+    document.getElementById('trCtaMail').textContent = t[2];
+  }
+  function show(code, scroll) {
+    CODES.forEach(function (c) {
+      var el = document.getElementById('lang-' + c);
+      if (el) el.hidden = c !== code;
+    });
+    document.documentElement.lang = code;
+    if (TITLES && TITLES[code]) document.title = TITLES[code];
+    setCta(code);
+    document.getElementById('trTgLv').classList.toggle('on', code === 'lv');
+    document.getElementById('trTgEn').classList.toggle('on', code === 'en');
+    document.getElementById('trLangToggle').style.display = code === 'lv' ? '' : 'none';
+    if (scroll) window.scrollTo(0, 0);
+  }
+  document.getElementById('trTgLv').addEventListener('click', function () { show('lv', true); });
+  document.getElementById('trTgEn').addEventListener('click', function () { show('en', true); });
+  show(served(), false);
 })();
 </script>
 </body>

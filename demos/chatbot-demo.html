@@ -3307,7 +3307,7 @@ window.tcMatch = function (lang, raw) {
 };
   var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
   var prefix = nav.split('-')[0];
-  var lang = Object.prototype.hasOwnProperty.call(titles, prefix) ? prefix : 'en';
+  var lang = prefix === 'lv' ? 'lv' : 'en';
   Object.keys(titles).forEach(function (code) {
     var el = document.getElementById('lang-' + code);
     if (el) el.hidden = code !== lang;
@@ -3317,5 +3317,68 @@ window.tcMatch = function (lang, raw) {
 })();
 </script>
 
+
+<!-- ===== TRILLIAN CTA bar + LV/EN toggle ===== -->
+<style>
+  #trCtaBar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:12px 16px;background:rgba(10,10,13,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(227,172,69,.45);color:#f4efe6;font-family:inherit;box-sizing:border-box}
+  #trCtaBar .tr-cta-q{font-size:15px;font-weight:600}
+  #trCtaBar a.tr-cta-btn{background:linear-gradient(135deg,#f0c35e,#c98f2b);color:#171204;font-weight:800;text-decoration:none;padding:10px 18px;border-radius:999px;font-size:14.5px;white-space:nowrap}
+  #trCtaBar a.tr-cta-mail{color:#f0c35e;font-weight:700;text-decoration:none;border:1.5px solid rgba(227,172,69,.6);padding:9px 16px;border-radius:999px;font-size:14.5px;white-space:nowrap}
+  body{padding-bottom:92px!important}
+  @media(max-width:560px){ body{padding-bottom:124px!important} #trCtaBar{gap:9px;padding:10px 12px} }
+  #trLangToggle{position:fixed;top:74px;right:12px;z-index:10001;display:flex;gap:2px;background:rgba(10,10,13,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:3px;font-family:inherit;box-sizing:border-box}
+  #trLangToggle button{border:0;background:transparent;color:#d8d2c2;font:inherit;font-size:12px;font-weight:700;letter-spacing:.5px;padding:4px 11px;border-radius:999px;cursor:pointer}
+  #trLangToggle button.on{background:linear-gradient(135deg,#f0c35e,#c98f2b);color:#171204}
+  @media print{ #trCtaBar{display:none!important} #trLangToggle{display:none!important} body{padding-bottom:0!important} }
+    .tc-launcher{bottom:104px!important}
+  .tc-panel{bottom:172px!important}
+  @media(max-width:560px){ .tc-launcher{bottom:132px!important} .tc-panel{bottom:200px!important} }
+</style>
+<div id="trLangToggle" role="group" aria-label="Language / Valoda">
+  <button type="button" id="trTgLv">LV</button>
+  <button type="button" id="trTgEn">EN</button>
+</div>
+<script>if(!/^lv/i.test(navigator.language||'')){var _ttg=document.getElementById('trLangToggle');if(_ttg)_ttg.style.display='none';}</script>
+<div id="trCtaBar" role="complementary" aria-label="TRILLIAN">
+  <span class="tr-cta-q" id="trCtaQ"></span>
+  <a class="tr-cta-btn" id="trCtaBtn" href="index.html"></a>
+  <a class="tr-cta-mail" id="trCtaMail" href="mailto:trillianautomation@gmail.com"></a>
+</div>
+<script>
+(function () {
+  var CTA = {
+    "lv": ["Gribi tādu savam uzņēmumam?", "Skatīt piedāvājumus un cenas", "Rakstīt e-pastu"],
+    "en": ["Want this for YOUR business?", "See offers & prices", "Email us"]
+  };
+  var TITLES = {"lv": "Smaida zobārstniecība — zobārstniecība Rīgā · Čatbota demonstrācija", "en": "Smaida zobārstniecība — Dental Clinic in Riga · Chatbot Demo"};
+  var CODES = ["lv", "en", "de", "es", "fr", "pl", "tr", "et", "lt", "zh", "hi"];
+  function served() {
+    var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    return nav.split('-')[0] === 'lv' ? 'lv' : 'en';
+  }
+  function setCta(code) {
+    var t = code === 'lv' ? CTA.lv : CTA.en;
+    document.getElementById('trCtaQ').textContent = t[0];
+    document.getElementById('trCtaBtn').textContent = t[1];
+    document.getElementById('trCtaMail').textContent = t[2];
+  }
+  function show(code, scroll) {
+    CODES.forEach(function (c) {
+      var el = document.getElementById('lang-' + c);
+      if (el) el.hidden = c !== code;
+    });
+    document.documentElement.lang = code;
+    if (TITLES && TITLES[code]) document.title = TITLES[code];
+    setCta(code);
+    document.getElementById('trTgLv').classList.toggle('on', code === 'lv');
+    document.getElementById('trTgEn').classList.toggle('on', code === 'en');
+    document.getElementById('trLangToggle').style.display = code === 'lv' ? '' : 'none';
+    if (scroll) window.scrollTo(0, 0);
+  }
+  document.getElementById('trTgLv').addEventListener('click', function () { show('lv', true); });
+  document.getElementById('trTgEn').addEventListener('click', function () { show('en', true); });
+  show(served(), false);
+})();
+</script>
 </body>
 </html>
