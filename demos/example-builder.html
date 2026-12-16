@@ -6,8 +6,9 @@
 <title>Pamats Būve — dzīvokļu remonts un būvniecība Rīgā | Tāme 48 stundās</title>
 <meta name="description" content="Pamats Būve — dzīvokļu un vannas istabu remonts, fasādes un pilna cikla būvniecība Rīgā un Pierīgā. Fiksēta tāme līgumā, 5 gadu garantija. +371 26 987 654.">
 <style>
+  [hidden]{display:none!important}
   :root{
-    --navy:#15222e;
+    --navy:#121f2a;
     --navy-2:#1d3040;
     --steel:#5b6b78;
     --orange:#e86a17;
@@ -17,110 +18,136 @@
     --ink:#1c2733;
     --muted:#5f6d78;
     --line:#dde4ea;
+    --shadow:0 18px 40px rgba(18,31,42,.12);
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
 
-  .topbar{background:var(--orange);color:#fff;font-size:.88rem;font-weight:600}
-  .topbar .wrap{display:flex;justify-content:space-between;gap:14px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+  /* Top bar */
+  .topbar{background:var(--orange);color:#fff;font-size:.86rem;font-weight:600}
+  .topbar .wrap{display:flex;justify-content:space-between;gap:14px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
   .topbar a{color:#fff;text-decoration:none;font-weight:800}
-  nav{background:var(--navy);color:#fff}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;flex-wrap:wrap}
-  .logo{font-size:1.45rem;font-weight:800;letter-spacing:.03em;color:#fff;text-decoration:none;text-transform:uppercase}
+  .topbar a:hover{text-decoration:underline}
+
+  /* Sticky header */
+  header.site{position:sticky;top:0;z-index:50;background:rgba(18,31,42,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.28)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 0;flex-wrap:wrap}
+  .logo{font-size:1.42rem;font-weight:800;letter-spacing:.03em;color:#fff;text-decoration:none;text-transform:uppercase}
   .logo span{color:var(--orange)}
-  .nav-links{display:flex;gap:24px;font-size:.95rem;flex-wrap:wrap}
-  .nav-links a{color:#c9d4dd;text-decoration:none}
+  .nav-links{display:flex;gap:25px;font-size:.94rem;flex-wrap:wrap}
+  .nav-links a{color:#c9d4dd;text-decoration:none;transition:color .18s ease}
   .nav-links a:hover{color:#fff}
-  .btn{display:inline-block;padding:13px 26px;border-radius:6px;font-weight:800;font-size:.97rem;text-decoration:none;transition:background .18s ease,transform .18s ease}
-  .btn-orange{background:var(--orange);color:#fff}
-  .btn-orange:hover{background:var(--orange-dark);transform:translateY(-1px)}
-  .btn-white{background:#fff;color:var(--navy)}
-  .btn-white:hover{background:#e8eef3}
+  .nav-phone{font-weight:800;color:#fff;text-decoration:none;font-size:.98rem;white-space:nowrap}
+  .nav-phone:hover{color:var(--orange)}
+  .btn{display:inline-block;padding:14px 28px;border-radius:6px;font-weight:800;font-size:.97rem;text-decoration:none;transition:all .2s ease}
+  .btn-orange{background:var(--orange);color:#fff;box-shadow:0 10px 26px rgba(232,106,23,.35)}
+  .btn-orange:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 14px 30px rgba(232,106,23,.42)}
+  .btn-white{background:#fff;color:var(--navy);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+  .btn-white:hover{background:#e8eef3;transform:translateY(-2px)}
 
   /* Hero */
-  .hero{background:
-      repeating-linear-gradient(-45deg, rgba(255,255,255,.025) 0 16px, rgba(255,255,255,0) 16px 32px),
-      radial-gradient(760px 340px at 88% 0%, rgba(232,106,23,.28), rgba(232,106,23,0) 60%),
-      linear-gradient(150deg,var(--navy-2),var(--navy) 60%);
+  .hero{
+    position:relative;min-height:92vh;display:flex;align-items:center;
+    background:url('ex-builder-hero.webp') center/cover no-repeat var(--navy);
     color:#fff;
   }
-  .hero .wrap{padding:76px 20px 66px}
-  .hero .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;color:#f5a05e;margin-bottom:16px;font-weight:700}
-  .hero h1{font-size:clamp(2.2rem,5.4vw,3.5rem);line-height:1.1;max-width:720px;font-weight:800}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,22,31,.88) 0%,rgba(13,22,31,.72) 46%,rgba(13,22,31,.34) 78%,rgba(13,22,31,.22) 100%),linear-gradient(0deg,rgba(13,22,31,.55) 0%,rgba(13,22,31,0) 42%)}
+  .hero .wrap{position:relative;z-index:2;padding:100px 24px 84px;width:100%}
+  .hero .kicker{letter-spacing:.24em;text-transform:uppercase;font-size:.78rem;color:#f5a05e;margin-bottom:18px;font-weight:700}
+  .hero h1{font-size:clamp(2.3rem,5.6vw,3.7rem);line-height:1.08;max-width:700px;font-weight:800;text-shadow:0 3px 20px rgba(0,0,0,.4)}
   .hero h1 em{font-style:normal;color:var(--orange)}
-  .hero p{margin-top:20px;max-width:600px;color:#c9d4dd;font-size:1.1rem}
-  .hero-cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
-  .hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:44px}
-  .hstat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:18px 20px}
-  .hstat .num{font-size:1.65rem;font-weight:800;color:#fff}
+  .hero p{margin-top:22px;max-width:580px;color:#dde6ee;font-size:1.12rem;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+  .hero-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:52px;max-width:960px}
+  .hstat{background:rgba(13,22,31,.55);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:20px 22px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .hstat .num{font-size:1.7rem;font-weight:800;color:#fff}
   .hstat .num span{color:var(--orange)}
-  .hstat .lbl{color:#aebfcc;font-size:.9rem}
+  .hstat .lbl{color:#c3d0db;font-size:.9rem}
 
-  section{padding:62px 0}
-  .sec-head{margin-bottom:36px}
-  .sec-head .kicker{letter-spacing:.2em;text-transform:uppercase;font-size:.76rem;color:var(--orange);font-weight:700;margin-bottom:10px}
-  .sec-head h2{font-size:clamp(1.8rem,4vw,2.35rem);line-height:1.15}
-  .sec-head p{color:var(--muted);max-width:580px;margin-top:10px}
+  section{padding:88px 0}
+  .sec-head{margin-bottom:42px}
+  .sec-head .kicker{letter-spacing:.22em;text-transform:uppercase;font-size:.76rem;color:var(--orange);font-weight:700;margin-bottom:11px}
+  .sec-head h2{font-size:clamp(1.9rem,4.2vw,2.5rem);line-height:1.15;font-weight:800}
+  .sec-head p{color:var(--muted);max-width:600px;margin-top:11px;font-size:1.04rem}
 
   /* Services */
-  .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-  .svc{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:10px;padding:26px;box-shadow:0 6px 18px rgba(21,34,46,.05)}
-  .svc h3{font-size:1.22rem;margin-bottom:8px}
-  .svc p{color:var(--muted);font-size:.97rem;margin-bottom:14px}
-  .svc .price{font-weight:800;color:var(--navy);font-size:1.05rem}
+  .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .svc{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:12px;padding:28px;box-shadow:0 8px 22px rgba(18,31,42,.05);transition:transform .2s ease,box-shadow .2s ease}
+  .svc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .svc h3{font-size:1.22rem;margin-bottom:9px}
+  .svc p{color:var(--muted);font-size:.97rem;margin-bottom:16px}
+  .svc .price{font-weight:800;color:var(--navy);font-size:1.06rem}
   .svc .price span{color:var(--orange)}
 
   /* Project types */
   .proj-band{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-  .tile{border-radius:12px;min-height:180px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff}
-  .tile b{font-size:1.08rem;text-shadow:0 2px 8px rgba(0,0,0,.4)}
-  .tile span{font-size:.9rem;color:rgba(255,255,255,.85)}
+  .proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .tile{border-radius:14px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff;box-shadow:0 12px 28px rgba(18,31,42,.16);transition:transform .25s ease,box-shadow .25s ease}
+  .tile:hover{transform:translateY(-4px);box-shadow:0 20px 38px rgba(18,31,42,.24)}
+  .tile b{font-size:1.1rem;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+  .tile span{font-size:.9rem;color:rgba(255,255,255,.88)}
   .p1{background:linear-gradient(160deg,#3d5a74,#1d3040)}
   .p2{background:linear-gradient(160deg,#7a5a35,#453218)}
   .p3{background:linear-gradient(160deg,#4a6741,#2a3d24)}
   .p4{background:linear-gradient(160deg,#635b73,#37324a)}
 
   /* Process */
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-  .step{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:26px}
-  .step .num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:8px;background:var(--navy);color:#fff;font-weight:800;font-size:1.15rem;margin-bottom:14px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:0 8px 22px rgba(18,31,42,.05);transition:transform .2s ease,box-shadow .2s ease}
+  .step:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:var(--navy);color:#fff;font-weight:800;font-size:1.18rem;margin-bottom:16px}
   .step .num em{font-style:normal;color:var(--orange)}
-  .step h3{font-size:1.1rem;margin-bottom:6px}
+  .step h3{font-size:1.12rem;margin-bottom:7px}
   .step p{color:var(--muted);font-size:.95rem}
 
   /* Why us */
-  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-  .why-item{background:var(--navy);color:#fff;border-radius:12px;padding:26px}
-  .why-item h3{font-size:1.1rem;margin-bottom:8px;color:#fff}
+  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+  .why-item{background:var(--navy);color:#fff;border-radius:14px;padding:28px;box-shadow:0 12px 28px rgba(18,31,42,.18);transition:transform .2s ease}
+  .why-item:hover{transform:translateY(-3px)}
+  .why-item h3{font-size:1.1rem;margin-bottom:9px;color:#fff}
   .why-item h3 span{color:var(--orange)}
   .why-item p{color:#b9c7d2;font-size:.95rem}
 
+  /* Reviews */
+  .reviews-band{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+  .review{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:28px;transition:transform .2s ease,box-shadow .2s ease}
+  .review:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .review .stars{color:var(--orange);letter-spacing:.22em;margin-bottom:13px}
+  .review p{color:var(--ink);font-size:1rem}
+  .review .who{margin-top:15px;font-size:.9rem;font-weight:700;color:var(--navy)}
+  .review .who span{display:block;font-weight:400;color:var(--muted);font-size:.86rem}
+
   /* CTA / contacts */
-  .cta{background:linear-gradient(150deg,var(--navy-2),var(--navy));color:#fff;border-radius:16px;padding:42px 34px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
-  .cta h2{font-size:1.85rem;margin-bottom:10px}
+  .cta{background:linear-gradient(150deg,var(--navy-2),var(--navy));color:#fff;border-radius:18px;padding:48px 38px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;box-shadow:0 24px 50px rgba(18,31,42,.3)}
+  .cta h2{font-size:1.95rem;margin-bottom:12px;line-height:1.2}
   .cta p{color:#c9d4dd}
   .cta .details li{list-style:none;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:12px}
   .cta .details li:last-child{border-bottom:none}
   .cta a{color:#fff;font-weight:700;text-decoration:none}
-  .cta a:hover{text-decoration:underline}
-  .cta .btn-orange{margin-top:20px}
+  .cta a:hover{color:var(--orange)}
+  .cta .btn-orange{margin-top:22px}
 
-  footer{background:#0d161f;color:#8fa1af;font-size:.88rem}
-  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+  footer{background:#0b141d;color:#8fa1af;font-size:.88rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px}
   footer .sample{opacity:.75;font-style:italic}
 
   @media (max-width:760px){
-    .cta{grid-template-columns:1fr}
-    .hero .wrap{padding:52px 20px 46px}
-    section{padding:44px 0}
+    .cta{grid-template-columns:1fr;padding:36px 26px}
+    .hero{min-height:88vh}
+    .hero .wrap{padding:72px 24px 60px}
+    .hero::before{background:linear-gradient(180deg,rgba(13,22,31,.72) 0%,rgba(13,22,31,.62) 55%,rgba(13,22,31,.8) 100%)}
+    section{padding:58px 0}
+    .nav-links{display:none}
   }
 </style>
 </head>
 <body>
 
+<!-- ==================== LATVIEŠU VERSIJA ==================== -->
+<div id="lang-lv" lang="lv">
 <div class="topbar">
   <div class="wrap">
     <span>Bezmaksas objekta apskate Rīgā un Pierīgā</span>
@@ -128,20 +155,21 @@
   </div>
 </div>
 
-<nav>
+<header class="site">
   <div class="wrap nav-in">
     <a class="logo" href="#">Pamats<span>Būve</span></a>
     <div class="nav-links">
       <a href="#pakalpojumi">Pakalpojumi</a>
       <a href="#projekti">Projekti</a>
       <a href="#process">Kā strādājam</a>
+      <a href="#atsauksmes">Atsauksmes</a>
       <a href="#kontakti">Kontakti</a>
     </div>
-    <a class="btn btn-orange" href="tel:+37126987654">Saņemt tāmi</a>
+    <a class="nav-phone" href="tel:+37126987654">+371 26 987 654</a>
   </div>
-</nav>
+</header>
 
-<header class="hero">
+<div class="hero">
   <div class="wrap">
     <div class="kicker">Remonts un būvniecība · Rīga un Pierīga</div>
     <h1>Remonts bez pārsteigumiem: <em>fiksēta tāme, termiņš līgumā</em></h1>
@@ -157,7 +185,7 @@
       <div class="hstat"><div class="num">0<span>€</span></div><div class="lbl">slēptās izmaksas — cena fiksēta līgumā</div></div>
     </div>
   </div>
-</header>
+</div>
 
 <section id="pakalpojumi">
   <div class="wrap">
@@ -222,6 +250,20 @@
   </div>
 </section>
 
+<section id="atsauksmes" class="reviews-band" style="padding-top:88px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Atsauksmes</div>
+      <h2>Ko saka klienti</h2>
+    </div>
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><p>“Tāme bija eiro precīza — cik nosauca sākumā, tik samaksājām beigās. Dzīvokli nodeva dienā, kā solīja līgumā.”</p><div class="who">Andris un Maija K.<span>Kapitālais remonts · Purvciems</span></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>“Vannas istabu izremontēja 16 dienās. Katru piektdienu saņēmu foto atskaiti — nevajadzēja braukt pārbaudīt.”</p><div class="who">Ilona S.<span>Vannas istabas remonts · centrs</span></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>“Fasādi siltināja mūsu mājai Ādažos. Brigāde kārtīga, pagalms pēc darba tīrs, kaimiņi jautā kontaktus.”</p><div class="who">Ģimenes mājas īpašnieks<span>Fasādes siltināšana · Ādaži</span></div></div>
+    </div>
+  </div>
+</section>
+
 <section id="kontakti" style="padding-top:0">
   <div class="wrap">
     <div class="cta">
@@ -247,6 +289,167 @@
     <span class="sample">Paraugs — izveidoja TRILLIAN</span>
   </div>
 </footer>
+</div><!-- /lang-lv -->
+
+<!-- ==================== ENGLISH VERSION ==================== -->
+<div id="lang-en" lang="en" hidden>
+<div class="topbar">
+  <div class="wrap">
+    <span>Free site visit in Riga and the Riga region</span>
+    <span>Estimate within 48 hours: <a href="tel:+37126987654">+371 26 987 654</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav-in">
+    <a class="logo" href="#">Pamats<span>Būve</span></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#process">How we work</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contacts">Contacts</a>
+    </div>
+    <a class="nav-phone" href="tel:+37126987654">+371 26 987 654</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Renovation and construction · Riga and the Riga region</div>
+    <h1>Renovation without surprises: <em>a fixed estimate, deadlines in the contract</em></h1>
+    <p>Apartment and bathroom renovations, façades and full-cycle works. Before we start, you know the exact price and date — and they don't change mid-job.</p>
+    <div class="hero-cta">
+      <a class="btn btn-orange" href="tel:+37126987654">Book a free site visit</a>
+      <a class="btn btn-white" href="#services">See services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="num">180<span>+</span></div><div class="lbl">completed projects since 2015</div></div>
+      <div class="hstat"><div class="num">5 <span>years</span></div><div class="lbl">warranty on all works</div></div>
+      <div class="hstat"><div class="num">48<span>h</span></div><div class="lbl">to a detailed estimate after the visit</div></div>
+      <div class="hstat"><div class="num">0<span>€</span></div><div class="lbl">hidden costs — the price is fixed in the contract</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Services</div>
+      <h2>What we do</h2>
+      <p>Indicative prices including labour and standard materials. We calculate the exact estimate after a free site visit — and it is written into the contract.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc"><h3>Apartment cosmetic renovation</h3><p>Wall and ceiling preparation, painting, wallpapering, floor covering replacement. The fastest way to refresh your home.</p><div class="price">from <span>€45/m²</span></div></div>
+      <div class="svc"><h3>Apartment full renovation</h3><p>Full cycle: demolition, electrical work, plumbing, finishing. One team throughout — one person responsible for everything.</p><div class="price">from <span>€180/m²</span></div></div>
+      <div class="svc"><h3>Bathroom renovation</h3><p>Waterproofing, tiles, plumbing and furniture. On average 2–3 weeks from demolition to a finished bathroom.</p><div class="price">from <span>€3,900</span></div></div>
+      <div class="svc"><h3>Façade insulation and finishing</h3><p>For private houses and apartment buildings. We also help with the paperwork for co-financing programmes.</p><div class="price">from <span>€65/m²</span></div></div>
+      <div class="svc"><h3>Roofing works</h3><p>Roof covering replacement, gutter systems, insulation. Free roof condition assessment before the estimate.</p><div class="price">from <span>€40/m²</span></div></div>
+      <div class="svc"><h3>Turnkey office renovation</h3><p>Adapting premises for businesses, with work also in evenings and weekends so we don't disturb your work.</p><div class="price">estimate <span>within 48h</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="proj-band">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Project types</div>
+      <h2>Work we're proud of</h2>
+    </div>
+    <div class="proj">
+      <div class="tile p1"><b>Three-room apartment in Purvciems</b><span>Full renovation · 68 m² · 7 weeks</span></div>
+      <div class="tile p2"><b>Private house in Ādaži</b><span>Façade insulation · 140 m² · 5 weeks</span></div>
+      <div class="tile p3"><b>Bathroom in the centre</b><span>Full renovation · 6 m² · 16 days</span></div>
+      <div class="tile p4"><b>Office in the Old Town</b><span>Turnkey renovation · 210 m² · 6 weeks</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">How we work</div>
+      <h2>From call to keys — 4 steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1<em>.</em></div><h3>Free site visit</h3><p>We come at a time that suits you, measure the site and listen to your wishes. No paid “consultations”.</p></div>
+      <div class="step"><div class="num">2<em>.</em></div><h3>Estimate in 48 hours</h3><p>A detailed, itemised estimate — you see what you're paying for. The price is fixed in the contract and doesn't change.</p></div>
+      <div class="step"><div class="num">3<em>.</em></div><h3>Work to schedule</h3><p>Every week you receive a photo report on what's done. You pay in stages — only for completed work.</p></div>
+      <div class="step"><div class="num">4<em>.</em></div><h3>Handover and warranty</h3><p>Joint acceptance, we clean up after ourselves, and a written 5-year warranty on all works.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Why us</div>
+      <h2>Short and concrete</h2>
+    </div>
+    <div class="why">
+      <div class="why-item"><h3><span>—</span> Contract before work</h3><p>Price, deadline and warranty in black and white. No “approximately” and no “we'll see how it goes”.</p></div>
+      <div class="why-item"><h3><span>—</span> Our own team</h3><p>12 permanent masters, no random subcontractors. One site manager is responsible for your project.</p></div>
+      <div class="why-item"><h3><span>—</span> Pay in stages</h3><p>Advance only for materials. The rest — after each completed stage that you've inspected and accepted.</p></div>
+      <div class="why-item"><h3><span>—</span> A clean site</h3><p>We remove construction waste ourselves, and the stairwell is left cleaner than it was.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="reviews-band" style="padding-top:88px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Reviews</div>
+      <h2>What clients say</h2>
+    </div>
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><p>“The estimate was accurate to the euro — what was quoted at the start is what we paid at the end. The apartment was handed over on the day promised in the contract.”</p><div class="who">Andris and Maija K.<span>Full renovation · Purvciems</span></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>“The bathroom was renovated in 16 days. Every Friday I received a photo report — no need to drive over and check.”</p><div class="who">Ilona S.<span>Bathroom renovation · city centre</span></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>“They insulated the façade of our house in Ādaži. A tidy team, the yard was clean after the work, neighbours keep asking for their contacts.”</p><div class="who">Family house owner<span>Façade insulation · Ādaži</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>Start with a free site visit</h2>
+        <p>Call or send photos of the site on WhatsApp — we'll give you an indicative price right away and agree on a visit time.</p>
+        <a class="btn btn-orange" href="tel:+37126987654">+371 26 987 654</a>
+      </div>
+      <ul class="details">
+        <li><span>Company</span><span>SIA “Pamats Būve”</span></li>
+        <li><span>Office</span><span>Ģertrūdes iela 22, Riga</span></li>
+        <li><span>Phone</span><span><a href="tel:+37126987654">+371 26 987 654</a></span></li>
+        <li><span>Email</span><span><a href="mailto:info@pamatsbuve.lv">info@pamatsbuve.lv</a></span></li>
+        <li><span>Working hours</span><span>Mon–Fri 8.00–18.00</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 SIA “Pamats Būve” · Ģertrūdes iela 22, Riga</span>
+    <span class="sample">Example — created by TRILLIAN</span>
+  </div>
+</footer>
+</div><!-- /lang-en -->
+
+<script>
+(function () {
+  var lv = document.getElementById('lang-lv');
+  var en = document.getElementById('lang-en');
+  var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
+  var isLv = nav.indexOf('lv') === 0;
+  lv.hidden = !isLv;
+  en.hidden = isLv;
+  document.documentElement.lang = isLv ? 'lv' : 'en';
+  document.title = isLv
+    ? 'Pamats Būve — dzīvokļu remonts un būvniecība Rīgā | Tāme 48 stundās'
+    : 'Pamats Būve — apartment renovation and construction in Riga | Estimate in 48 hours';
+})();
+</script>
 
 </body>
 </html>
