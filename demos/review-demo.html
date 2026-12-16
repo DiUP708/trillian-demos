@@ -197,9 +197,12 @@
 
   footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.88rem}
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
+
+<div id="lang-lv">
 
 <div class="demo-banner">⭐ <b>Demo</b> — šī ir demonstrācijas lapa. Visi dati, atsauksmes un ziņas ir paraugi; nekas netiek sūtīts vai saglabāts.</div>
 
@@ -263,36 +266,36 @@
         <div class="phone">
           <div class="phone-screen">
             <div class="phone-head">Smaida zobārstniecība<small>SMS · šodien</small></div>
-            <div class="chat" id="chat">
+            <div class="chat js-chat" id="chat-lv">
               <div class="msg in">Labdien, Anna! Paldies par šodienas vizīti Smaida zobārstniecībā. Kā pagāja vizīte pie mums?<span class="time">14:05</span></div>
-              <div class="rate-row" id="rateRow">
+              <div class="rate-row js-rate-row" id="rateRow-lv">
                 <button class="rate-btn" data-rate="good" type="button">😊 Labi</button>
                 <button class="rate-btn" data-rate="mid" type="button">😐 Vidēji</button>
                 <button class="rate-btn" data-rate="bad" type="button">😞 Slikti</button>
               </div>
 
-              <div id="happyPath" class="hidden">
+              <div id="happyPath-lv" class="js-happy hidden">
                 <div class="msg in">Prieks dzirdēt! 🙏 Vai varat veltīt pusminūti un atstāt mums atsauksmi Google? Tas mums ļoti palīdz.<span class="time">14:06</span></div>
                 <div class="msg in" style="text-align:center">
-                  <button class="g-btn" id="googleBtn" type="button"><span class="g">G</span> Atstāt Google atsauksmi ★★★★★</button>
+                  <button class="g-btn js-google" id="googleBtn-lv" type="button"><span class="g">G</span> Atstāt Google atsauksmi ★★★★★</button>
                 </div>
               </div>
 
-              <div id="sadPath" class="hidden">
+              <div id="sadPath-lv" class="js-sad hidden">
                 <div class="msg in">Paldies par atklātību — atvainojamies, ka nebija labi. Pastāstiet, lūdzu, kas tieši neapmierināja. Šī ziņa nonāk tikai pie mums, nekur publiski.<span class="time">14:06</span></div>
                 <div class="feedback-box">
-                  <label for="fbText">Jūsu atsauksme klīnikai (privāta)</label>
-                  <textarea id="fbText" placeholder="Piemēram: ilgi bija jāgaida…"></textarea>
-                  <button class="btn small" id="fbSend" type="button" style="margin-top:10px">Nosūtīt klīnikai</button>
+                  <label for="fbText-lv">Jūsu atsauksme klīnikai (privāta)</label>
+                  <textarea class="js-fb-text" id="fbText-lv" placeholder="Piemēram: ilgi bija jāgaida…"></textarea>
+                  <button class="btn small js-fb-send" id="fbSend-lv" type="button" style="margin-top:10px">Nosūtīt klīnikai</button>
                 </div>
               </div>
 
-              <div id="doneMsg" class="msg in hidden"></div>
+              <div id="doneMsg-lv" class="msg in js-done hidden"></div>
             </div>
           </div>
         </div>
         <div class="demo-reset">
-          <button class="btn ghost small" id="resetDemo" type="button">↺ Sākt demo no jauna</button>
+          <button class="btn ghost small js-reset" id="resetDemo-lv" type="button">↺ Sākt demo no jauna</button>
         </div>
       </div>
 
@@ -316,7 +319,6 @@
             <span class="status wait" data-status>Gaida jūsu apstiprinājumu</span>
           </div>
         </div>
-
         <div class="review" data-review>
           <div class="review-head">
             <b>Līga P.</b>
@@ -332,7 +334,6 @@
             <span class="status wait" data-status>Gaida jūsu apstiprinājumu</span>
           </div>
         </div>
-
         <div class="review" data-review>
           <div class="review-head">
             <b>Jānis B.</b>
@@ -372,7 +373,7 @@
         <div class="trend">▲ bija 4,6</div>
       </div>
       <div class="stat">
-        <div class="big" id="approvedCount">13</div>
+        <div class="big js-approved-count" id="approvedCount-lv">13</div>
         <p>apstiprinātas atbildes</p>
         <div class="trend">no 14 atsauksmēm</div>
       </div>
@@ -422,66 +423,2397 @@
   </div>
 </footer>
 
+</div><!-- /lang-lv -->
+
+<div id="lang-en" hidden>
+
+<div class="demo-banner">⭐ <b>Demo</b> — this is a demonstration page. All data, reviews and messages are samples; nothing is sent or stored.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">
+      <span class="mark">🦷</span>
+      <span>Smaida zobārstniecība<small>dentistry in Riga</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="phone" href="tel:+37120000000">+371 20 000 000</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="star">★</span> TRILLIAN · Google Review Rescue</span>
+    <h1>Happy patients who <span class="accent">stay silent</span> don’t help you. We ask them to speak up.</h1>
+    <p class="lead">After every visit, the patient receives a short SMS asking how the visit went. Happy patients get a link to leave a Google review; unhappy ones write only to you — privately, not in public. For every new review we draft a reply that you approve from your phone.</p>
+    <div class="hero-points">
+      <span>Automatic request after the visit</span>
+      <span>Negative feedback stays private</span>
+      <span>You approve every reply yourself</span>
+      <span>Monthly report by email</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sec-sub">Three steps — and no extra work for your front desk.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>After the visit — an SMS</h3>
+        <p>An hour after the visit, the patient gets a text message: “How was your visit?” One tap on an emoji or a number — no sign-ups, no apps.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Smart routing</h3>
+        <p>A happy patient is taken to your Google reviews page. An unhappy one goes to a private form that only you can see. Nothing negative appears in public.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>You approve the replies</h3>
+        <p>For every new Google review we draft a reply in your tone. You approve or tweak it from your phone — nothing is published without your approval.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Try it yourself</h2>
+    <p class="sec-sub">On the left — what the patient sees on their phone. On the right — what you see when a new review comes in. Tap a rating on the phone and see what happens next.</p>
+    <div class="demo-grid">
+
+      <!-- Phone -->
+      <div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-head">Smaida zobārstniecība<small>SMS · today</small></div>
+            <div class="chat js-chat" id="chat-en">
+              <div class="msg in">Hi Anna! Thanks for your visit to Smaida zobārstniecība today. How did your visit with us go?<span class="time">14:05</span></div>
+              <div class="rate-row js-rate-row" id="rateRow-en">
+                <button class="rate-btn" data-rate="good" type="button">😊 Good</button>
+                <button class="rate-btn" data-rate="mid" type="button">😐 So-so</button>
+                <button class="rate-btn" data-rate="bad" type="button">😞 Bad</button>
+              </div>
+
+              <div id="happyPath-en" class="js-happy hidden">
+                <div class="msg in">Great to hear! 🙏 Could you spare half a minute and leave us a review on Google? It really helps us.<span class="time">14:06</span></div>
+                <div class="msg in" style="text-align:center">
+                  <button class="g-btn js-google" id="googleBtn-en" type="button"><span class="g">G</span> Leave a Google review ★★★★★</button>
+                </div>
+              </div>
+
+              <div id="sadPath-en" class="js-sad hidden">
+                <div class="msg in">Thanks for being honest — we’re sorry it wasn’t good. Please tell us what exactly you were unhappy with. This message goes only to us, nowhere public.<span class="time">14:06</span></div>
+                <div class="feedback-box">
+                  <label for="fbText-en">Your feedback to the clinic (private)</label>
+                  <textarea class="js-fb-text" id="fbText-en" placeholder="E.g. I had to wait a long time…"></textarea>
+                  <button class="btn small js-fb-send" id="fbSend-en" type="button" style="margin-top:10px">Send to the clinic</button>
+                </div>
+              </div>
+
+              <div id="doneMsg-en" class="msg in js-done hidden"></div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-reset">
+          <button class="btn ghost small js-reset" id="resetDemo-en" type="button">↺ Restart the demo</button>
+        </div>
+      </div>
+
+      <!-- Owner approval -->
+      <div class="panel">
+        <h3>Owner view — new reviews</h3>
+        <p class="sub">Every reply is drafted for you. “Approve” would publish it, “Edit” lets you tweak the text. In this demo, nothing is published.</p>
+
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Mārtiņš K.</b>
+            <span class="stars">★★★★★</span>
+            <span class="when">today · Google</span>
+          </div>
+          <p class="text">“A very caring dentist who explained everything calmly. The filling was painless — I’ll definitely come back.”</p>
+          <span class="ai-tag">AI-drafted reply</span>
+          <textarea readonly>Thank you, Mārtiņš! We’re glad your visit was calm and painless — that’s exactly how we aim to work. We look forward to seeing you again! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Approve</button>
+            <button class="btn ghost small" data-edit type="button">Edit</button>
+            <span class="status wait" data-status>Waiting for your approval</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Līga P.</b>
+            <span class="stars">★★★★<span class="off">★</span></span>
+            <span class="when">yesterday · Google</span>
+          </div>
+          <p class="text">“The hygiene treatment was thorough and the staff were friendly. One star off for the wait — my appointment started 15 minutes late.”</p>
+          <span class="ai-tag">AI-drafted reply</span>
+          <textarea readonly>Thank you for the kind words, Līga! And sorry about the delay — we’re working on starting appointments on time. We’d love to see you again! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Approve</button>
+            <button class="btn ghost small" data-edit type="button">Edit</button>
+            <span class="status wait" data-status>Waiting for your approval</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Jānis B.</b>
+            <span class="stars">★★<span class="off">★★★</span></span>
+            <span class="when">2 days ago · Google</span>
+          </div>
+          <p class="text">“The price at the till was higher than what I was told on the phone. The work itself is good, but that’s not right.”</p>
+          <span class="ai-tag">AI-drafted reply · 1–3★ always need approval</span>
+          <textarea readonly>Jānis, thank you for writing — and sorry about the misunderstanding over the price. We’ll look into your case and contact you personally to sort everything out. — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Approve</button>
+            <button class="btn ghost small" data-edit type="button">Edit</button>
+            <span class="status wait" data-status>Waiting for your approval</span>
+          </div>
+        </div>
+
+        <p class="note-line">🔒 The rule: replies to 1–3 star reviews are never published automatically — only with the owner’s approval.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="report">
+  <div class="wrap">
+    <h2>Monthly report — November (sample)</h2>
+    <p class="sec-sub">Once a month you get a short summary by email. No dashboard to open.</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="big">14</div>
+        <p>new Google reviews</p>
+        <div class="trend">▲ +6 vs last month</div>
+      </div>
+      <div class="stat">
+        <div class="big">4.8 <span class="star">★</span></div>
+        <p>average rating</p>
+        <div class="trend">▲ was 4.6</div>
+      </div>
+      <div class="stat">
+        <div class="big js-approved-count" id="approvedCount-en">13</div>
+        <p>approved replies</p>
+        <div class="trend">of 14 reviews</div>
+      </div>
+      <div class="stat">
+        <div class="big">3</div>
+        <p>private complaints resolved without a public review</p>
+        <div class="trend">before they went public</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="sec-sub">Simple: one fixed monthly payment, no fees per review or reply.</p>
+    <div class="price-grid">
+      <div class="price-card featured">
+        <h3>As an add-on to the no-show package</h3>
+        <div class="amount">€49<small> /month</small></div>
+        <p>+ €99 setup. For those already using TRILLIAN appointment reminders — the same SMS channel, no extra integration.</p>
+        <ul>
+          <li>Review requests after every visit</li>
+          <li>AI replies with your approval</li>
+          <li>Monthly report</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>Standalone</h3>
+        <div class="amount">€79<small> /month</small></div>
+        <p>+ €99 setup. If you don’t need appointment reminders yet, but you do need reviews.</p>
+        <ul>
+          <li>Everything above</li>
+          <li>Connection to your booking system</li>
+          <li>Monthly report</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note-line" style="margin-top:22px">For comparison: foreign review software without reply writing costs $75–99 a month — and you still have to write the replies yourself.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Smaida zobārstniecība — a sample clinic for this demo</span>
+    <span>Service: TRILLIAN · Google Review Rescue · Demo — all data is sample data</span>
+  </div>
+</footer>
+
+</div><!-- /lang-en -->
+
+<div id="lang-de" hidden>
+
+<div class="demo-banner">⭐ <b>Demo</b> — dies ist eine Demonstrationsseite. Alle Daten, Bewertungen und Nachrichten sind Beispiele; nichts wird gesendet oder gespeichert.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">
+      <span class="mark">🦷</span>
+      <span>Smaida zobārstniecība<small>Zahnmedizin in Riga</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="phone" href="tel:+37120000000">+371 20 000 000</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="star">★</span> TRILLIAN · Google Review Rescue</span>
+    <h1>Zufriedene Patienten, die <span class="accent">schweigen</span>, helfen Ihnen nicht. Wir bitten sie, es zu erzählen.</h1>
+    <p class="lead">Nach jedem Termin erhält der Patient eine kurze SMS mit der Frage, wie der Besuch war. Zufriedene landen bei einem Google-Bewertungslink, Unzufriedene schreiben nur Ihnen — privat, nicht öffentlich. Zu jeder neuen Bewertung bereiten wir einen Antwortentwurf vor, den Sie vom Handy freigeben.</p>
+    <div class="hero-points">
+      <span>Automatische Anfrage nach dem Termin</span>
+      <span>Negative Rückmeldungen bleiben privat</span>
+      <span>Antworten geben Sie selbst frei</span>
+      <span>Monatsbericht per E-Mail</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>So funktioniert es</h2>
+    <p class="sec-sub">Drei Schritte — und keine zusätzliche Arbeit für Ihren Empfang.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Nach dem Termin — eine SMS</h3>
+        <p>Eine Stunde nach dem Termin erhält der Patient eine SMS: „Wie war Ihr Besuch?“ Eine Antwort per Emoji oder Zahl — ohne Registrierung und ohne Apps.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Kluge Weiterleitung</h3>
+        <p>Ein zufriedener Patient wird auf Ihre Google-Bewertungsseite geführt. Ein unzufriedener — zu einem privaten Formular, das nur Sie sehen. Öffentlich erscheint nichts Negatives.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Sie geben die Antworten frei</h3>
+        <p>Zu jeder neuen Google-Bewertung bereiten wir eine Antwort in Ihrem Ton vor. Sie geben sie vom Handy frei oder passen sie an — ohne Ihre Freigabe wird nichts veröffentlicht.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Probieren Sie es selbst aus</h2>
+    <p class="sec-sub">Links — was der Patient auf dem Handy sieht. Rechts — was Sie sehen, wenn eine neue Bewertung eingeht. Tippen Sie auf eine Bewertung im Handy und sehen Sie, was als Nächstes passiert.</p>
+    <div class="demo-grid">
+
+      <!-- Phone -->
+      <div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-head">Smaida zobārstniecība<small>SMS · heute</small></div>
+            <div class="chat js-chat" id="chat-de">
+              <div class="msg in">Hallo Anna! Vielen Dank für Ihren heutigen Besuch bei Smaida zobārstniecība. Wie war Ihr Besuch bei uns?<span class="time">14:05</span></div>
+              <div class="rate-row js-rate-row" id="rateRow-de">
+                <button class="rate-btn" data-rate="good" type="button">😊 Gut</button>
+                <button class="rate-btn" data-rate="mid" type="button">😐 Mittel</button>
+                <button class="rate-btn" data-rate="bad" type="button">😞 Schlecht</button>
+              </div>
+
+              <div id="happyPath-de" class="js-happy hidden">
+                <div class="msg in">Das freut uns! 🙏 Hätten Sie eine halbe Minute Zeit, uns eine Bewertung auf Google zu hinterlassen? Das hilft uns sehr.<span class="time">14:06</span></div>
+                <div class="msg in" style="text-align:center">
+                  <button class="g-btn js-google" id="googleBtn-de" type="button"><span class="g">G</span> Google-Bewertung schreiben ★★★★★</button>
+                </div>
+              </div>
+
+              <div id="sadPath-de" class="js-sad hidden">
+                <div class="msg in">Danke für Ihre Offenheit — es tut uns leid, dass es nicht gut war. Erzählen Sie uns bitte, was genau Sie gestört hat. Diese Nachricht geht nur an uns, nirgendwo öffentlich.<span class="time">14:06</span></div>
+                <div class="feedback-box">
+                  <label for="fbText-de">Ihre Rückmeldung an die Klinik (privat)</label>
+                  <textarea class="js-fb-text" id="fbText-de" placeholder="Zum Beispiel: Ich musste lange warten…"></textarea>
+                  <button class="btn small js-fb-send" id="fbSend-de" type="button" style="margin-top:10px">An die Klinik senden</button>
+                </div>
+              </div>
+
+              <div id="doneMsg-de" class="msg in js-done hidden"></div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-reset">
+          <button class="btn ghost small js-reset" id="resetDemo-de" type="button">↺ Demo neu starten</button>
+        </div>
+      </div>
+
+      <!-- Owner approval -->
+      <div class="panel">
+        <h3>Inhaber-Ansicht — neue Bewertungen</h3>
+        <p class="sub">Jede Antwort ist als Entwurf vorbereitet. „Freigeben“ würde sie veröffentlichen, „Bearbeiten“ lässt Sie den Text anpassen. In dieser Demo wird nichts veröffentlicht.</p>
+
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Mārtiņš K.</b>
+            <span class="stars">★★★★★</span>
+            <span class="when">heute · Google</span>
+          </div>
+          <p class="text">„Eine sehr aufmerksame Ärztin, die alles ruhig erklärt hat. Die Füllung war schmerzfrei — ich komme auf jeden Fall wieder.“</p>
+          <span class="ai-tag">Von KI vorbereitete Antwort</span>
+          <textarea readonly>Vielen Dank, Mārtiņš! Wir freuen uns, dass Ihr Besuch ruhig und schmerzfrei war — genau so möchten wir arbeiten. Wir freuen uns auf Ihren nächsten Besuch! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Freigeben</button>
+            <button class="btn ghost small" data-edit type="button">Bearbeiten</button>
+            <span class="status wait" data-status>Wartet auf Ihre Freigabe</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Līga P.</b>
+            <span class="stars">★★★★<span class="off">★</span></span>
+            <span class="when">gestern · Google</span>
+          </div>
+          <p class="text">„Die Zahnreinigung wurde sorgfältig gemacht, das Personal war freundlich. Ein Stern Abzug fürs Warten — mein Termin begann 15 Minuten zu spät.“</p>
+          <span class="ai-tag">Von KI vorbereitete Antwort</span>
+          <textarea readonly>Vielen Dank für die netten Worte, Līga! Und Entschuldigung für die Verspätung — wir arbeiten daran, Termine pünktlich zu beginnen. Wir freuen uns, Sie wiederzusehen! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Freigeben</button>
+            <button class="btn ghost small" data-edit type="button">Bearbeiten</button>
+            <span class="status wait" data-status>Wartet auf Ihre Freigabe</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Jānis B.</b>
+            <span class="stars">★★<span class="off">★★★</span></span>
+            <span class="when">vor 2 Tagen · Google</span>
+          </div>
+          <p class="text">„Der Preis an der Kasse war höher als am Telefon gesagt. Die Arbeit selbst ist gut, aber so geht das nicht.“</p>
+          <span class="ai-tag">Von KI vorbereitete Antwort · 1–3★ immer nur mit Freigabe</span>
+          <textarea readonly>Jānis, danke für Ihre Nachricht — und Entschuldigung für das Missverständnis beim Preis. Wir prüfen Ihren Fall und melden uns persönlich bei Ihnen, um alles zu klären. — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Freigeben</button>
+            <button class="btn ghost small" data-edit type="button">Bearbeiten</button>
+            <span class="status wait" data-status>Wartet auf Ihre Freigabe</span>
+          </div>
+        </div>
+
+        <p class="note-line">🔒 Die Regel: Antworten auf Bewertungen mit 1–3 Sternen werden nie automatisch veröffentlicht — nur mit Freigabe des Inhabers.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="report">
+  <div class="wrap">
+    <h2>Monatsbericht — November (Beispiel)</h2>
+    <p class="sec-sub">Einmal im Monat erhalten Sie eine kurze Zusammenfassung per E-Mail. Kein Dashboard, das Sie öffnen müssten.</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="big">14</div>
+        <p>neue Google-Bewertungen</p>
+        <div class="trend">▲ +6 gegenüber dem Vormonat</div>
+      </div>
+      <div class="stat">
+        <div class="big">4,8 <span class="star">★</span></div>
+        <p>Durchschnittsbewertung</p>
+        <div class="trend">▲ vorher 4,6</div>
+      </div>
+      <div class="stat">
+        <div class="big js-approved-count" id="approvedCount-de">13</div>
+        <p>freigegebene Antworten</p>
+        <div class="trend">von 14 Bewertungen</div>
+      </div>
+      <div class="stat">
+        <div class="big">3</div>
+        <p>private Beschwerden ohne öffentliche Bewertung gelöst</p>
+        <div class="trend">bevor sie öffentlich wurden</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Preise</h2>
+    <p class="sec-sub">Einfach: ein fester Monatsbetrag, keine Gebühren pro Bewertung oder Antwort.</p>
+    <div class="price-grid">
+      <div class="price-card featured">
+        <h3>Als Zusatz zum No-Show-Paket</h3>
+        <div class="amount">€49<small> /Monat</small></div>
+        <p>+ €99 Einrichtung. Für alle, die bereits TRILLIAN Terminerinnerungen nutzen — derselbe SMS-Kanal, keine zusätzliche Integration.</p>
+        <ul>
+          <li>Bewertungsanfragen nach jedem Termin</li>
+          <li>KI-Antworten mit Ihrer Freigabe</li>
+          <li>Monatsbericht</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>Eigenständig</h3>
+        <div class="amount">€79<small> /Monat</small></div>
+        <p>+ €99 Einrichtung. Wenn Sie Terminerinnerungen noch nicht brauchen, Bewertungen aber schon.</p>
+        <ul>
+          <li>Alles wie oben</li>
+          <li>Anbindung an Ihr Terminsystem</li>
+          <li>Monatsbericht</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note-line" style="margin-top:22px">Zum Vergleich: ausländische Bewertungssoftware ohne Antworttexte kostet $75–99 im Monat — und die Antworten müssen Sie selbst schreiben.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Smaida zobārstniecība — Beispielklinik für diese Demo</span>
+    <span>Service: TRILLIAN · Google Review Rescue · Demo — alle Daten sind Beispiele</span>
+  </div>
+</footer>
+
+</div><!-- /lang-de -->
+
+<div id="lang-es" hidden>
+
+<div class="demo-banner">⭐ <b>Demo</b> — esta es una página de demostración. Todos los datos, reseñas y mensajes son de ejemplo; no se envía ni se guarda nada.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">
+      <span class="mark">🦷</span>
+      <span>Smaida zobārstniecība<small>odontología en Riga</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="phone" href="tel:+37120000000">+371 20 000 000</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="star">★</span> TRILLIAN · Google Review Rescue</span>
+    <h1>Los pacientes contentos que <span class="accent">callan</span> no le ayudan. Les pedimos que lo cuenten.</h1>
+    <p class="lead">Después de cada visita, el paciente recibe un SMS breve preguntando cómo fue la visita. Los contentos llegan a un enlace de reseña de Google; los descontentos le escriben solo a usted, en privado, no en público. Para cada reseña nueva preparamos un borrador de respuesta que usted aprueba desde el móvil.</p>
+    <div class="hero-points">
+      <span>Solicitud automática tras la visita</span>
+      <span>Las opiniones negativas quedan en privado</span>
+      <span>Usted aprueba cada respuesta</span>
+      <span>Informe mensual por correo</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Cómo funciona</h2>
+    <p class="sec-sub">Tres pasos, y ningún trabajo extra para su recepción.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Tras la visita, un SMS</h3>
+        <p>Una hora después de la visita, el paciente recibe un SMS: «¿Cómo fue su visita?» Una respuesta con un emoji o un número, sin registros ni aplicaciones.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Distribución inteligente</h3>
+        <p>El paciente contento llega a su página de reseñas de Google. El descontento, a un formulario privado que solo ve usted. Nada negativo aparece en público.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Usted aprueba las respuestas</h3>
+        <p>Para cada reseña nueva de Google preparamos una respuesta en su tono. Usted la aprueba o la ajusta desde el móvil: sin su aprobación no se publica nada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Pruébelo usted mismo</h2>
+    <p class="sec-sub">A la izquierda, lo que ve el paciente en su móvil. A la derecha, lo que ve usted cuando llega una reseña nueva. Toque una valoración en el móvil y vea qué pasa después.</p>
+    <div class="demo-grid">
+
+      <!-- Phone -->
+      <div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-head">Smaida zobārstniecība<small>SMS · hoy</small></div>
+            <div class="chat js-chat" id="chat-es">
+              <div class="msg in">¡Hola, Anna! Gracias por su visita de hoy a Smaida zobārstniecība. ¿Cómo fue su visita con nosotros?<span class="time">14:05</span></div>
+              <div class="rate-row js-rate-row" id="rateRow-es">
+                <button class="rate-btn" data-rate="good" type="button">😊 Bien</button>
+                <button class="rate-btn" data-rate="mid" type="button">😐 Regular</button>
+                <button class="rate-btn" data-rate="bad" type="button">😞 Mal</button>
+              </div>
+
+              <div id="happyPath-es" class="js-happy hidden">
+                <div class="msg in">¡Nos alegra oírlo! 🙏 ¿Podría dedicar medio minuto a dejarnos una reseña en Google? Nos ayuda muchísimo.<span class="time">14:06</span></div>
+                <div class="msg in" style="text-align:center">
+                  <button class="g-btn js-google" id="googleBtn-es" type="button"><span class="g">G</span> Dejar una reseña en Google ★★★★★</button>
+                </div>
+              </div>
+
+              <div id="sadPath-es" class="js-sad hidden">
+                <div class="msg in">Gracias por su sinceridad; sentimos que no haya ido bien. Cuéntenos, por favor, qué le molestó exactamente. Este mensaje nos llega solo a nosotros, a ningún sitio público.<span class="time">14:06</span></div>
+                <div class="feedback-box">
+                  <label for="fbText-es">Su opinión para la clínica (privada)</label>
+                  <textarea class="js-fb-text" id="fbText-es" placeholder="Por ejemplo: tuve que esperar mucho…"></textarea>
+                  <button class="btn small js-fb-send" id="fbSend-es" type="button" style="margin-top:10px">Enviar a la clínica</button>
+                </div>
+              </div>
+
+              <div id="doneMsg-es" class="msg in js-done hidden"></div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-reset">
+          <button class="btn ghost small js-reset" id="resetDemo-es" type="button">↺ Reiniciar la demo</button>
+        </div>
+      </div>
+
+      <!-- Owner approval -->
+      <div class="panel">
+        <h3>Vista del propietario: reseñas nuevas</h3>
+        <p class="sub">Cada respuesta viene preparada en borrador. «Aprobar» la publicaría; «Editar» le permite ajustar el texto. En esta demo no se publica nada.</p>
+
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Mārtiņš K.</b>
+            <span class="stars">★★★★★</span>
+            <span class="when">hoy · Google</span>
+          </div>
+          <p class="text">«Una doctora muy atenta, me lo explicó todo con calma. El empaste, sin dolor; sin duda volveré».</p>
+          <span class="ai-tag">Respuesta preparada por IA</span>
+          <textarea readonly>¡Gracias, Mārtiņš! Nos alegra que su visita haya sido tranquila y sin dolor: así es como nos gusta trabajar. ¡Le esperamos de nuevo! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Aprobar</button>
+            <button class="btn ghost small" data-edit type="button">Editar</button>
+            <span class="status wait" data-status>Esperando su aprobación</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Līga P.</b>
+            <span class="stars">★★★★<span class="off">★</span></span>
+            <span class="when">ayer · Google</span>
+          </div>
+          <p class="text">«La limpieza fue cuidadosa y el personal, amable. Una estrella menos por la espera: mi cita empezó 15 minutos tarde».</p>
+          <span class="ai-tag">Respuesta preparada por IA</span>
+          <textarea readonly>¡Gracias por sus amables palabras, Līga! Y perdón por el retraso: estamos trabajando para empezar las citas a tiempo. ¡Será un placer verla de nuevo! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Aprobar</button>
+            <button class="btn ghost small" data-edit type="button">Editar</button>
+            <span class="status wait" data-status>Esperando su aprobación</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Jānis B.</b>
+            <span class="stars">★★<span class="off">★★★</span></span>
+            <span class="when">hace 2 días · Google</span>
+          </div>
+          <p class="text">«El precio en caja fue mayor que el que me dijeron por teléfono. El trabajo en sí es bueno, pero eso no está bien».</p>
+          <span class="ai-tag">Respuesta preparada por IA · 1–3★ siempre con aprobación</span>
+          <textarea readonly>Jānis, gracias por escribirnos, y perdón por el malentendido con el precio. Revisaremos su caso y le contactaremos personalmente para resolverlo todo. — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Aprobar</button>
+            <button class="btn ghost small" data-edit type="button">Editar</button>
+            <span class="status wait" data-status>Esperando su aprobación</span>
+          </div>
+        </div>
+
+        <p class="note-line">🔒 La regla: las respuestas a reseñas de 1–3 estrellas nunca se publican automáticamente, solo con la aprobación del propietario.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="report">
+  <div class="wrap">
+    <h2>Informe mensual: noviembre (ejemplo)</h2>
+    <p class="sec-sub">Una vez al mes recibe un resumen breve por correo. Sin paneles que abrir.</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="big">14</div>
+        <p>reseñas nuevas en Google</p>
+        <div class="trend">▲ +6 frente al mes anterior</div>
+      </div>
+      <div class="stat">
+        <div class="big">4,8 <span class="star">★</span></div>
+        <p>valoración media</p>
+        <div class="trend">▲ antes 4,6</div>
+      </div>
+      <div class="stat">
+        <div class="big js-approved-count" id="approvedCount-es">13</div>
+        <p>respuestas aprobadas</p>
+        <div class="trend">de 14 reseñas</div>
+      </div>
+      <div class="stat">
+        <div class="big">3</div>
+        <p>quejas privadas resueltas sin reseña pública</p>
+        <div class="trend">antes de hacerse públicas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Precios</h2>
+    <p class="sec-sub">Simple: un pago mensual fijo, sin cargos por reseña ni por respuesta.</p>
+    <div class="price-grid">
+      <div class="price-card featured">
+        <h3>Como complemento del paquete anti-ausencias</h3>
+        <div class="amount">€49<small> /mes</small></div>
+        <p>+ €99 de instalación. Para quienes ya usan los recordatorios de citas de TRILLIAN: el mismo canal SMS, sin integración adicional.</p>
+        <ul>
+          <li>Solicitudes de reseña tras cada visita</li>
+          <li>Respuestas con IA aprobadas por usted</li>
+          <li>Informe mensual</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>Por separado</h3>
+        <div class="amount">€79<small> /mes</small></div>
+        <p>+ €99 de instalación. Si aún no necesita recordatorios de citas, pero sí reseñas.</p>
+        <ul>
+          <li>Todo lo anterior</li>
+          <li>Conexión con su sistema de citas</li>
+          <li>Informe mensual</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note-line" style="margin-top:22px">A modo de comparación: el software extranjero de reseñas sin redacción de respuestas cuesta $75–99 al mes, y las respuestas tiene que escribirlas usted.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Smaida zobārstniecība: clínica de ejemplo para esta demo</span>
+    <span>Servicio: TRILLIAN · Google Review Rescue · Demo: todos los datos son de ejemplo</span>
+  </div>
+</footer>
+
+</div><!-- /lang-es -->
+
+<div id="lang-fr" hidden>
+
+<div class="demo-banner">⭐ <b>Démo</b> — ceci est une page de démonstration. Toutes les données, avis et messages sont des exemples ; rien n’est envoyé ni enregistré.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">
+      <span class="mark">🦷</span>
+      <span>Smaida zobārstniecība<small>cabinet dentaire à Riga</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="phone" href="tel:+37120000000">+371 20 000 000</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="star">★</span> TRILLIAN · Google Review Rescue</span>
+    <h1>Les patients satisfaits qui <span class="accent">se taisent</span> ne vous aident pas. Nous leur demandons de le raconter.</h1>
+    <p class="lead">Après chaque visite, le patient reçoit un court SMS lui demandant comment s’est passée la visite. Les patients satisfaits arrivent sur un lien d’avis Google ; les mécontents vous écrivent à vous seul — en privé, pas en public. Pour chaque nouvel avis, nous préparons un brouillon de réponse que vous approuvez depuis votre téléphone.</p>
+    <div class="hero-points">
+      <span>Demande automatique après la visite</span>
+      <span>Les retours négatifs restent privés</span>
+      <span>Vous approuvez chaque réponse</span>
+      <span>Rapport mensuel par e-mail</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Comment ça marche</h2>
+    <p class="sec-sub">Trois étapes — et aucun travail supplémentaire pour votre accueil.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Après la visite, un SMS</h3>
+        <p>Une heure après la visite, le patient reçoit un SMS : « Comment s’est passée votre visite ? » Une réponse par emoji ou par chiffre — sans inscription ni application.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Orientation intelligente</h3>
+        <p>Un patient satisfait est dirigé vers votre page d’avis Google. Un patient mécontent, vers un formulaire privé que vous seul voyez. Rien de négatif n’apparaît en public.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Vous approuvez les réponses</h3>
+        <p>Pour chaque nouvel avis Google, nous préparons une réponse dans votre ton. Vous l’approuvez ou l’ajustez depuis votre téléphone — rien n’est publié sans votre accord.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Essayez vous-même</h2>
+    <p class="sec-sub">À gauche, ce que le patient voit sur son téléphone. À droite, ce que vous voyez quand un nouvel avis arrive. Touchez une note sur le téléphone et voyez ce qui se passe ensuite.</p>
+    <div class="demo-grid">
+
+      <!-- Phone -->
+      <div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-head">Smaida zobārstniecība<small>SMS · aujourd’hui</small></div>
+            <div class="chat js-chat" id="chat-fr">
+              <div class="msg in">Bonjour Anna ! Merci pour votre visite d’aujourd’hui chez Smaida zobārstniecība. Comment s’est passée votre visite chez nous ?<span class="time">14:05</span></div>
+              <div class="rate-row js-rate-row" id="rateRow-fr">
+                <button class="rate-btn" data-rate="good" type="button">😊 Bien</button>
+                <button class="rate-btn" data-rate="mid" type="button">😐 Moyen</button>
+                <button class="rate-btn" data-rate="bad" type="button">😞 Mal</button>
+              </div>
+
+              <div id="happyPath-fr" class="js-happy hidden">
+                <div class="msg in">Ravi de l’entendre ! 🙏 Auriez-vous une demi-minute pour nous laisser un avis sur Google ? Cela nous aide énormément.<span class="time">14:06</span></div>
+                <div class="msg in" style="text-align:center">
+                  <button class="g-btn js-google" id="googleBtn-fr" type="button"><span class="g">G</span> Laisser un avis Google ★★★★★</button>
+                </div>
+              </div>
+
+              <div id="sadPath-fr" class="js-sad hidden">
+                <div class="msg in">Merci pour votre franchise — désolés que cela se soit mal passé. Dites-nous, s’il vous plaît, ce qui vous a déplu exactement. Ce message n’arrive que chez nous, nulle part en public.<span class="time">14:06</span></div>
+                <div class="feedback-box">
+                  <label for="fbText-fr">Votre retour à la clinique (privé)</label>
+                  <textarea class="js-fb-text" id="fbText-fr" placeholder="Par exemple : j’ai dû attendre longtemps…"></textarea>
+                  <button class="btn small js-fb-send" id="fbSend-fr" type="button" style="margin-top:10px">Envoyer à la clinique</button>
+                </div>
+              </div>
+
+              <div id="doneMsg-fr" class="msg in js-done hidden"></div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-reset">
+          <button class="btn ghost small js-reset" id="resetDemo-fr" type="button">↺ Recommencer la démo</button>
+        </div>
+      </div>
+
+      <!-- Owner approval -->
+      <div class="panel">
+        <h3>Vue du propriétaire — nouveaux avis</h3>
+        <p class="sub">Chaque réponse est préparée en brouillon. « Approuver » la publierait, « Modifier » vous permet d’ajuster le texte. Dans cette démo, rien n’est publié.</p>
+
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Mārtiņš K.</b>
+            <span class="stars">★★★★★</span>
+            <span class="when">aujourd’hui · Google</span>
+          </div>
+          <p class="text">« Une dentiste très attentionnée, qui m’a tout expliqué calmement. Le plombage sans douleur, je reviendrai sans hésiter. »</p>
+          <span class="ai-tag">Réponse préparée par l’IA</span>
+          <textarea readonly>Merci, Mārtiņš ! Nous sommes ravis que votre visite se soit passée calmement et sans douleur — c’est exactement notre façon de travailler. Au plaisir de vous revoir ! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Approuver</button>
+            <button class="btn ghost small" data-edit type="button">Modifier</button>
+            <span class="status wait" data-status>En attente de votre approbation</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Līga P.</b>
+            <span class="stars">★★★★<span class="off">★</span></span>
+            <span class="when">hier · Google</span>
+          </div>
+          <p class="text">« Détartrage soigneux, personnel aimable. Une étoile en moins pour l’attente — mon rendez-vous a commencé avec 15 minutes de retard. »</p>
+          <span class="ai-tag">Réponse préparée par l’IA</span>
+          <textarea readonly>Merci pour vos mots gentils, Līga ! Et désolés pour le retard — nous travaillons à commencer les rendez-vous à l’heure. Au plaisir de vous revoir ! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Approuver</button>
+            <button class="btn ghost small" data-edit type="button">Modifier</button>
+            <span class="status wait" data-status>En attente de votre approbation</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Jānis B.</b>
+            <span class="stars">★★<span class="off">★★★</span></span>
+            <span class="when">il y a 2 jours · Google</span>
+          </div>
+          <p class="text">« Le prix à la caisse était plus élevé que celui annoncé au téléphone. Le travail lui-même est bon, mais ce n’est pas correct. »</p>
+          <span class="ai-tag">Réponse préparée par l’IA · 1–3★ toujours avec approbation</span>
+          <textarea readonly>Jānis, merci de nous avoir écrit — et désolés pour ce malentendu sur le prix. Nous allons vérifier votre dossier et vous contacter personnellement pour tout régler. — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Approuver</button>
+            <button class="btn ghost small" data-edit type="button">Modifier</button>
+            <span class="status wait" data-status>En attente de votre approbation</span>
+          </div>
+        </div>
+
+        <p class="note-line">🔒 La règle : les réponses aux avis de 1 à 3 étoiles ne sont jamais publiées automatiquement — uniquement avec l’approbation du propriétaire.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="report">
+  <div class="wrap">
+    <h2>Rapport mensuel — novembre (exemple)</h2>
+    <p class="sec-sub">Une fois par mois, vous recevez un court résumé par e-mail. Aucun tableau de bord à ouvrir.</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="big">14</div>
+        <p>nouveaux avis Google</p>
+        <div class="trend">▲ +6 par rapport au mois précédent</div>
+      </div>
+      <div class="stat">
+        <div class="big">4,8 <span class="star">★</span></div>
+        <p>note moyenne</p>
+        <div class="trend">▲ avant : 4,6</div>
+      </div>
+      <div class="stat">
+        <div class="big js-approved-count" id="approvedCount-fr">13</div>
+        <p>réponses approuvées</p>
+        <div class="trend">sur 14 avis</div>
+      </div>
+      <div class="stat">
+        <div class="big">3</div>
+        <p>plaintes privées résolues sans avis public</p>
+        <div class="trend">avant qu’elles ne deviennent publiques</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Tarifs</h2>
+    <p class="sec-sub">Simple : un paiement mensuel fixe, aucun frais par avis ou par réponse.</p>
+    <div class="price-grid">
+      <div class="price-card featured">
+        <h3>En complément du forfait anti-absences</h3>
+        <div class="amount">€49<small> /mois</small></div>
+        <p>+ €99 d’installation. Pour ceux qui utilisent déjà les rappels de rendez-vous TRILLIAN — le même canal SMS, sans intégration supplémentaire.</p>
+        <ul>
+          <li>Demandes d’avis après chaque visite</li>
+          <li>Réponses IA avec votre approbation</li>
+          <li>Rapport mensuel</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>Séparément</h3>
+        <div class="amount">€79<small> /mois</small></div>
+        <p>+ €99 d’installation. Si vous n’avez pas encore besoin des rappels de rendez-vous, mais que les avis, oui.</p>
+        <ul>
+          <li>Tout ce qui précède</li>
+          <li>Connexion à votre système de rendez-vous</li>
+          <li>Rapport mensuel</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note-line" style="margin-top:22px">À titre de comparaison : les logiciels d’avis étrangers, sans rédaction de réponses, coûtent $75–99 par mois — et les réponses restent à écrire vous-même.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Smaida zobārstniecība — clinique d’exemple pour cette démo</span>
+    <span>Service : TRILLIAN · Google Review Rescue · Démo — toutes les données sont des exemples</span>
+  </div>
+</footer>
+
+</div><!-- /lang-fr -->
+
+<div id="lang-pl" hidden>
+
+<div class="demo-banner">⭐ <b>Demo</b> — to jest strona demonstracyjna. Wszystkie dane, opinie i wiadomości są przykładowe; nic nie jest wysyłane ani zapisywane.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">
+      <span class="mark">🦷</span>
+      <span>Smaida zobārstniecība<small>stomatologia w Rydze</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="phone" href="tel:+37120000000">+371 20 000 000</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="star">★</span> TRILLIAN · Google Review Rescue</span>
+    <h1>Zadowoleni pacjenci, którzy <span class="accent">milczą</span>, nie pomagają Ci. Prosimy ich, żeby opowiedzieli.</h1>
+    <p class="lead">Po każdej wizycie pacjent otrzymuje krótkiego SMS-a z pytaniem, jak minęła wizyta. Zadowoleni trafiają do linku z opinią Google, niezadowoleni piszą tylko do Ciebie — prywatnie, nie publicznie. Do każdej nowej opinii przygotowujemy projekt odpowiedzi, który zatwierdzasz z telefonu.</p>
+    <div class="hero-points">
+      <span>Automatyczna prośba po wizycie</span>
+      <span>Negatywne opinie zostają prywatne</span>
+      <span>Odpowiedzi zatwierdzasz sam</span>
+      <span>Miesięczny raport e-mailem</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Jak to działa</h2>
+    <p class="sec-sub">Trzy kroki — i żadnej dodatkowej pracy dla Twojej recepcji.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Po wizycie — SMS</h3>
+        <p>Godzinę po wizycie pacjent dostaje SMS-a: „Jak minęła wizyta?” Jedna odpowiedź emotikoną lub cyfrą — bez rejestracji i aplikacji.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Mądre kierowanie</h3>
+        <p>Zadowolony pacjent trafia na Twoją stronę opinii Google. Niezadowolony — do prywatnego formularza, który widzisz tylko Ty. Publicznie nie pojawia się nic złego.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Zatwierdzasz odpowiedzi</h3>
+        <p>Do każdej nowej opinii Google przygotowujemy odpowiedź w Twoim tonie. Zatwierdzasz ją lub poprawiasz z telefonu — bez Twojej zgody nic nie jest publikowane.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Wypróbuj sam</h2>
+    <p class="sec-sub">Po lewej — to, co pacjent widzi w telefonie. Po prawej — to, co widzisz Ty, gdy przychodzi nowa opinia. Kliknij ocenę w telefonie i zobacz, co dzieje się dalej.</p>
+    <div class="demo-grid">
+
+      <!-- Phone -->
+      <div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-head">Smaida zobārstniecība<small>SMS · dziś</small></div>
+            <div class="chat js-chat" id="chat-pl">
+              <div class="msg in">Dzień dobry, Anno! Dziękujemy za dzisiejszą wizytę w Smaida zobārstniecība. Jak minęła wizyta u nas?<span class="time">14:05</span></div>
+              <div class="rate-row js-rate-row" id="rateRow-pl">
+                <button class="rate-btn" data-rate="good" type="button">😊 Dobrze</button>
+                <button class="rate-btn" data-rate="mid" type="button">😐 Średnio</button>
+                <button class="rate-btn" data-rate="bad" type="button">😞 Źle</button>
+              </div>
+
+              <div id="happyPath-pl" class="js-happy hidden">
+                <div class="msg in">Miło to słyszeć! 🙏 Czy znajdziesz pół minuty i zostawisz nam opinię w Google? Bardzo nam to pomaga.<span class="time">14:06</span></div>
+                <div class="msg in" style="text-align:center">
+                  <button class="g-btn js-google" id="googleBtn-pl" type="button"><span class="g">G</span> Zostaw opinię w Google ★★★★★</button>
+                </div>
+              </div>
+
+              <div id="sadPath-pl" class="js-sad hidden">
+                <div class="msg in">Dziękujemy za szczerość — przepraszamy, że nie było dobrze. Powiedz nam, proszę, co dokładnie Ci się nie podobało. Ta wiadomość trafia tylko do nas, nigdzie publicznie.<span class="time">14:06</span></div>
+                <div class="feedback-box">
+                  <label for="fbText-pl">Twoja opinia dla kliniki (prywatna)</label>
+                  <textarea class="js-fb-text" id="fbText-pl" placeholder="Na przykład: długo musiałem czekać…"></textarea>
+                  <button class="btn small js-fb-send" id="fbSend-pl" type="button" style="margin-top:10px">Wyślij do kliniki</button>
+                </div>
+              </div>
+
+              <div id="doneMsg-pl" class="msg in js-done hidden"></div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-reset">
+          <button class="btn ghost small js-reset" id="resetDemo-pl" type="button">↺ Zacznij demo od nowa</button>
+        </div>
+      </div>
+
+      <!-- Owner approval -->
+      <div class="panel">
+        <h3>Widok właściciela — nowe opinie</h3>
+        <p class="sub">Każda odpowiedź jest przygotowana jako projekt. „Zatwierdź” opublikowałoby ją, „Edytuj” pozwala poprawić tekst. W tym demo nic nie jest publikowane.</p>
+
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Mārtiņš K.</b>
+            <span class="stars">★★★★★</span>
+            <span class="when">dziś · Google</span>
+          </div>
+          <p class="text">„Bardzo troskliwa dentystka, wszystko spokojnie wyjaśniła. Plomba bez bólu, na pewno wrócę.”</p>
+          <span class="ai-tag">Odpowiedź przygotowana przez AI</span>
+          <textarea readonly>Dziękujemy, Mārtiņš! Cieszymy się, że wizyta minęła spokojnie i bez bólu — dokładnie tak staramy się pracować. Zapraszamy ponownie! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Zatwierdź</button>
+            <button class="btn ghost small" data-edit type="button">Edytuj</button>
+            <span class="status wait" data-status>Czeka na Twoje zatwierdzenie</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Līga P.</b>
+            <span class="stars">★★★★<span class="off">★</span></span>
+            <span class="when">wczoraj · Google</span>
+          </div>
+          <p class="text">„Higienizacja wykonana starannie, personel miły. Jedna gwiazdka mniej za czekanie — wizyta zaczęła się 15 minut później.”</p>
+          <span class="ai-tag">Odpowiedź przygotowana przez AI</span>
+          <textarea readonly>Dziękujemy za miłe słowa, Līga! I przepraszamy za opóźnienie — pracujemy nad tym, aby wizyty zaczynały się punktualnie. Będzie nam miło zobaczyć Cię ponownie! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Zatwierdź</button>
+            <button class="btn ghost small" data-edit type="button">Edytuj</button>
+            <span class="status wait" data-status>Czeka na Twoje zatwierdzenie</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Jānis B.</b>
+            <span class="stars">★★<span class="off">★★★</span></span>
+            <span class="when">2 dni temu · Google</span>
+          </div>
+          <p class="text">„Cena przy kasie była wyższa niż podana przez telefon. Sama praca dobra, ale tak się nie robi.”</p>
+          <span class="ai-tag">Odpowiedź przygotowana przez AI · 1–3★ zawsze tylko za zatwierdzeniem</span>
+          <textarea readonly>Jānis, dziękujemy za wiadomość — i przepraszamy za nieporozumienie z ceną. Sprawdzimy Twoją sprawę i skontaktujemy się osobiście, aby wszystko wyjaśnić. — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Zatwierdź</button>
+            <button class="btn ghost small" data-edit type="button">Edytuj</button>
+            <span class="status wait" data-status>Czeka na Twoje zatwierdzenie</span>
+          </div>
+        </div>
+
+        <p class="note-line">🔒 Zasada: odpowiedzi na opinie 1–3 gwiazdkowe nigdy nie są publikowane automatycznie — tylko za zgodą właściciela.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="report">
+  <div class="wrap">
+    <h2>Raport miesięczny — listopad (przykład)</h2>
+    <p class="sec-sub">Raz w miesiącu otrzymujesz krótkie podsumowanie e-mailem. Żadnego panelu nie trzeba otwierać.</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="big">14</div>
+        <p>nowych opinii Google</p>
+        <div class="trend">▲ +6 wobec poprzedniego miesiąca</div>
+      </div>
+      <div class="stat">
+        <div class="big">4,8 <span class="star">★</span></div>
+        <p>średnia ocena</p>
+        <div class="trend">▲ było 4,6</div>
+      </div>
+      <div class="stat">
+        <div class="big js-approved-count" id="approvedCount-pl">13</div>
+        <p>zatwierdzonych odpowiedzi</p>
+        <div class="trend">z 14 opinii</div>
+      </div>
+      <div class="stat">
+        <div class="big">3</div>
+        <p>prywatne skargi rozwiązane bez publicznej opinii</p>
+        <div class="trend">zanim stały się publiczne</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Cennik</h2>
+    <p class="sec-sub">Prosto: jedna stała opłata miesięczna, bez opłat za opinię czy odpowiedź.</p>
+    <div class="price-grid">
+      <div class="price-card featured">
+        <h3>Jako dodatek do pakietu no-show</h3>
+        <div class="amount">€49<small> /mies.</small></div>
+        <p>+ €99 za wdrożenie. Dla tych, którzy już korzystają z przypomnień o wizytach TRILLIAN — ten sam kanał SMS, bez dodatkowej integracji.</p>
+        <ul>
+          <li>Prośby o opinię po każdej wizycie</li>
+          <li>Odpowiedzi AI z Twoim zatwierdzeniem</li>
+          <li>Raport miesięczny</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>Osobno</h3>
+        <div class="amount">€79<small> /mies.</small></div>
+        <p>+ €99 za wdrożenie. Jeśli przypomnienia o wizytach nie są jeszcze potrzebne, ale opinie — tak.</p>
+        <ul>
+          <li>Wszystko jak wyżej</li>
+          <li>Połączenie z Twoim systemem zapisów</li>
+          <li>Raport miesięczny</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note-line" style="margin-top:22px">Dla porównania: zagraniczne oprogramowanie do opinii bez pisania odpowiedzi kosztuje $75–99 miesięcznie — a odpowiedzi trzeba pisać samemu.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Smaida zobārstniecība — przykładowa klinika do tej demonstracji</span>
+    <span>Usługa: TRILLIAN · Google Review Rescue · Demo — dane są przykładowe</span>
+  </div>
+</footer>
+
+</div><!-- /lang-pl -->
+
+<div id="lang-tr" hidden>
+
+<div class="demo-banner">⭐ <b>Demo</b> — bu bir tanıtım sayfasıdır. Tüm veriler, yorumlar ve mesajlar örnektir; hiçbir şey gönderilmez veya saklanmaz.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">
+      <span class="mark">🦷</span>
+      <span>Smaida zobārstniecība<small>Riga’da diş hekimliği</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="phone" href="tel:+37120000000">+371 20 000 000</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="star">★</span> TRILLIAN · Google Review Rescue</span>
+    <h1><span class="accent">Sessiz kalan</span> mutlu hastalar size yardımcı olmaz. Onlardan anlatmalarını istiyoruz.</h1>
+    <p class="lead">Her ziyaretten sonra hasta, ziyaretin nasıl geçtiğini soran kısa bir SMS alır. Mutlu olanlar Google yorum bağlantısına gider, mutsuz olanlar yalnızca size yazar — özel olarak, herkese açık değil. Her yeni yorum için, telefonunuzdan onayladığınız bir yanıt taslağı hazırlıyoruz.</p>
+    <div class="hero-points">
+      <span>Ziyaret sonrası otomatik istek</span>
+      <span>Olumsuz geri bildirimler özel kalır</span>
+      <span>Yanıtları siz onaylarsınız</span>
+      <span>E-postayla aylık rapor</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Nasıl çalışır</h2>
+    <p class="sec-sub">Üç adım — ve resepsiyonunuz için ek iş yok.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Ziyaret sonrası — SMS</h3>
+        <p>Ziyaretten bir saat sonra hasta bir SMS alır: “Ziyaretiniz nasıl geçti?” Emoji veya rakamla tek yanıt — kayıt ve uygulama olmadan.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Akıllı yönlendirme</h3>
+        <p>Mutlu hasta Google yorum sayfanıza yönlendirilir. Mutsuz hasta — yalnızca sizin gördüğünüz özel bir forma. Herkese açık hiçbir olumsuz şey görünmez.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Yanıtları siz onaylarsınız</h3>
+        <p>Her yeni Google yorumu için tonunuzda bir yanıt hazırlarız. Telefonunuzdan onaylar veya düzeltirsiniz — onayınız olmadan hiçbir şey yayınlanmaz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Kendiniz deneyin</h2>
+    <p class="sec-sub">Solda — hastanın telefonunda gördüğü. Sağda — yeni bir yorum geldiğinde sizin gördüğünüz. Telefondaki bir değerlendirmeye dokunun ve sonra ne olduğunu görün.</p>
+    <div class="demo-grid">
+
+      <!-- Phone -->
+      <div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-head">Smaida zobārstniecība<small>SMS · bugün</small></div>
+            <div class="chat js-chat" id="chat-tr">
+              <div class="msg in">Merhaba Anna! Bugünkü Smaida zobārstniecība ziyaretiniz için teşekkürler. Bizdeki ziyaretiniz nasıl geçti?<span class="time">14:05</span></div>
+              <div class="rate-row js-rate-row" id="rateRow-tr">
+                <button class="rate-btn" data-rate="good" type="button">😊 İyi</button>
+                <button class="rate-btn" data-rate="mid" type="button">😐 Orta</button>
+                <button class="rate-btn" data-rate="bad" type="button">😞 Kötü</button>
+              </div>
+
+              <div id="happyPath-tr" class="js-happy hidden">
+                <div class="msg in">Bunu duymak güzel! 🙏 Yarım dakikanızı ayırıp Google’da bize bir yorum bırakır mısınız? Bu bize çok yardımcı olur.<span class="time">14:06</span></div>
+                <div class="msg in" style="text-align:center">
+                  <button class="g-btn js-google" id="googleBtn-tr" type="button"><span class="g">G</span> Google yorumu bırak ★★★★★</button>
+                </div>
+              </div>
+
+              <div id="sadPath-tr" class="js-sad hidden">
+                <div class="msg in">Açık sözlülüğünüz için teşekkürler — iyi geçmediği için üzgünüz. Lütfen tam olarak neyin sizi rahatsız ettiğini anlatın. Bu mesaj yalnızca bize ulaşır, hiçbir yerde herkese açık olmaz.<span class="time">14:06</span></div>
+                <div class="feedback-box">
+                  <label for="fbText-tr">Kliniğe geri bildiriminiz (özel)</label>
+                  <textarea class="js-fb-text" id="fbText-tr" placeholder="Örneğin: uzun süre beklemek zorunda kaldım…"></textarea>
+                  <button class="btn small js-fb-send" id="fbSend-tr" type="button" style="margin-top:10px">Kliniğe gönder</button>
+                </div>
+              </div>
+
+              <div id="doneMsg-tr" class="msg in js-done hidden"></div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-reset">
+          <button class="btn ghost small js-reset" id="resetDemo-tr" type="button">↺ Demoyu baştan başlat</button>
+        </div>
+      </div>
+
+      <!-- Owner approval -->
+      <div class="panel">
+        <h3>Sahip görünümü — yeni yorumlar</h3>
+        <p class="sub">Her yanıt taslak olarak hazırlanır. “Onayla” onu yayınlar, “Düzenle” metni düzeltmenizi sağlar. Bu demoda hiçbir şey yayınlanmaz.</p>
+
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Mārtiņš K.</b>
+            <span class="stars">★★★★★</span>
+            <span class="when">bugün · Google</span>
+          </div>
+          <p class="text">“Çok ilgili bir diş hekimi, her şeyi sakince açıkladı. Dolgu ağrısızdı, kesinlikle tekrar geleceğim.”</p>
+          <span class="ai-tag">AI tarafından hazırlanan yanıt</span>
+          <textarea readonly>Teşekkürler Mārtiņš! Ziyaretinizin sakin ve ağrısız geçmesine sevindik — tam da böyle çalışmaya özen gösteriyoruz. Sizi tekrar bekleriz! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Onayla</button>
+            <button class="btn ghost small" data-edit type="button">Düzenle</button>
+            <span class="status wait" data-status>Onayınızı bekliyor</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Līga P.</b>
+            <span class="stars">★★★★<span class="off">★</span></span>
+            <span class="when">dün · Google</span>
+          </div>
+          <p class="text">“Diş temizliği özenle yapıldı, personel güler yüzlüydü. Bekleme için bir yıldız eksik — randevum 15 dakika gecikti.”</p>
+          <span class="ai-tag">AI tarafından hazırlanan yanıt</span>
+          <textarea readonly>Güzel sözleriniz için teşekkürler Līga! Gecikme için de özür dileriz — randevuların zamanında başlaması için çalışıyoruz. Sizi tekrar görmekten mutlu oluruz! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Onayla</button>
+            <button class="btn ghost small" data-edit type="button">Düzenle</button>
+            <span class="status wait" data-status>Onayınızı bekliyor</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Jānis B.</b>
+            <span class="stars">★★<span class="off">★★★</span></span>
+            <span class="when">2 gün önce · Google</span>
+          </div>
+          <p class="text">“Kasada fiyat, telefonda söylenenden yüksekti. İşin kendisi iyi ama bu doğru değil.”</p>
+          <span class="ai-tag">AI tarafından hazırlanan yanıt · 1–3★ her zaman yalnızca onayla</span>
+          <textarea readonly>Jānis, yazdığınız için teşekkürler — fiyat konusundaki yanlış anlaşılma için de özür dileriz. Durumunuzu inceleyip her şeyi çözmek için sizinle kişisel olarak iletişime geçeceğiz. — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Onayla</button>
+            <button class="btn ghost small" data-edit type="button">Düzenle</button>
+            <span class="status wait" data-status>Onayınızı bekliyor</span>
+          </div>
+        </div>
+
+        <p class="note-line">🔒 Kural: 1–3 yıldızlı yorumlara yanıtlar asla otomatik yayınlanmaz — yalnızca sahibin onayıyla.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="report">
+  <div class="wrap">
+    <h2>Aylık rapor — Kasım (örnek)</h2>
+    <p class="sec-sub">Ayda bir kez e-postayla kısa bir özet alırsınız. Açılacak bir panel yok.</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="big">14</div>
+        <p>yeni Google yorumu</p>
+        <div class="trend">▲ geçen aya göre +6</div>
+      </div>
+      <div class="stat">
+        <div class="big">4,8 <span class="star">★</span></div>
+        <p>ortalama puan</p>
+        <div class="trend">▲ 4,6 idi</div>
+      </div>
+      <div class="stat">
+        <div class="big js-approved-count" id="approvedCount-tr">13</div>
+        <p>onaylanan yanıt</p>
+        <div class="trend">14 yorumdan</div>
+      </div>
+      <div class="stat">
+        <div class="big">3</div>
+        <p>herkese açık yorum olmadan çözülen özel şikâyet</p>
+        <div class="trend">herkese açık hale gelmeden önce</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Fiyatlar</h2>
+    <p class="sec-sub">Basit: ayda tek sabit ödeme, yorum veya yanıt başına ücret yok.</p>
+    <div class="price-grid">
+      <div class="price-card featured">
+        <h3>No-show paketine ek olarak</h3>
+        <div class="amount">€49<small> /ay</small></div>
+        <p>+ €99 kurulum. TRILLIAN randevu hatırlatmalarını zaten kullananlar için — aynı SMS kanalı, ek entegrasyon yok.</p>
+        <ul>
+          <li>Her ziyaret sonrası yorum istekleri</li>
+          <li>Onayınızla AI yanıtları</li>
+          <li>Aylık rapor</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>Ayrı olarak</h3>
+        <div class="amount">€79<small> /ay</small></div>
+        <p>+ €99 kurulum. Randevu hatırlatmalarına henüz gerek yoksa ama yorumlara varsa.</p>
+        <ul>
+          <li>Yukarıdakilerin aynısı</li>
+          <li>Randevu sisteminize bağlantı</li>
+          <li>Aylık rapor</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note-line" style="margin-top:22px">Karşılaştırma için: yanıt yazımı olmayan yabancı yorum yazılımları ayda $75–99 tutar — yanıtları da kendiniz yazmanız gerekir.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Smaida zobārstniecība — bu demo için örnek klinik</span>
+    <span>Hizmet: TRILLIAN · Google Review Rescue · Demo — veriler örnektir</span>
+  </div>
+</footer>
+
+</div><!-- /lang-tr -->
+
+<div id="lang-et" hidden>
+
+<div class="demo-banner">⭐ <b>Demo</b> — see on demonstratsioonileht. Kõik andmed, arvustused ja sõnumid on näidised; midagi ei saadeta ega salvestata.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">
+      <span class="mark">🦷</span>
+      <span>Smaida zobārstniecība<small>hambaravi Riias</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="phone" href="tel:+37120000000">+371 20 000 000</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="star">★</span> TRILLIAN · Google Review Rescue</span>
+    <h1>Rahulolevad patsiendid, kes <span class="accent">vaikivad</span>, ei aita teid. Palume neil sellest rääkida.</h1>
+    <p class="lead">Pärast iga visiiti saab patsient lühikese SMS-i küsimusega, kuidas visiit läks. Rahulolevad jõuavad Google’i arvustuse lingini, rahulolematud kirjutavad ainult teile — privaatselt, mitte avalikult. Iga uue arvustuse jaoks valmistame vastuse mustandi, mille te telefonist kinnitate.</p>
+    <div class="hero-points">
+      <span>Automaatne palve pärast visiiti</span>
+      <span>Negatiivne tagasiside jääb privaatseks</span>
+      <span>Vastused kinnitate ise</span>
+      <span>Kuuaruanne e-postiga</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Kuidas see töötab</h2>
+    <p class="sec-sub">Kolm sammu — ja teie registratuurile lisatööd ei ole.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Pärast visiiti — SMS</h3>
+        <p>Tund pärast visiiti saab patsient SMS-i: „Kuidas visiit läks?“ Üks vastus emotikoni või numbriga — ilma registreerimise ja rakendusteta.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Nutikas suunamine</h3>
+        <p>Rahulolev patsient suunatakse teie Google’i arvustuste lehele. Rahulolematu — privaatsele vormile, mida näete ainult teie. Avalikult ei ilmu midagi halba.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Teie kinnitate vastused</h3>
+        <p>Iga uue Google’i arvustuse jaoks valmistame vastuse teie toonis. Kinnitate või parandate selle telefonist — ilma teie kinnituseta ei avaldata midagi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Proovige ise</h2>
+    <p class="sec-sub">Vasakul — see, mida patsient telefonis näeb. Paremal — see, mida näete teie, kui uus arvustus saabub. Klõpsake telefonis hinnangul ja vaadake, mis edasi juhtub.</p>
+    <div class="demo-grid">
+
+      <!-- Phone -->
+      <div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-head">Smaida zobārstniecība<small>SMS · täna</small></div>
+            <div class="chat js-chat" id="chat-et">
+              <div class="msg in">Tere, Anna! Täname tänase visiidi eest Smaida zobārstniecība kliinikusse. Kuidas visiit meie juures läks?<span class="time">14:05</span></div>
+              <div class="rate-row js-rate-row" id="rateRow-et">
+                <button class="rate-btn" data-rate="good" type="button">😊 Hästi</button>
+                <button class="rate-btn" data-rate="mid" type="button">😐 Keskmiselt</button>
+                <button class="rate-btn" data-rate="bad" type="button">😞 Halvasti</button>
+              </div>
+
+              <div id="happyPath-et" class="js-happy hidden">
+                <div class="msg in">Rõõm kuulda! 🙏 Kas leiate pool minutit ja jätate meile Google’is arvustuse? See aitab meid väga.<span class="time">14:06</span></div>
+                <div class="msg in" style="text-align:center">
+                  <button class="g-btn js-google" id="googleBtn-et" type="button"><span class="g">G</span> Jäta Google’i arvustus ★★★★★</button>
+                </div>
+              </div>
+
+              <div id="sadPath-et" class="js-sad hidden">
+                <div class="msg in">Täname avameelsuse eest — vabandame, et ei olnud hea. Rääkige palun, mis täpselt ei meeldinud. See sõnum jõuab ainult meieni, mitte kuhugi avalikult.<span class="time">14:06</span></div>
+                <div class="feedback-box">
+                  <label for="fbText-et">Teie tagasiside kliinikule (privaatne)</label>
+                  <textarea class="js-fb-text" id="fbText-et" placeholder="Näiteks: pidin kaua ootama…"></textarea>
+                  <button class="btn small js-fb-send" id="fbSend-et" type="button" style="margin-top:10px">Saada kliinikule</button>
+                </div>
+              </div>
+
+              <div id="doneMsg-et" class="msg in js-done hidden"></div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-reset">
+          <button class="btn ghost small js-reset" id="resetDemo-et" type="button">↺ Alusta demot uuesti</button>
+        </div>
+      </div>
+
+      <!-- Owner approval -->
+      <div class="panel">
+        <h3>Omaniku vaade — uued arvustused</h3>
+        <p class="sub">Iga vastus on mustandina ette valmistatud. „Kinnita“ avaldaks selle, „Muuda“ laseb teksti parandada. Selles demos ei avaldata midagi.</p>
+
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Mārtiņš K.</b>
+            <span class="stars">★★★★★</span>
+            <span class="when">täna · Google</span>
+          </div>
+          <p class="text">„Väga hooliv arst, selgitas kõik rahulikult. Plommimine valutu, tulen kindlasti veel.“</p>
+          <span class="ai-tag">AI koostatud vastus</span>
+          <textarea readonly>Täname, Mārtiņš! Rõõmustame, et visiit läks rahulikult ja valutult — just nii püüamegi töötada. Ootame teid jälle! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Kinnita</button>
+            <button class="btn ghost small" data-edit type="button">Muuda</button>
+            <span class="status wait" data-status>Ootab teie kinnitust</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Līga P.</b>
+            <span class="stars">★★★★<span class="off">★</span></span>
+            <span class="when">eile · Google</span>
+          </div>
+          <p class="text">„Hügieen tehtud hoolikalt, personal lahke. Üks täht maha ootamise eest — vastuvõtt hilines 15 minutit.“</p>
+          <span class="ai-tag">AI koostatud vastus</span>
+          <textarea readonly>Täname heade sõnade eest, Līga! Ja vabandame hilinemise pärast — töötame selle nimel, et vastuvõtud algaksid õigel ajal. Rõõmustame teid jälle näha! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Kinnita</button>
+            <button class="btn ghost small" data-edit type="button">Muuda</button>
+            <span class="status wait" data-status>Ootab teie kinnitust</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Jānis B.</b>
+            <span class="stars">★★<span class="off">★★★</span></span>
+            <span class="when">2 päeva tagasi · Google</span>
+          </div>
+          <p class="text">„Hind kassas oli kõrgem, kui telefonis öeldi. Töö ise hea, aga nii ei ole ilus.“</p>
+          <span class="ai-tag">AI koostatud vastus · 1–3★ alati ainult kinnitusega</span>
+          <textarea readonly>Jānis, täname kirjutamast — ja vabandame hinnaga tekkinud arusaamatuse pärast. Kontrollime teie juhtumi üle ja võtame teiega isiklikult ühendust, et kõik lahendada. — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Kinnita</button>
+            <button class="btn ghost small" data-edit type="button">Muuda</button>
+            <span class="status wait" data-status>Ootab teie kinnitust</span>
+          </div>
+        </div>
+
+        <p class="note-line">🔒 Reegel: vastuseid 1–3 tähe arvustustele ei avaldata kunagi automaatselt — ainult omaniku kinnitusega.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="report">
+  <div class="wrap">
+    <h2>Kuuaruanne — november (näidis)</h2>
+    <p class="sec-sub">Kord kuus saate e-postiga lühikese kokkuvõtte. Ühtki paneeli avama ei pea.</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="big">14</div>
+        <p>uut Google’i arvustust</p>
+        <div class="trend">▲ +6 võrreldes eelmise kuuga</div>
+      </div>
+      <div class="stat">
+        <div class="big">4,8 <span class="star">★</span></div>
+        <p>keskmine hinnang</p>
+        <div class="trend">▲ oli 4,6</div>
+      </div>
+      <div class="stat">
+        <div class="big js-approved-count" id="approvedCount-et">13</div>
+        <p>kinnitatud vastust</p>
+        <div class="trend">14 arvustusest</div>
+      </div>
+      <div class="stat">
+        <div class="big">3</div>
+        <p>privaatset kaebust lahendatud ilma avaliku arvustuseta</p>
+        <div class="trend">enne, kui need avalikuks said</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Hinnad</h2>
+    <p class="sec-sub">Lihtne: üks fikseeritud kuumakse, arvustuse või vastuse eest tasu ei ole.</p>
+    <div class="price-grid">
+      <div class="price-card featured">
+        <h3>Lisana no-show paketile</h3>
+        <div class="amount">€49<small> /kuus</small></div>
+        <p>+ €99 seadistamine. Neile, kes juba kasutavad TRILLIANi vastuvõtu meeldetuletusi — sama SMS-kanal, ilma lisaintegratsioonita.</p>
+        <ul>
+          <li>Arvustuspalved pärast iga visiiti</li>
+          <li>AI vastused teie kinnitusega</li>
+          <li>Kuuaruanne</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>Eraldi</h3>
+        <div class="amount">€79<small> /kuus</small></div>
+        <p>+ €99 seadistamine. Kui vastuvõtu meeldetuletusi veel vaja ei ole, aga arvustusi küll.</p>
+        <ul>
+          <li>Kõik sama</li>
+          <li>Ühendus teie broneerimissüsteemiga</li>
+          <li>Kuuaruanne</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note-line" style="margin-top:22px">Võrdluseks: välismaine arvustustarkvara ilma vastuste kirjutamiseta maksab $75–99 kuus — ja vastused tuleb ise kirjutada.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Smaida zobārstniecība — näidiskliinik selle demo jaoks</span>
+    <span>Teenus: TRILLIAN · Google Review Rescue · Demo — andmed on näidised</span>
+  </div>
+</footer>
+
+</div><!-- /lang-et -->
+
+<div id="lang-lt" hidden>
+
+<div class="demo-banner">⭐ <b>Demo</b> — tai demonstracinis puslapis. Visi duomenys, atsiliepimai ir žinutės yra pavyzdžiai; niekas nesiunčiama ir nesaugoma.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">
+      <span class="mark">🦷</span>
+      <span>Smaida zobārstniecība<small>odontologija Rygoje</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="phone" href="tel:+37120000000">+371 20 000 000</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="star">★</span> TRILLIAN · Google Review Rescue</span>
+    <h1>Patenkinti pacientai, kurie <span class="accent">tyli</span>, jums nepadeda. Paprašome jų papasakoti.</h1>
+    <p class="lead">Po kiekvieno vizito pacientas gauna trumpą SMS su klausimu, kaip praėjo vizitas. Patenkinti patenka prie Google atsiliepimo nuorodos, nepatenkinti rašo tik jums — privačiai, ne viešai. Kiekvienam naujam atsiliepimui parengiame atsakymo juodraštį, kurį patvirtinate iš telefono.</p>
+    <div class="hero-points">
+      <span>Automatinis prašymas po vizito</span>
+      <span>Neigiami atsiliepimai lieka privatūs</span>
+      <span>Atsakymus patvirtinate patys</span>
+      <span>Mėnesio ataskaita el. paštu</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Kaip tai veikia</h2>
+    <p class="sec-sub">Trys žingsniai — ir jokio papildomo darbo jūsų registratūrai.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Po vizito — SMS</h3>
+        <p>Valandą po vizito pacientas gauna SMS: „Kaip praėjo vizitas?“ Vienas atsakymas jaustuku arba skaičiumi — be registracijos ir programėlių.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Išmanus paskirstymas</h3>
+        <p>Patenkintas pacientas nukreipiamas į jūsų Google atsiliepimų puslapį. Nepatenkintas — į privačią formą, kurią matote tik jūs. Viešai nieko blogo neatsiranda.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Jūs patvirtinate atsakymus</h3>
+        <p>Kiekvienam naujam Google atsiliepimui parengiame atsakymą jūsų tonu. Patvirtinate arba pataisote jį iš telefono — be jūsų patvirtinimo niekas neskelbiama.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Išbandykite patys</h2>
+    <p class="sec-sub">Kairėje — tai, ką pacientas mato telefone. Dešinėje — tai, ką matote jūs, kai ateina naujas atsiliepimas. Spustelėkite vertinimą telefone ir pažiūrėkite, kas vyksta toliau.</p>
+    <div class="demo-grid">
+
+      <!-- Phone -->
+      <div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-head">Smaida zobārstniecība<small>SMS · šiandien</small></div>
+            <div class="chat js-chat" id="chat-lt">
+              <div class="msg in">Sveiki, Anna! Ačiū už šiandienos vizitą Smaida zobārstniecība klinikoje. Kaip praėjo vizitas pas mus?<span class="time">14:05</span></div>
+              <div class="rate-row js-rate-row" id="rateRow-lt">
+                <button class="rate-btn" data-rate="good" type="button">😊 Gerai</button>
+                <button class="rate-btn" data-rate="mid" type="button">😐 Vidutiniškai</button>
+                <button class="rate-btn" data-rate="bad" type="button">😞 Blogai</button>
+              </div>
+
+              <div id="happyPath-lt" class="js-happy hidden">
+                <div class="msg in">Smagu girdėti! 🙏 Ar galite skirti pusę minutės ir palikti mums atsiliepimą Google? Tai mums labai padeda.<span class="time">14:06</span></div>
+                <div class="msg in" style="text-align:center">
+                  <button class="g-btn js-google" id="googleBtn-lt" type="button"><span class="g">G</span> Palikti Google atsiliepimą ★★★★★</button>
+                </div>
+              </div>
+
+              <div id="sadPath-lt" class="js-sad hidden">
+                <div class="msg in">Ačiū už atvirumą — atsiprašome, kad nebuvo gerai. Papasakokite, prašome, kas tiksliai nepatiko. Ši žinutė patenka tik pas mus, niekur viešai.<span class="time">14:06</span></div>
+                <div class="feedback-box">
+                  <label for="fbText-lt">Jūsų atsiliepimas klinikai (privatus)</label>
+                  <textarea class="js-fb-text" id="fbText-lt" placeholder="Pavyzdžiui: ilgai teko laukti…"></textarea>
+                  <button class="btn small js-fb-send" id="fbSend-lt" type="button" style="margin-top:10px">Siųsti klinikai</button>
+                </div>
+              </div>
+
+              <div id="doneMsg-lt" class="msg in js-done hidden"></div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-reset">
+          <button class="btn ghost small js-reset" id="resetDemo-lt" type="button">↺ Pradėti demo iš naujo</button>
+        </div>
+      </div>
+
+      <!-- Owner approval -->
+      <div class="panel">
+        <h3>Savininko vaizdas — nauji atsiliepimai</h3>
+        <p class="sub">Kiekvienas atsakymas parengtas kaip juodraštis. „Patvirtinti“ jį paskelbtų, „Redaguoti“ leidžia pataisyti tekstą. Šioje demo niekas neskelbiama.</p>
+
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Mārtiņš K.</b>
+            <span class="stars">★★★★★</span>
+            <span class="when">šiandien · Google</span>
+          </div>
+          <p class="text">„Labai rūpestinga gydytoja, viską ramiai paaiškino. Plombavimas be skausmo, būtinai ateisiu dar.“</p>
+          <span class="ai-tag">AI parengtas atsakymas</span>
+          <textarea readonly>Ačiū, Mārtiņš! Džiaugiamės, kad vizitas praėjo ramiai ir be skausmo — būtent taip ir stengiamės dirbti. Lauksime jūsų vėl! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Patvirtinti</button>
+            <button class="btn ghost small" data-edit type="button">Redaguoti</button>
+            <span class="status wait" data-status>Laukia jūsų patvirtinimo</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Līga P.</b>
+            <span class="stars">★★★★<span class="off">★</span></span>
+            <span class="when">vakar · Google</span>
+          </div>
+          <p class="text">„Higiena atlikta rūpestingai, personalas malonus. Viena žvaigždutė mažiau už laukimą — priėmimas vėlavo 15 minučių.“</p>
+          <span class="ai-tag">AI parengtas atsakymas</span>
+          <textarea readonly>Ačiū už gerus žodžius, Līga! Ir atsiprašome už vėlavimą — dirbame, kad priėmimai prasidėtų laiku. Džiaugsimės jus vėl matyti! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Patvirtinti</button>
+            <button class="btn ghost small" data-edit type="button">Redaguoti</button>
+            <span class="status wait" data-status>Laukia jūsų patvirtinimo</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Jānis B.</b>
+            <span class="stars">★★<span class="off">★★★</span></span>
+            <span class="when">prieš 2 dienas · Google</span>
+          </div>
+          <p class="text">„Kaina kasoje buvo didesnė, nei sakė telefonu. Pats darbas geras, bet taip nedera.“</p>
+          <span class="ai-tag">AI parengtas atsakymas · 1–3★ visada tik su patvirtinimu</span>
+          <textarea readonly>Jānis, ačiū, kad parašėte — ir atsiprašome dėl nesusipratimo su kaina. Patikrinsime jūsų atvejį ir susisieksime asmeniškai, kad viską išspręstume. — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">Patvirtinti</button>
+            <button class="btn ghost small" data-edit type="button">Redaguoti</button>
+            <span class="status wait" data-status>Laukia jūsų patvirtinimo</span>
+          </div>
+        </div>
+
+        <p class="note-line">🔒 Taisyklė: atsakymai į 1–3 žvaigždučių atsiliepimus niekada neskelbiami automatiškai — tik su savininko patvirtinimu.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="report">
+  <div class="wrap">
+    <h2>Mėnesio ataskaita — lapkritis (pavyzdys)</h2>
+    <p class="sec-sub">Kartą per mėnesį gaunate trumpą santrauką el. paštu. Jokio skydelio atidaryti nereikia.</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="big">14</div>
+        <p>naujų Google atsiliepimų</p>
+        <div class="trend">▲ +6 palyginti su praėjusiu mėnesiu</div>
+      </div>
+      <div class="stat">
+        <div class="big">4,8 <span class="star">★</span></div>
+        <p>vidutinis vertinimas</p>
+        <div class="trend">▲ buvo 4,6</div>
+      </div>
+      <div class="stat">
+        <div class="big js-approved-count" id="approvedCount-lt">13</div>
+        <p>patvirtintų atsakymų</p>
+        <div class="trend">iš 14 atsiliepimų</div>
+      </div>
+      <div class="stat">
+        <div class="big">3</div>
+        <p>privatūs skundai išspręsti be viešo atsiliepimo</p>
+        <div class="trend">prieš jiems tampant viešiems</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Kainos</h2>
+    <p class="sec-sub">Paprasta: vienas fiksuotas mėnesinis mokėjimas, jokių mokesčių už atsiliepimą ar atsakymą.</p>
+    <div class="price-grid">
+      <div class="price-card featured">
+        <h3>Kaip priedas prie no-show paketo</h3>
+        <div class="amount">€49<small> /mėn.</small></div>
+        <p>+ €99 įrengimas. Tiems, kurie jau naudojasi TRILLIAN vizitų priminimais — tas pats SMS kanalas, be papildomos integracijos.</p>
+        <ul>
+          <li>Prašymai atsiliepimo po kiekvieno vizito</li>
+          <li>AI atsakymai su jūsų patvirtinimu</li>
+          <li>Mėnesio ataskaita</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>Atskirai</h3>
+        <div class="amount">€79<small> /mėn.</small></div>
+        <p>+ €99 įrengimas. Jei vizitų priminimų dar nereikia, bet atsiliepimų — taip.</p>
+        <ul>
+          <li>Viskas tas pats</li>
+          <li>Ryšys su jūsų registracijos sistema</li>
+          <li>Mėnesio ataskaita</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note-line" style="margin-top:22px">Palyginimui: užsienio atsiliepimų programinė įranga be atsakymų rašymo kainuoja $75–99 per mėnesį — o atsakymus rašyti reikia patiems.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Smaida zobārstniecība — pavyzdinė klinika šiai demo</span>
+    <span>Paslauga: TRILLIAN · Google Review Rescue · Demo — duomenys yra pavyzdžiai</span>
+  </div>
+</footer>
+
+</div><!-- /lang-lt -->
+
+<div id="lang-zh" hidden>
+
+<div class="demo-banner">⭐ <b>演示</b> — 这是一个演示页面。所有数据、评价和消息均为示例；不会发送或保存任何内容。</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">
+      <span class="mark">🦷</span>
+      <span>Smaida zobārstniecība<small>里加的牙科诊所</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="phone" href="tel:+37120000000">+371 20 000 000</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="star">★</span> TRILLIAN · Google Review Rescue</span>
+    <h1>满意却<span class="accent">保持沉默</span>的患者帮不了您。我们请他们说出来。</h1>
+    <p class="lead">每次就诊后，患者会收到一条简短的短信，询问就诊体验如何。满意的患者会进入 Google 评价链接；不满意的患者只会私下写给您，而不是公开发布。对于每条新评价，我们都会准备回复草稿，由您在手机上批准。</p>
+    <div class="hero-points">
+      <span>就诊后自动发送请求</span>
+      <span>负面反馈保持私密</span>
+      <span>回复由您亲自批准</span>
+      <span>每月通过电子邮件发送报告</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>工作原理</h2>
+    <p class="sec-sub">三个步骤 — 前台无需任何额外工作。</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>就诊后 — 短信</h3>
+        <p>就诊一小时后，患者会收到短信：“就诊体验如何？”只需回复一个表情或数字 — 无需注册，无需应用。</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>智能分流</h3>
+        <p>满意的患者会被带到您的 Google 评价页面。不满意的患者则进入只有您能看到的私密表单。公开渠道不会出现任何负面内容。</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>由您批准回复</h3>
+        <p>对于每条新的 Google 评价，我们都会以您的语气准备回复。您可以在手机上批准或修改 — 未经您批准，不会发布任何内容。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>亲自试一试</h2>
+    <p class="sec-sub">左侧 — 患者在手机上看到的内容。右侧 — 新评价到来时您看到的内容。点击手机上的评分，看看接下来会发生什么。</p>
+    <div class="demo-grid">
+
+      <!-- Phone -->
+      <div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-head">Smaida zobārstniecība<small>短信 · 今天</small></div>
+            <div class="chat js-chat" id="chat-zh">
+              <div class="msg in">您好，Anna！感谢您今天来到 Smaida zobārstniecība 就诊。您在我们这里的体验如何？<span class="time">14:05</span></div>
+              <div class="rate-row js-rate-row" id="rateRow-zh">
+                <button class="rate-btn" data-rate="good" type="button">😊 很好</button>
+                <button class="rate-btn" data-rate="mid" type="button">😐 一般</button>
+                <button class="rate-btn" data-rate="bad" type="button">😞 不好</button>
+              </div>
+
+              <div id="happyPath-zh" class="js-happy hidden">
+                <div class="msg in">很高兴听到这个消息！🙏 您能花半分钟在 Google 上为我们留一条评价吗？这对我们帮助很大。<span class="time">14:06</span></div>
+                <div class="msg in" style="text-align:center">
+                  <button class="g-btn js-google" id="googleBtn-zh" type="button"><span class="g">G</span> 留下 Google 评价 ★★★★★</button>
+                </div>
+              </div>
+
+              <div id="sadPath-zh" class="js-sad hidden">
+                <div class="msg in">感谢您的坦诚 — 很抱歉体验不佳。请告诉我们具体哪里让您不满意。这条消息只会发送给我们，不会公开发布。<span class="time">14:06</span></div>
+                <div class="feedback-box">
+                  <label for="fbText-zh">您给诊所的反馈（私密）</label>
+                  <textarea class="js-fb-text" id="fbText-zh" placeholder="例如：等了很长时间…"></textarea>
+                  <button class="btn small js-fb-send" id="fbSend-zh" type="button" style="margin-top:10px">发送给诊所</button>
+                </div>
+              </div>
+
+              <div id="doneMsg-zh" class="msg in js-done hidden"></div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-reset">
+          <button class="btn ghost small js-reset" id="resetDemo-zh" type="button">↺ 重新开始演示</button>
+        </div>
+      </div>
+
+      <!-- Owner approval -->
+      <div class="panel">
+        <h3>业主视图 — 新评价</h3>
+        <p class="sub">每条回复都已准备好草稿。“批准”会将其发布，“编辑”可让您修改文本。在本演示中，不会发布任何内容。</p>
+
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Mārtiņš K.</b>
+            <span class="stars">★★★★★</span>
+            <span class="when">今天 · Google</span>
+          </div>
+          <p class="text">“医生非常体贴，平静地解释了一切。补牙毫无疼痛，我一定还会再来。”</p>
+          <span class="ai-tag">AI 准备的回复</span>
+          <textarea readonly>谢谢您，Mārtiņš！很高兴您的就诊过程平静且无痛 — 这正是我们努力的工作方式。期待再次见到您！— Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">批准</button>
+            <button class="btn ghost small" data-edit type="button">编辑</button>
+            <span class="status wait" data-status>等待您的批准</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Līga P.</b>
+            <span class="stars">★★★★<span class="off">★</span></span>
+            <span class="when">昨天 · Google</span>
+          </div>
+          <p class="text">“洁牙做得很仔细，工作人员很友好。因等待扣一颗星 — 我的预约晚了 15 分钟。”</p>
+          <span class="ai-tag">AI 准备的回复</span>
+          <textarea readonly>谢谢您的好评，Līga！也为延误向您道歉 — 我们正在努力让预约准时开始。期待再次见到您！— Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">批准</button>
+            <button class="btn ghost small" data-edit type="button">编辑</button>
+            <span class="status wait" data-status>等待您的批准</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Jānis B.</b>
+            <span class="stars">★★<span class="off">★★★</span></span>
+            <span class="when">2 天前 · Google</span>
+          </div>
+          <p class="text">“收银台的价格比电话里说的要高。治疗本身很好，但这样做不对。”</p>
+          <span class="ai-tag">AI 准备的回复 · 1–3★ 始终需要批准</span>
+          <textarea readonly>Jānis，感谢您的留言 — 也为价格上的误会向您道歉。我们会核查您的情况，并亲自与您联系解决一切。— Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">批准</button>
+            <button class="btn ghost small" data-edit type="button">编辑</button>
+            <span class="status wait" data-status>等待您的批准</span>
+          </div>
+        </div>
+
+        <p class="note-line">🔒 规则：对 1–3 星评价的回复绝不会自动发布 — 只能在业主批准后发布。</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="report">
+  <div class="wrap">
+    <h2>月度报告 — 11 月（示例）</h2>
+    <p class="sec-sub">您每月会通过电子邮件收到一份简短摘要。无需打开任何面板。</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="big">14</div>
+        <p>条新的 Google 评价</p>
+        <div class="trend">▲ 比上月 +6</div>
+      </div>
+      <div class="stat">
+        <div class="big">4.8 <span class="star">★</span></div>
+        <p>平均评分</p>
+        <div class="trend">▲ 此前为 4.6</div>
+      </div>
+      <div class="stat">
+        <div class="big js-approved-count" id="approvedCount-zh">13</div>
+        <p>条已批准的回复</p>
+        <div class="trend">共 14 条评价</div>
+      </div>
+      <div class="stat">
+        <div class="big">3</div>
+        <p>起私密投诉在未产生公开评价的情况下解决</p>
+        <div class="trend">在它们公开之前</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>价格</h2>
+    <p class="sec-sub">简单明了：每月固定付款，不按评价或回复收费。</p>
+    <div class="price-grid">
+      <div class="price-card featured">
+        <h3>作为爽约提醒套餐的附加服务</h3>
+        <div class="amount">€49<small> /月</small></div>
+        <p>+ €99 安装费。适用于已在使用 TRILLIAN 预约提醒的用户 — 同一短信渠道，无需额外集成。</p>
+        <ul>
+          <li>每次就诊后请求评价</li>
+          <li>经您批准的 AI 回复</li>
+          <li>月度报告</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>单独购买</h3>
+        <div class="amount">€79<small> /月</small></div>
+        <p>+ €99 安装费。如果您还不需要预约提醒，但需要评价。</p>
+        <ul>
+          <li>以上全部内容</li>
+          <li>与您的预约系统连接</li>
+          <li>月度报告</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note-line" style="margin-top:22px">作为对比：不包含回复撰写的国外评价软件每月收费 $75–99 — 而且回复还得您自己写。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Smaida zobārstniecība — 本演示的示例诊所</span>
+    <span>服务：TRILLIAN · Google Review Rescue · 演示 — 数据均为示例</span>
+  </div>
+</footer>
+
+</div><!-- /lang-zh -->
+
+<div id="lang-hi" hidden>
+
+<div class="demo-banner">⭐ <b>डेमो</b> — यह एक प्रदर्शन पृष्ठ है। सभी डेटा, समीक्षाएँ और संदेश उदाहरण हैं; कुछ भी भेजा या सहेजा नहीं जाता।</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#">
+      <span class="mark">🦷</span>
+      <span>Smaida zobārstniecība<small>रीगा में दंत चिकित्सा</small></span>
+    </a>
+    <span class="spacer"></span>
+    <a class="phone" href="tel:+37120000000">+371 20 000 000</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="star">★</span> TRILLIAN · Google Review Rescue</span>
+    <h1>संतुष्ट मरीज़ जो <span class="accent">चुप रहते हैं</span>, आपकी मदद नहीं करते। हम उनसे बताने के लिए कहते हैं।</h1>
+    <p class="lead">हर विज़िट के बाद मरीज़ को एक छोटा SMS मिलता है जिसमें पूछा जाता है कि विज़िट कैसी रही। संतुष्ट मरीज़ Google समीक्षा लिंक पर पहुँचते हैं, असंतुष्ट केवल आपको लिखते हैं — निजी तौर पर, सार्वजनिक रूप से नहीं। हर नई समीक्षा के लिए हम जवाब का मसौदा तैयार करते हैं, जिसे आप अपने फ़ोन से मंज़ूर करते हैं।</p>
+    <div class="hero-points">
+      <span>विज़िट के बाद स्वचालित अनुरोध</span>
+      <span>नकारात्मक प्रतिक्रिया निजी रहती है</span>
+      <span>जवाब आप खुद मंज़ूर करते हैं</span>
+      <span>ईमेल से मासिक रिपोर्ट</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>यह कैसे काम करता है</h2>
+    <p class="sec-sub">तीन कदम — और आपके रिसेप्शन के लिए कोई अतिरिक्त काम नहीं।</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>विज़िट के बाद — SMS</h3>
+        <p>विज़िट के एक घंटे बाद मरीज़ को SMS मिलता है: “विज़िट कैसी रही?” इमोजी या अंक से एक जवाब — बिना पंजीकरण और ऐप के।</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>स्मार्ट वितरण</h3>
+        <p>संतुष्ट मरीज़ आपके Google समीक्षा पृष्ठ पर पहुँचता है। असंतुष्ट — एक निजी फ़ॉर्म पर, जिसे केवल आप देखते हैं। सार्वजनिक रूप से कुछ भी बुरा नहीं आता।</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>जवाब आप मंज़ूर करते हैं</h3>
+        <p>हर नई Google समीक्षा के लिए हम आपके लहजे में जवाब तैयार करते हैं। आप उसे फ़ोन से मंज़ूर करते हैं या सुधारते हैं — आपकी मंज़ूरी के बिना कुछ भी प्रकाशित नहीं होता।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>खुद आज़माएँ</h2>
+    <p class="sec-sub">बाईं ओर — जो मरीज़ फ़ोन में देखता है। दाईं ओर — जो आप देखते हैं जब नई समीक्षा आती है। फ़ोन में रेटिंग पर क्लिक करें और देखें कि आगे क्या होता है।</p>
+    <div class="demo-grid">
+
+      <!-- Phone -->
+      <div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-head">Smaida zobārstniecība<small>SMS · आज</small></div>
+            <div class="chat js-chat" id="chat-hi">
+              <div class="msg in">नमस्ते, Anna! आज Smaida zobārstniecība में आपकी विज़िट के लिए धन्यवाद। हमारे यहाँ आपकी विज़िट कैसी रही?<span class="time">14:05</span></div>
+              <div class="rate-row js-rate-row" id="rateRow-hi">
+                <button class="rate-btn" data-rate="good" type="button">😊 अच्छा</button>
+                <button class="rate-btn" data-rate="mid" type="button">😐 ठीक-ठाक</button>
+                <button class="rate-btn" data-rate="bad" type="button">😞 बुरा</button>
+              </div>
+
+              <div id="happyPath-hi" class="js-happy hidden">
+                <div class="msg in">यह सुनकर खुशी हुई! 🙏 क्या आप आधा मिनट निकालकर Google पर हमारे लिए समीक्षा छोड़ सकते हैं? इससे हमें बहुत मदद मिलती है।<span class="time">14:06</span></div>
+                <div class="msg in" style="text-align:center">
+                  <button class="g-btn js-google" id="googleBtn-hi" type="button"><span class="g">G</span> Google समीक्षा छोड़ें ★★★★★</button>
+                </div>
+              </div>
+
+              <div id="sadPath-hi" class="js-sad hidden">
+                <div class="msg in">आपकी स्पष्टवादिता के लिए धन्यवाद — खेद है कि अच्छा नहीं रहा। कृपया बताएँ कि ठीक-ठीक क्या पसंद नहीं आया। यह संदेश केवल हमारे पास पहुँचता है, कहीं सार्वजनिक नहीं।<span class="time">14:06</span></div>
+                <div class="feedback-box">
+                  <label for="fbText-hi">क्लीनिक के लिए आपकी प्रतिक्रिया (निजी)</label>
+                  <textarea class="js-fb-text" id="fbText-hi" placeholder="उदाहरण के लिए: लंबे समय तक इंतज़ार करना पड़ा…"></textarea>
+                  <button class="btn small js-fb-send" id="fbSend-hi" type="button" style="margin-top:10px">क्लीनिक को भेजें</button>
+                </div>
+              </div>
+
+              <div id="doneMsg-hi" class="msg in js-done hidden"></div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-reset">
+          <button class="btn ghost small js-reset" id="resetDemo-hi" type="button">↺ डेमो फिर से शुरू करें</button>
+        </div>
+      </div>
+
+      <!-- Owner approval -->
+      <div class="panel">
+        <h3>मालिक का दृश्य — नई समीक्षाएँ</h3>
+        <p class="sub">हर जवाब मसौदे में तैयार है। “मंज़ूर करें” उसे प्रकाशित करेगा, “संपादित करें” से आप पाठ सुधार सकते हैं। इस डेमो में कुछ भी प्रकाशित नहीं होता।</p>
+
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Mārtiņš K.</b>
+            <span class="stars">★★★★★</span>
+            <span class="when">आज · Google</span>
+          </div>
+          <p class="text">“बहुत ही ध्यान देने वाली डॉक्टर, सब कुछ शांति से समझाया। भराई बिना दर्द के, निश्चित रूप से फिर आऊँगा।”</p>
+          <span class="ai-tag">AI द्वारा तैयार जवाब</span>
+          <textarea readonly>धन्यवाद, Mārtiņš! हमें खुशी है कि विज़िट शांत और बिना दर्द के रही — हम ठीक ऐसे ही काम करने की कोशिश करते हैं। हम आपका फिर इंतज़ार करेंगे! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">मंज़ूर करें</button>
+            <button class="btn ghost small" data-edit type="button">संपादित करें</button>
+            <span class="status wait" data-status>आपकी मंज़ूरी का इंतज़ार है</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Līga P.</b>
+            <span class="stars">★★★★<span class="off">★</span></span>
+            <span class="when">कल · Google</span>
+          </div>
+          <p class="text">“सफ़ाई ध्यान से की गई, कर्मचारी मिलनसार थे। इंतज़ार के लिए एक स्टार कम — मेरी अपॉइंटमेंट 15 मिनट देर से शुरू हुई।”</p>
+          <span class="ai-tag">AI द्वारा तैयार जवाब</span>
+          <textarea readonly>अच्छे शब्दों के लिए धन्यवाद, Līga! और देरी के लिए माफ़ी — हम अपॉइंटमेंट समय पर शुरू करने पर काम कर रहे हैं। आपको फिर देखकर खुशी होगी! — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">मंज़ूर करें</button>
+            <button class="btn ghost small" data-edit type="button">संपादित करें</button>
+            <span class="status wait" data-status>आपकी मंज़ूरी का इंतज़ार है</span>
+          </div>
+        </div>
+        <div class="review" data-review>
+          <div class="review-head">
+            <b>Jānis B.</b>
+            <span class="stars">★★<span class="off">★★★</span></span>
+            <span class="when">2 दिन पहले · Google</span>
+          </div>
+          <p class="text">“काउंटर पर कीमत फ़ोन पर बताई गई कीमत से ज़्यादा थी। काम खुद अच्छा है, लेकिन यह ठीक नहीं है।”</p>
+          <span class="ai-tag">AI द्वारा तैयार जवाब · 1–3★ हमेशा केवल मंज़ूरी से</span>
+          <textarea readonly>Jānis, लिखने के लिए धन्यवाद — और कीमत को लेकर गलतफ़हमी के लिए माफ़ी। हम आपके मामले की जाँच करेंगे और सब कुछ सुलझाने के लिए आपसे व्यक्तिगत रूप से संपर्क करेंगे। — Smaida zobārstniecība</textarea>
+          <div class="review-actions">
+            <button class="btn small" data-approve type="button">मंज़ूर करें</button>
+            <button class="btn ghost small" data-edit type="button">संपादित करें</button>
+            <span class="status wait" data-status>आपकी मंज़ूरी का इंतज़ार है</span>
+          </div>
+        </div>
+
+        <p class="note-line">🔒 नियम: 1–3 स्टार समीक्षाओं के जवाब कभी स्वचालित रूप से प्रकाशित नहीं होते — केवल मालिक की मंज़ूरी से।</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="report">
+  <div class="wrap">
+    <h2>मासिक रिपोर्ट — नवंबर (उदाहरण)</h2>
+    <p class="sec-sub">महीने में एक बार आपको ईमेल से छोटा सारांश मिलता है। कोई पैनल खोलने की ज़रूरत नहीं।</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="big">14</div>
+        <p>नई Google समीक्षाएँ</p>
+        <div class="trend">▲ पिछले महीने की तुलना में +6</div>
+      </div>
+      <div class="stat">
+        <div class="big">4.8 <span class="star">★</span></div>
+        <p>औसत रेटिंग</p>
+        <div class="trend">▲ पहले 4.6 थी</div>
+      </div>
+      <div class="stat">
+        <div class="big js-approved-count" id="approvedCount-hi">13</div>
+        <p>मंज़ूर किए गए जवाब</p>
+        <div class="trend">14 समीक्षाओं में से</div>
+      </div>
+      <div class="stat">
+        <div class="big">3</div>
+        <p>निजी शिकायतें बिना सार्वजनिक समीक्षा के सुलझाई गईं</p>
+        <div class="trend">सार्वजनिक होने से पहले</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>कीमतें</h2>
+    <p class="sec-sub">सरल: महीने में एक निश्चित भुगतान, समीक्षा या जवाब के लिए कोई शुल्क नहीं।</p>
+    <div class="price-grid">
+      <div class="price-card featured">
+        <h3>नो-शो पैकेज के अतिरिक्त के रूप में</h3>
+        <div class="amount">€49<small> /माह</small></div>
+        <p>+ €99 सेटअप। उनके लिए जो पहले से TRILLIAN अपॉइंटमेंट रिमाइंडर इस्तेमाल करते हैं — वही SMS चैनल, बिना अतिरिक्त इंटीग्रेशन के।</p>
+        <ul>
+          <li>हर विज़िट के बाद समीक्षा अनुरोध</li>
+          <li>आपकी मंज़ूरी के साथ AI जवाब</li>
+          <li>मासिक रिपोर्ट</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>अलग से</h3>
+        <div class="amount">€79<small> /माह</small></div>
+        <p>+ €99 सेटअप। यदि अपॉइंटमेंट रिमाइंडर अभी ज़रूरी नहीं हैं, लेकिन समीक्षाएँ हैं।</p>
+        <ul>
+          <li>वही सब कुछ</li>
+          <li>आपके अपॉइंटमेंट सिस्टम से कनेक्शन</li>
+          <li>मासिक रिपोर्ट</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note-line" style="margin-top:22px">तुलना के लिए: जवाब लिखे बिना विदेशी समीक्षा सॉफ़्टवेयर की कीमत महीने में $75–99 है — और जवाब खुद लिखने पड़ते हैं।</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Smaida zobārstniecība — इस डेमो के लिए उदाहरण क्लीनिक</span>
+    <span>सेवा: TRILLIAN · Google Review Rescue · डेमो — डेटा उदाहरण हैं</span>
+  </div>
+</footer>
+
+</div><!-- /lang-hi -->
+
 <script>
 (function(){
-  var rateRow = document.getElementById('rateRow');
-  var happy = document.getElementById('happyPath');
-  var sad = document.getElementById('sadPath');
-  var done = document.getElementById('doneMsg');
-  var buttons = rateRow.querySelectorAll('.rate-btn');
-
-  function pick(btn){
-    buttons.forEach(function(b){ b.classList.toggle('picked', b === btn); });
-    happy.classList.add('hidden');
-    sad.classList.add('hidden');
-    done.classList.add('hidden');
-    var r = btn.getAttribute('data-rate');
-    if(r === 'good'){ happy.classList.remove('hidden'); }
-    else { sad.classList.remove('hidden'); }
+  var STRINGS = {
+  "lv": {
+    "googleDone": "Paldies! 🙏 (Demo — īstajā versijā šeit atvērtos jūsu Google atsauksmju lapa.)",
+    "fbDone": "Paldies! Jūsu ziņa ir nodota klīnikai — privāti. Klīnika ar jums sazināsies personīgi. (Demo — nekas netika nosūtīts.)",
+    "editing": "Rediģējat melnrakstu…",
+    "approved": "✓ Apstiprināts (demo — nekas netika publicēts)"
+  },
+  "en": {
+    "googleDone": "Thank you! 🙏 (Demo — in the real version, your Google reviews page would open here.)",
+    "fbDone": "Thank you! Your message has been passed to the clinic — privately. The clinic will contact you personally. (Demo — nothing was sent.)",
+    "editing": "Editing the draft…",
+    "approved": "✓ Approved (demo — nothing was published)"
+  },
+  "de": {
+    "googleDone": "Vielen Dank! 🙏 (Demo — in der echten Version würde sich hier Ihre Google-Bewertungsseite öffnen.)",
+    "fbDone": "Vielen Dank! Ihre Nachricht wurde an die Klinik übermittelt — privat. Die Klinik meldet sich persönlich bei Ihnen. (Demo — nichts wurde gesendet.)",
+    "editing": "Entwurf wird bearbeitet…",
+    "approved": "✓ Freigegeben (Demo — nichts wurde veröffentlicht)"
+  },
+  "es": {
+    "googleDone": "¡Gracias! 🙏 (Demo: en la versión real, aquí se abriría su página de reseñas de Google.)",
+    "fbDone": "¡Gracias! Su mensaje se ha entregado a la clínica, en privado. La clínica le contactará personalmente. (Demo: no se envió nada.)",
+    "editing": "Editando el borrador…",
+    "approved": "✓ Aprobado (demo: no se publicó nada)"
+  },
+  "fr": {
+    "googleDone": "Merci ! 🙏 (Démo — dans la vraie version, votre page d’avis Google s’ouvrirait ici.)",
+    "fbDone": "Merci ! Votre message a été transmis à la clinique — en privé. La clinique vous contactera personnellement. (Démo — rien n’a été envoyé.)",
+    "editing": "Modification du brouillon…",
+    "approved": "✓ Approuvé (démo — rien n’a été publié)"
+  },
+  "pl": {
+    "googleDone": "Dziękujemy! 🙏 (Demo — w prawdziwej wersji otworzyłaby się tu Twoja strona opinii Google.)",
+    "fbDone": "Dziękujemy! Twoja wiadomość została przekazana klinice — prywatnie. Klinika skontaktuje się z Tobą osobiście. (Demo — nic nie wysłano.)",
+    "editing": "Edytujesz projekt…",
+    "approved": "✓ Zatwierdzono (demo — nic nie opublikowano)"
+  },
+  "tr": {
+    "googleDone": "Teşekkürler! 🙏 (Demo — gerçek sürümde burada Google yorum sayfanız açılırdı.)",
+    "fbDone": "Teşekkürler! Mesajınız kliniğe iletildi — özel olarak. Klinik sizinle kişisel olarak iletişime geçecek. (Demo — hiçbir şey gönderilmedi.)",
+    "editing": "Taslağı düzenliyorsunuz…",
+    "approved": "✓ Onaylandı (demo — hiçbir şey yayınlanmadı)"
+  },
+  "et": {
+    "googleDone": "Täname! 🙏 (Demo — päris versioonis avaneks siin teie Google’i arvustuste leht.)",
+    "fbDone": "Täname! Teie sõnum on kliinikule edastatud — privaatselt. Kliinik võtab teiega isiklikult ühendust. (Demo — midagi ei saadetud.)",
+    "editing": "Muudate mustandit…",
+    "approved": "✓ Kinnitatud (demo — midagi ei avaldatud)"
+  },
+  "lt": {
+    "googleDone": "Ačiū! 🙏 (Demo — tikrojoje versijoje čia atsidarytų jūsų Google atsiliepimų puslapis.)",
+    "fbDone": "Ačiū! Jūsų žinutė perduota klinikai — privačiai. Klinika su jumis susisieks asmeniškai. (Demo — niekas nebuvo išsiųsta.)",
+    "editing": "Redaguojate juodraštį…",
+    "approved": "✓ Patvirtinta (demo — niekas nepaskelbta)"
+  },
+  "zh": {
+    "googleDone": "谢谢您！🙏（演示 — 在正式版本中，这里会打开您的 Google 评价页面。）",
+    "fbDone": "谢谢您！您的消息已私下转交给诊所。诊所会亲自与您联系。（演示 — 未发送任何内容。）",
+    "editing": "正在编辑草稿…",
+    "approved": "✓ 已批准（演示 — 未发布任何内容）"
+  },
+  "hi": {
+    "googleDone": "धन्यवाद! 🙏 (डेमो — असली संस्करण में यहाँ आपका Google समीक्षा पृष्ठ खुलता।)",
+    "fbDone": "धन्यवाद! आपका संदेश क्लीनिक को पहुँचा दिया गया है — निजी तौर पर। क्लीनिक आपसे व्यक्तिगत रूप से संपर्क करेगा। (डेमो — कुछ भी नहीं भेजा गया।)",
+    "editing": "मसौदा संपादित कर रहे हैं…",
+    "approved": "✓ मंज़ूर किया गया (डेमो — कुछ भी प्रकाशित नहीं हुआ)"
   }
-  buttons.forEach(function(b){ b.addEventListener('click', function(){ pick(b); }); });
+};
+  Object.keys(STRINGS).forEach(function(code){
+    var root = document.getElementById('lang-' + code);
+    if(!root){ return; }
+    var t = STRINGS[code];
+    var happy = root.querySelector('.js-happy');
+    var sad = root.querySelector('.js-sad');
+    var done = root.querySelector('.js-done');
+    var buttons = root.querySelectorAll('.js-rate-row .rate-btn');
 
-  document.getElementById('googleBtn').addEventListener('click', function(){
-    done.textContent = 'Paldies! 🙏 (Demo — īstajā versijā šeit atvērtos jūsu Google atsauksmju lapa.)';
-    done.classList.remove('hidden');
-    done.scrollIntoView({behavior:'smooth', block:'nearest'});
-  });
+    function pick(btn){
+      buttons.forEach(function(b){ b.classList.toggle('picked', b === btn); });
+      happy.classList.add('hidden');
+      sad.classList.add('hidden');
+      done.classList.add('hidden');
+      var r = btn.getAttribute('data-rate');
+      if(r === 'good'){ happy.classList.remove('hidden'); }
+      else { sad.classList.remove('hidden'); }
+    }
+    buttons.forEach(function(b){ b.addEventListener('click', function(){ pick(b); }); });
 
-  document.getElementById('fbSend').addEventListener('click', function(){
-    done.textContent = 'Paldies! Jūsu ziņa ir nodota klīnikai — privāti. Klīnika ar jums sazināsies personīgi. (Demo — nekas netika nosūtīts.)';
-    done.classList.remove('hidden');
-    done.scrollIntoView({behavior:'smooth', block:'nearest'});
-  });
-
-  document.getElementById('resetDemo').addEventListener('click', function(){
-    buttons.forEach(function(b){ b.classList.remove('picked'); });
-    happy.classList.add('hidden');
-    sad.classList.add('hidden');
-    done.classList.add('hidden');
-    document.getElementById('fbText').value = '';
-  });
-
-  // Owner approval demo
-  var approvedCount = document.getElementById('approvedCount');
-  document.querySelectorAll('[data-review]').forEach(function(card){
-    var ta = card.querySelector('textarea');
-    var status = card.querySelector('[data-status]');
-    card.querySelector('[data-edit]').addEventListener('click', function(){
-      ta.removeAttribute('readonly');
-      ta.focus();
-      status.textContent = 'Rediģējat melnrakstu…';
-      status.className = 'status wait';
+    root.querySelector('.js-google').addEventListener('click', function(){
+      done.textContent = t.googleDone;
+      done.classList.remove('hidden');
+      done.scrollIntoView({behavior:'smooth', block:'nearest'});
     });
-    card.querySelector('[data-approve]').addEventListener('click', function(){
-      ta.setAttribute('readonly','');
-      status.textContent = '✓ Apstiprināts (demo — nekas netika publicēts)';
-      status.className = 'status ok';
-      if(approvedCount){
-        var n = parseInt(approvedCount.textContent, 10);
-        if(!isNaN(n) && n < 14){ approvedCount.textContent = n + 1; }
-      }
+
+    root.querySelector('.js-fb-send').addEventListener('click', function(){
+      done.textContent = t.fbDone;
+      done.classList.remove('hidden');
+      done.scrollIntoView({behavior:'smooth', block:'nearest'});
+    });
+
+    root.querySelector('.js-reset').addEventListener('click', function(){
+      buttons.forEach(function(b){ b.classList.remove('picked'); });
+      happy.classList.add('hidden');
+      sad.classList.add('hidden');
+      done.classList.add('hidden');
+      root.querySelector('.js-fb-text').value = '';
+    });
+
+    // Owner approval demo (scoped to this language container)
+    var approvedCount = root.querySelector('.js-approved-count');
+    root.querySelectorAll('[data-review]').forEach(function(card){
+      var ta = card.querySelector('textarea');
+      var status = card.querySelector('[data-status]');
+      card.querySelector('[data-edit]').addEventListener('click', function(){
+        ta.removeAttribute('readonly');
+        ta.focus();
+        status.textContent = t.editing;
+        status.className = 'status wait';
+      });
+      card.querySelector('[data-approve]').addEventListener('click', function(){
+        ta.setAttribute('readonly','');
+        status.textContent = t.approved;
+        status.className = 'status ok';
+        if(approvedCount){
+          var n = parseInt(approvedCount.textContent, 10);
+          if(!isNaN(n) && n < 14){ approvedCount.textContent = n + 1; }
+        }
+      });
     });
   });
+})();
+</script>
+
+<script>
+(function () {
+  var titles = {
+  "lv": "Smaida zobārstniecība — Google Review Rescue demonstrācija · TRILLIAN",
+  "en": "Smaida zobārstniecība — Google Review Rescue demo · TRILLIAN",
+  "de": "Smaida zobārstniecība — Google Review Rescue Demo · TRILLIAN",
+  "es": "Smaida zobārstniecība — demostración de Google Review Rescue · TRILLIAN",
+  "fr": "Smaida zobārstniecība — démonstration Google Review Rescue · TRILLIAN",
+  "pl": "Smaida zobārstniecība — demonstracja Google Review Rescue · TRILLIAN",
+  "tr": "Smaida zobārstniecība — Google Review Rescue demosu · TRILLIAN",
+  "et": "Smaida zobārstniecība — Google Review Rescue demo · TRILLIAN",
+  "lt": "Smaida zobārstniecība — Google Review Rescue demonstracija · TRILLIAN",
+  "zh": "Smaida zobārstniecība — Google Review Rescue 演示 · TRILLIAN",
+  "hi": "Smaida zobārstniecība — Google Review Rescue डेमो · TRILLIAN"
+};
+  var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
+  var prefix = nav.split('-')[0];
+  var lang = Object.prototype.hasOwnProperty.call(titles, prefix) ? prefix : 'en';
+  Object.keys(titles).forEach(function (code) {
+    var el = document.getElementById('lang-' + code);
+    if (el) el.hidden = code !== lang;
+  });
+  document.documentElement.lang = lang;
+  document.title = titles[lang];
 })();
 </script>
 </body>

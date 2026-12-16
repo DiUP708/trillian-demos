@@ -123,6 +123,7 @@
   .btn-small{padding:9px 14px;font-size:13.5px;border-radius:10px;width:auto}
   .cost-note{font-size:12.5px;color:var(--ink-soft);text-align:center;margin-top:9px}
   .hidden{display:none !important}
+  [hidden]{display:none !important}
   /* ---------- Dashboard ---------- */
   .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
   @media(min-width:520px){.stats{grid-template-columns:repeat(4,1fr)}}
@@ -259,6 +260,7 @@
 </head>
 <body>
 
+<div id="lang-lv" lang="lv">
 <header>
   <div class="brand">
     <div class="logo">T</div>
@@ -269,7 +271,7 @@
   </div>
 </header>
 
-<div class="steps" id="steps">
+<div class="steps js-steps">
   <div class="step active" data-step="1"><span class="n">1</span>Pieraksti</div>
   <div class="step" data-step="2"><span class="n">2</span>Atgādinājumi</div>
   <div class="step" data-step="3"><span class="n">3</span>Atbildes</div>
@@ -278,98 +280,93 @@
 </div>
 
 <main>
-  <section class="guide" id="guide">
+  <section class="guide">
     <div class="g-top">
-      <span class="g-count" id="gCount">Solis 1 no 5</span>
+      <span class="g-count js-g-count"></span>
       <span class="g-title">Izmēģiniet paši — tas aizņems 2 minūtes</span>
     </div>
-    <div class="g-progress" id="gProgress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-    <p id="gText"></p>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
   </section>
   <div class="grid">
     <div class="left-col">
 
-      <!-- STEP 1: appointment list -->
-      <section class="card" id="card-list">
+      <section class="card">
         <h2>1. Rītdienas pieraksti</h2>
         <p class="sub">Šādi izskatās jūsu klīnikas rītdiena. Pierakstus var labot — ierakstiet savus īstos piemērus.</p>
         <div class="clinic-fields">
           <div>
-            <label class="f-label" for="clinicName">Klīnikas nosaukums (redzams īsziņā)</label>
-            <input type="text" id="clinicName" value="Smaida zobārstniecība">
+            <label class="f-label" for="clinicName-lv">Klīnikas nosaukums (redzams īsziņā)</label>
+            <input type="text" id="clinicName-lv" class="js-clinic-name" value="Smaida zobārstniecība">
           </div>
           <div>
-            <label class="f-label" for="clinicPhone">Klīnikas tālrunis (pārzvanīšanai)</label>
-            <input type="tel" id="clinicPhone" value="+371 67 123 456">
+            <label class="f-label" for="clinicPhone-lv">Klīnikas tālrunis (pārzvanīšanai)</label>
+            <input type="tel" id="clinicPhone-lv" class="js-clinic-phone" value="+371 67 123 456">
           </div>
         </div>
         <div class="appt-head"><span>Laiks</span><span>Pacients</span><span>Procedūra</span><span>Statuss</span><span></span></div>
-        <div id="apptList"></div>
+        <div class="js-appt-list"></div>
         <div style="margin-top:12px">
-          <button class="btn btn-ghost btn-small" id="addApptBtn" type="button">+ Pievienot pierakstu</button>
+          <button class="btn btn-ghost btn-small js-add-appt" type="button">+ Pievienot pierakstu</button>
         </div>
       </section>
 
-      <!-- STEP 2: send -->
-      <section class="card" id="card-send">
+      <section class="card">
         <h2>2. Atgādinājumu izsūtīšana</h2>
         <p class="sub">Dienu pirms vizītes katrs pacients saņem īsziņu ar lūgumu apstiprināt vizīti.</p>
-        <button class="btn btn-primary" id="sendBtn" type="button">Nosūtīt atgādinājumus</button>
+        <button class="btn btn-primary js-send-btn" type="button">Nosūtīt atgādinājumus</button>
         <p class="cost-note">Katram pacientam: 1 īsziņa · atbilde pienāk uz to pašu numuru</p>
       </section>
 
-      <!-- Dashboard -->
-      <section class="card hidden" id="card-dash">
+      <section class="card hidden js-card-dash">
         <h2>Klīnikas pārskats — rīt</h2>
         <p class="sub">Statuss mainās reāllaikā, tiklīdz pacienti atbild.</p>
         <div class="stats">
-          <div class="stat"><div class="num" id="stSent">0</div><div class="lbl">Nosūtīti atgādinājumi</div></div>
-          <div class="stat good"><div class="num" id="stOk">0</div><div class="lbl">Apstiprinātas vizītes</div></div>
-          <div class="stat hl"><div class="num" id="stFree">0</div><div class="lbl">Atbrīvoti laiki</div></div>
-          <div class="stat good"><div class="num" id="stRefill">0</div><div class="lbl">Aizpildīti no gaidīšanas saraksta</div></div>
+          <div class="stat"><div class="num js-st-sent">0</div><div class="lbl">Nosūtīti atgādinājumi</div></div>
+          <div class="stat good"><div class="num js-st-ok">0</div><div class="lbl">Apstiprinātas vizītes</div></div>
+          <div class="stat hl"><div class="num js-st-free">0</div><div class="lbl">Atbrīvoti laiki</div></div>
+          <div class="stat good"><div class="num js-st-refill">0</div><div class="lbl">Aizpildīti no gaidīšanas saraksta</div></div>
         </div>
       </section>
 
-      <!-- STEP 4: waitlist -->
-      <section class="card hidden" id="card-wait">
+      <section class="card hidden js-card-wait">
         <h2>4. Gaidīšanas saraksts</h2>
         <p class="sub">Atbrīvoto laiku uzreiz piedāvājam nākamajam pacientam, kurš gaida rindā.</p>
-        <div id="waitList"></div>
+        <div class="js-wait-list"></div>
       </section>
 
-      <!-- STEP 5: result -->
-      <section class="result hidden" id="resultBanner">
-        <div class="big" id="resultText">1 atbrīvots laiks → aizpildīts no gaidīšanas saraksta</div>
-        <div class="money"><span id="moneySaved">€0</span> <small>saglabāti</small></div>
-        <div id="moneyDetail">0 vizītes × €70 (vidējā vizītes vērtība)</div>
-        <div class="fine" id="moneyMonth"></div>
+      <section class="result hidden js-result-banner">
+        <div class="big js-result-text">1 atbrīvots laiks → aizpildīts no gaidīšanas saraksta</div>
+        <div class="money"><span class="js-money-saved">€0</span> <small>saglabāti</small></div>
+        <div class="js-money-detail">0 vizītes × €70 (vidējā vizītes vērtība)</div>
+        <div class="fine js-money-month"></div>
         <div class="fine">Piemēra aprēķins — ar jūsu klīnikas skaitļiem to pārrēķinām pilota mēnesī.</div>
       </section>
 
-      <button class="btn btn-ghost hidden" id="resetBtn" type="button">↺ Sākt demonstrāciju no jauna</button>
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Sākt demonstrāciju no jauna</button>
 
     </div>
 
     <div class="phone-col">
       <div class="phone-wrap">
-        <div class="thread-tabs" id="threadTabs"></div>
+        <div class="thread-tabs js-thread-tabs"></div>
         <div class="phone">
           <div class="screen">
             <div class="notch"><i></i></div>
             <div class="phone-head">
-              <b id="phoneTitle">Īsziņas</b>
-              <span id="phoneSub">Pacienta telefons</span>
+              <b class="js-phone-title">Īsziņas</b>
+              <span class="js-phone-sub">Pacienta telefons</span>
             </div>
-            <div class="thread" id="thread">
+            <div class="thread js-thread">
               <div class="msg sys">Izvēlieties pacientu augšā, lai redzētu viņa īsziņu sarunu.</div>
             </div>
           </div>
         </div>
-        <div class="reply-bar hidden" id="replyBar">
-          <div class="q" id="replyQ">Atbildēt kā pacientam:</div>
+        <div class="reply-bar hidden js-reply-bar">
+          <div class="q js-reply-q">Atbildēt kā pacientam:</div>
           <div class="reply-btns">
-            <button class="btn-yes" id="replyYes" type="button">JĀ</button>
-            <button class="btn-no" id="replyNo" type="button">NĒ</button>
+            <button class="btn-yes js-reply-yes" type="button">JĀ</button>
+            <button class="btn-no js-reply-no" type="button">NĒ</button>
           </div>
         </div>
       </div>
@@ -380,373 +377,2358 @@
 <footer>
   <b>TRILLIAN</b> · Demonstrācija — īsziņas netiek sūtītas īstenībā, šī ir pakalpojuma simulācija.
 </footer>
+</div><!-- /lang-lv -->
+
+<div id="lang-en" lang="en" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>SMS reminders that cut patient no-shows</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Appointments</div>
+  <div class="step" data-step="2"><span class="n">2</span>Reminders</div>
+  <div class="step" data-step="3"><span class="n">3</span>Replies</div>
+  <div class="step" data-step="4"><span class="n">4</span>Waitlist</div>
+  <div class="step" data-step="5"><span class="n">5</span>Result</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Try it yourself — it takes 2 minutes</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+  </section>
+  <div class="grid">
+    <div class="left-col">
+
+      <section class="card">
+        <h2>1. Tomorrow's appointments</h2>
+        <p class="sub">This is what tomorrow looks like at your clinic. You can edit the appointments — type in your own real examples.</p>
+        <div class="clinic-fields">
+          <div>
+            <label class="f-label" for="clinicName-en">Clinic name (shown in the text message)</label>
+            <input type="text" id="clinicName-en" class="js-clinic-name" value="Smile Dental Clinic">
+          </div>
+          <div>
+            <label class="f-label" for="clinicPhone-en">Clinic phone (for callbacks)</label>
+            <input type="tel" id="clinicPhone-en" class="js-clinic-phone" value="+371 67 123 456">
+          </div>
+        </div>
+        <div class="appt-head"><span>Time</span><span>Patient</span><span>Procedure</span><span>Status</span><span></span></div>
+        <div class="js-appt-list"></div>
+        <div style="margin-top:12px">
+          <button class="btn btn-ghost btn-small js-add-appt" type="button">+ Add appointment</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Sending the reminders</h2>
+        <p class="sub">The day before the visit, every patient gets a text message asking them to confirm.</p>
+        <button class="btn btn-primary js-send-btn" type="button">Send reminders</button>
+        <p class="cost-note">Per patient: 1 text message · the reply comes back to the same number</p>
+      </section>
+
+      <section class="card hidden js-card-dash">
+        <h2>Clinic overview — tomorrow</h2>
+        <p class="sub">Statuses update in real time as patients reply.</p>
+        <div class="stats">
+          <div class="stat"><div class="num js-st-sent">0</div><div class="lbl">Reminders sent</div></div>
+          <div class="stat good"><div class="num js-st-ok">0</div><div class="lbl">Visits confirmed</div></div>
+          <div class="stat hl"><div class="num js-st-free">0</div><div class="lbl">Slots freed up</div></div>
+          <div class="stat good"><div class="num js-st-refill">0</div><div class="lbl">Filled from the waitlist</div></div>
+        </div>
+      </section>
+
+      <section class="card hidden js-card-wait">
+        <h2>4. Waitlist</h2>
+        <p class="sub">A freed-up slot is offered right away to the next patient waiting in line.</p>
+        <div class="js-wait-list"></div>
+      </section>
+
+      <section class="result hidden js-result-banner">
+        <div class="big js-result-text">1 freed slot → filled from the waitlist</div>
+        <div class="money"><span class="js-money-saved">€0</span> <small>saved</small></div>
+        <div class="js-money-detail">0 visits × €70 (average visit value)</div>
+        <div class="fine js-money-month"></div>
+        <div class="fine">Example calculation — during the pilot month we recalculate it with your clinic's real numbers.</div>
+      </section>
+
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Restart the demo</button>
+
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-wrap">
+        <div class="thread-tabs js-thread-tabs"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title">Messages</b>
+              <span class="js-phone-sub">Patient's phone</span>
+            </div>
+            <div class="thread js-thread">
+              <div class="msg sys">Pick a patient above to see their text conversation.</div>
+            </div>
+          </div>
+        </div>
+        <div class="reply-bar hidden js-reply-bar">
+          <div class="q js-reply-q">Reply as the patient:</div>
+          <div class="reply-btns">
+            <button class="btn-yes js-reply-yes" type="button">YES</button>
+            <button class="btn-no js-reply-no" type="button">NO</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demo — no real text messages are sent; this is a simulation of the service.
+</footer>
+</div><!-- /lang-en -->
+
+<div id="lang-de" lang="de" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>SMS-Erinnerungen, die Terminausfälle reduzieren</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Termine</div>
+  <div class="step" data-step="2"><span class="n">2</span>Erinnerungen</div>
+  <div class="step" data-step="3"><span class="n">3</span>Antworten</div>
+  <div class="step" data-step="4"><span class="n">4</span>Warteliste</div>
+  <div class="step" data-step="5"><span class="n">5</span>Ergebnis</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Probieren Sie es selbst aus — es dauert 2 Minuten</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+  </section>
+  <div class="grid">
+    <div class="left-col">
+
+      <section class="card">
+        <h2>1. Termine für morgen</h2>
+        <p class="sub">So sieht der morgige Tag in Ihrer Praxis aus. Die Termine lassen sich ändern — tragen Sie Ihre eigenen echten Beispiele ein.</p>
+        <div class="clinic-fields">
+          <div>
+            <label class="f-label" for="clinicName-de">Name der Praxis (wird in der SMS angezeigt)</label>
+            <input type="text" id="clinicName-de" class="js-clinic-name" value="Zahnarztpraxis Lächeln">
+          </div>
+          <div>
+            <label class="f-label" for="clinicPhone-de">Telefon der Praxis (für Rückrufe)</label>
+            <input type="tel" id="clinicPhone-de" class="js-clinic-phone" value="+371 67 123 456">
+          </div>
+        </div>
+        <div class="appt-head"><span>Uhrzeit</span><span>Patient</span><span>Behandlung</span><span>Status</span><span></span></div>
+        <div class="js-appt-list"></div>
+        <div style="margin-top:12px">
+          <button class="btn btn-ghost btn-small js-add-appt" type="button">+ Termin hinzufügen</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Erinnerungen versenden</h2>
+        <p class="sub">Am Tag vor dem Termin erhält jeder Patient eine SMS mit der Bitte um Bestätigung.</p>
+        <button class="btn btn-primary js-send-btn" type="button">Erinnerungen senden</button>
+        <p class="cost-note">Pro Patient: 1 SMS · die Antwort kommt an dieselbe Nummer zurück</p>
+      </section>
+
+      <section class="card hidden js-card-dash">
+        <h2>Praxisübersicht — morgen</h2>
+        <p class="sub">Der Status ändert sich in Echtzeit, sobald Patienten antworten.</p>
+        <div class="stats">
+          <div class="stat"><div class="num js-st-sent">0</div><div class="lbl">Gesendete Erinnerungen</div></div>
+          <div class="stat good"><div class="num js-st-ok">0</div><div class="lbl">Bestätigte Termine</div></div>
+          <div class="stat hl"><div class="num js-st-free">0</div><div class="lbl">Frei gewordene Zeiten</div></div>
+          <div class="stat good"><div class="num js-st-refill">0</div><div class="lbl">Von der Warteliste gefüllt</div></div>
+        </div>
+      </section>
+
+      <section class="card hidden js-card-wait">
+        <h2>4. Warteliste</h2>
+        <p class="sub">Eine frei gewordene Zeit wird sofort dem nächsten Patienten auf der Warteliste angeboten.</p>
+        <div class="js-wait-list"></div>
+      </section>
+
+      <section class="result hidden js-result-banner">
+        <div class="big js-result-text">1 frei gewordene Zeit → von der Warteliste gefüllt</div>
+        <div class="money"><span class="js-money-saved">€0</span> <small>gespart</small></div>
+        <div class="js-money-detail">0 Termine × 70 € (durchschnittlicher Terminwert)</div>
+        <div class="fine js-money-month"></div>
+        <div class="fine">Beispielrechnung — im Pilotmonat rechnen wir sie mit den echten Zahlen Ihrer Praxis neu.</div>
+      </section>
+
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Demo neu starten</button>
+
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-wrap">
+        <div class="thread-tabs js-thread-tabs"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title">Nachrichten</b>
+              <span class="js-phone-sub">Handy des Patienten</span>
+            </div>
+            <div class="thread js-thread">
+              <div class="msg sys">Wählen Sie oben einen Patienten, um seinen SMS-Verlauf zu sehen.</div>
+            </div>
+          </div>
+        </div>
+        <div class="reply-bar hidden js-reply-bar">
+          <div class="q js-reply-q">Als Patient antworten:</div>
+          <div class="reply-btns">
+            <button class="btn-yes js-reply-yes" type="button">JA</button>
+            <button class="btn-no js-reply-no" type="button">NEIN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demo — es werden keine echten SMS gesendet; dies ist eine Simulation des Services.
+</footer>
+</div><!-- /lang-de -->
+
+<div id="lang-es" lang="es" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>Recordatorios por SMS que reducen las ausencias de pacientes</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Citas</div>
+  <div class="step" data-step="2"><span class="n">2</span>Recordatorios</div>
+  <div class="step" data-step="3"><span class="n">3</span>Respuestas</div>
+  <div class="step" data-step="4"><span class="n">4</span>Lista de espera</div>
+  <div class="step" data-step="5"><span class="n">5</span>Resultado</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Pruébelo usted mismo — lleva 2 minutos</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+  </section>
+  <div class="grid">
+    <div class="left-col">
+
+      <section class="card">
+        <h2>1. Citas de mañana</h2>
+        <p class="sub">Así se ve el día de mañana en su clínica. Puede editar las citas: escriba sus propios ejemplos reales.</p>
+        <div class="clinic-fields">
+          <div>
+            <label class="f-label" for="clinicName-es">Nombre de la clínica (se ve en el SMS)</label>
+            <input type="text" id="clinicName-es" class="js-clinic-name" value="Clínica Dental Sonrisa">
+          </div>
+          <div>
+            <label class="f-label" for="clinicPhone-es">Teléfono de la clínica (para devolver la llamada)</label>
+            <input type="tel" id="clinicPhone-es" class="js-clinic-phone" value="+371 67 123 456">
+          </div>
+        </div>
+        <div class="appt-head"><span>Hora</span><span>Paciente</span><span>Tratamiento</span><span>Estado</span><span></span></div>
+        <div class="js-appt-list"></div>
+        <div style="margin-top:12px">
+          <button class="btn btn-ghost btn-small js-add-appt" type="button">+ Añadir cita</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Envío de recordatorios</h2>
+        <p class="sub">El día anterior a la visita, cada paciente recibe un SMS pidiéndole que confirme.</p>
+        <button class="btn btn-primary js-send-btn" type="button">Enviar recordatorios</button>
+        <p class="cost-note">Por paciente: 1 SMS · la respuesta llega al mismo número</p>
+      </section>
+
+      <section class="card hidden js-card-dash">
+        <h2>Resumen de la clínica — mañana</h2>
+        <p class="sub">El estado se actualiza en tiempo real en cuanto responden los pacientes.</p>
+        <div class="stats">
+          <div class="stat"><div class="num js-st-sent">0</div><div class="lbl">Recordatorios enviados</div></div>
+          <div class="stat good"><div class="num js-st-ok">0</div><div class="lbl">Visitas confirmadas</div></div>
+          <div class="stat hl"><div class="num js-st-free">0</div><div class="lbl">Huecos liberados</div></div>
+          <div class="stat good"><div class="num js-st-refill">0</div><div class="lbl">Cubiertos desde la lista de espera</div></div>
+        </div>
+      </section>
+
+      <section class="card hidden js-card-wait">
+        <h2>4. Lista de espera</h2>
+        <p class="sub">El hueco liberado se ofrece de inmediato al siguiente paciente en espera.</p>
+        <div class="js-wait-list"></div>
+      </section>
+
+      <section class="result hidden js-result-banner">
+        <div class="big js-result-text">1 hueco liberado → cubierto desde la lista de espera</div>
+        <div class="money"><span class="js-money-saved">€0</span> <small>ahorrados</small></div>
+        <div class="js-money-detail">0 visitas × 70 € (valor medio de una visita)</div>
+        <div class="fine js-money-month"></div>
+        <div class="fine">Cálculo de ejemplo: durante el mes piloto lo recalculamos con las cifras reales de su clínica.</div>
+      </section>
+
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Reiniciar la demostración</button>
+
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-wrap">
+        <div class="thread-tabs js-thread-tabs"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title">Mensajes</b>
+              <span class="js-phone-sub">Teléfono del paciente</span>
+            </div>
+            <div class="thread js-thread">
+              <div class="msg sys">Elija un paciente arriba para ver su conversación por SMS.</div>
+            </div>
+          </div>
+        </div>
+        <div class="reply-bar hidden js-reply-bar">
+          <div class="q js-reply-q">Responder como el paciente:</div>
+          <div class="reply-btns">
+            <button class="btn-yes js-reply-yes" type="button">SÍ</button>
+            <button class="btn-no js-reply-no" type="button">NO</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demostración: no se envía ningún SMS real; es una simulación del servicio.
+</footer>
+</div><!-- /lang-es -->
+
+<div id="lang-fr" lang="fr" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>Des rappels par SMS qui réduisent les rendez-vous manqués</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Rendez-vous</div>
+  <div class="step" data-step="2"><span class="n">2</span>Rappels</div>
+  <div class="step" data-step="3"><span class="n">3</span>Réponses</div>
+  <div class="step" data-step="4"><span class="n">4</span>Liste d’attente</div>
+  <div class="step" data-step="5"><span class="n">5</span>Résultat</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Essayez vous-même — cela prend 2 minutes</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+  </section>
+  <div class="grid">
+    <div class="left-col">
+
+      <section class="card">
+        <h2>1. Les rendez-vous de demain</h2>
+        <p class="sub">Voici à quoi ressemble la journée de demain dans votre cabinet. Vous pouvez modifier les rendez-vous : saisissez vos propres exemples réels.</p>
+        <div class="clinic-fields">
+          <div>
+            <label class="f-label" for="clinicName-fr">Nom du cabinet (visible dans le SMS)</label>
+            <input type="text" id="clinicName-fr" class="js-clinic-name" value="Cabinet dentaire Sourire">
+          </div>
+          <div>
+            <label class="f-label" for="clinicPhone-fr">Téléphone du cabinet (pour rappeler)</label>
+            <input type="tel" id="clinicPhone-fr" class="js-clinic-phone" value="+371 67 123 456">
+          </div>
+        </div>
+        <div class="appt-head"><span>Heure</span><span>Patient</span><span>Soin</span><span>Statut</span><span></span></div>
+        <div class="js-appt-list"></div>
+        <div style="margin-top:12px">
+          <button class="btn btn-ghost btn-small js-add-appt" type="button">+ Ajouter un rendez-vous</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Envoi des rappels</h2>
+        <p class="sub">La veille du rendez-vous, chaque patient reçoit un SMS lui demandant de confirmer.</p>
+        <button class="btn btn-primary js-send-btn" type="button">Envoyer les rappels</button>
+        <p class="cost-note">Par patient : 1 SMS · la réponse revient au même numéro</p>
+      </section>
+
+      <section class="card hidden js-card-dash">
+        <h2>Aperçu du cabinet — demain</h2>
+        <p class="sub">Le statut se met à jour en temps réel dès que les patients répondent.</p>
+        <div class="stats">
+          <div class="stat"><div class="num js-st-sent">0</div><div class="lbl">Rappels envoyés</div></div>
+          <div class="stat good"><div class="num js-st-ok">0</div><div class="lbl">Rendez-vous confirmés</div></div>
+          <div class="stat hl"><div class="num js-st-free">0</div><div class="lbl">Créneaux libérés</div></div>
+          <div class="stat good"><div class="num js-st-refill">0</div><div class="lbl">Remplis depuis la liste d’attente</div></div>
+        </div>
+      </section>
+
+      <section class="card hidden js-card-wait">
+        <h2>4. Liste d’attente</h2>
+        <p class="sub">Le créneau libéré est proposé immédiatement au prochain patient en attente.</p>
+        <div class="js-wait-list"></div>
+      </section>
+
+      <section class="result hidden js-result-banner">
+        <div class="big js-result-text">1 créneau libéré → rempli depuis la liste d’attente</div>
+        <div class="money"><span class="js-money-saved">€0</span> <small>économisés</small></div>
+        <div class="js-money-detail">0 rendez-vous × 70 € (valeur moyenne d’un rendez-vous)</div>
+        <div class="fine js-money-month"></div>
+        <div class="fine">Calcul d’exemple — pendant le mois pilote, nous le recalculons avec les vrais chiffres de votre cabinet.</div>
+      </section>
+
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Recommencer la démonstration</button>
+
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-wrap">
+        <div class="thread-tabs js-thread-tabs"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title">Messages</b>
+              <span class="js-phone-sub">Téléphone du patient</span>
+            </div>
+            <div class="thread js-thread">
+              <div class="msg sys">Choisissez un patient ci-dessus pour voir sa conversation SMS.</div>
+            </div>
+          </div>
+        </div>
+        <div class="reply-bar hidden js-reply-bar">
+          <div class="q js-reply-q">Répondre en tant que patient :</div>
+          <div class="reply-btns">
+            <button class="btn-yes js-reply-yes" type="button">OUI</button>
+            <button class="btn-no js-reply-no" type="button">NON</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Démonstration — aucun SMS réel n’est envoyé ; il s’agit d’une simulation du service.
+</footer>
+</div><!-- /lang-fr -->
+
+<div id="lang-pl" lang="pl" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>Przypomnienia SMS, które ograniczają nieobecności pacjentów</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Wizyty</div>
+  <div class="step" data-step="2"><span class="n">2</span>Przypomnienia</div>
+  <div class="step" data-step="3"><span class="n">3</span>Odpowiedzi</div>
+  <div class="step" data-step="4"><span class="n">4</span>Lista oczekujących</div>
+  <div class="step" data-step="5"><span class="n">5</span>Wynik</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Wypróbuj samodzielnie — zajmie to 2 minuty</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+  </section>
+  <div class="grid">
+    <div class="left-col">
+
+      <section class="card">
+        <h2>1. Wizyty na jutro</h2>
+        <p class="sub">Tak wygląda jutrzejszy dzień w Twojej klinice. Wizyty można edytować — wpisz własne, prawdziwe przykłady.</p>
+        <div class="clinic-fields">
+          <div>
+            <label class="f-label" for="clinicName-pl">Nazwa kliniki (widoczna w SMS-ie)</label>
+            <input type="text" id="clinicName-pl" class="js-clinic-name" value="Stomatologia Uśmiech">
+          </div>
+          <div>
+            <label class="f-label" for="clinicPhone-pl">Telefon kliniki (do oddzwonienia)</label>
+            <input type="tel" id="clinicPhone-pl" class="js-clinic-phone" value="+371 67 123 456">
+          </div>
+        </div>
+        <div class="appt-head"><span>Godzina</span><span>Pacjent</span><span>Zabieg</span><span>Status</span><span></span></div>
+        <div class="js-appt-list"></div>
+        <div style="margin-top:12px">
+          <button class="btn btn-ghost btn-small js-add-appt" type="button">+ Dodaj wizytę</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Wysyłka przypomnień</h2>
+        <p class="sub">Dzień przed wizytą każdy pacjent otrzymuje SMS z prośbą o potwierdzenie.</p>
+        <button class="btn btn-primary js-send-btn" type="button">Wyślij przypomnienia</button>
+        <p class="cost-note">Na pacjenta: 1 SMS · odpowiedź wraca na ten sam numer</p>
+      </section>
+
+      <section class="card hidden js-card-dash">
+        <h2>Podgląd kliniki — jutro</h2>
+        <p class="sub">Status zmienia się w czasie rzeczywistym, gdy tylko pacjenci odpowiadają.</p>
+        <div class="stats">
+          <div class="stat"><div class="num js-st-sent">0</div><div class="lbl">Wysłane przypomnienia</div></div>
+          <div class="stat good"><div class="num js-st-ok">0</div><div class="lbl">Potwierdzone wizyty</div></div>
+          <div class="stat hl"><div class="num js-st-free">0</div><div class="lbl">Zwolnione terminy</div></div>
+          <div class="stat good"><div class="num js-st-refill">0</div><div class="lbl">Obsadzone z listy oczekujących</div></div>
+        </div>
+      </section>
+
+      <section class="card hidden js-card-wait">
+        <h2>4. Lista oczekujących</h2>
+        <p class="sub">Zwolniony termin od razu proponujemy kolejnemu pacjentowi z listy oczekujących.</p>
+        <div class="js-wait-list"></div>
+      </section>
+
+      <section class="result hidden js-result-banner">
+        <div class="big js-result-text">1 zwolniony termin → obsadzony z listy oczekujących</div>
+        <div class="money"><span class="js-money-saved">€0</span> <small>zaoszczędzone</small></div>
+        <div class="js-money-detail">0 wizyt × 70 € (średnia wartość wizyty)</div>
+        <div class="fine js-money-month"></div>
+        <div class="fine">Przykładowe wyliczenie — w miesiącu pilotażowym przeliczymy je na prawdziwych liczbach Twojej kliniki.</div>
+      </section>
+
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Zacznij demo od nowa</button>
+
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-wrap">
+        <div class="thread-tabs js-thread-tabs"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title">Wiadomości</b>
+              <span class="js-phone-sub">Telefon pacjenta</span>
+            </div>
+            <div class="thread js-thread">
+              <div class="msg sys">Wybierz pacjenta powyżej, aby zobaczyć jego rozmowę SMS.</div>
+            </div>
+          </div>
+        </div>
+        <div class="reply-bar hidden js-reply-bar">
+          <div class="q js-reply-q">Odpowiedz jako pacjent:</div>
+          <div class="reply-btns">
+            <button class="btn-yes js-reply-yes" type="button">TAK</button>
+            <button class="btn-no js-reply-no" type="button">NIE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demo — żadne prawdziwe SMS-y nie są wysyłane; to symulacja usługi.
+</footer>
+</div><!-- /lang-pl -->
+
+<div id="lang-tr" lang="tr" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>Hasta gelmemelerini azaltan SMS hatırlatmaları</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Randevular</div>
+  <div class="step" data-step="2"><span class="n">2</span>Hatırlatmalar</div>
+  <div class="step" data-step="3"><span class="n">3</span>Yanıtlar</div>
+  <div class="step" data-step="4"><span class="n">4</span>Bekleme listesi</div>
+  <div class="step" data-step="5"><span class="n">5</span>Sonuç</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Kendiniz deneyin — 2 dakika sürer</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+  </section>
+  <div class="grid">
+    <div class="left-col">
+
+      <section class="card">
+        <h2>1. Yarınki randevular</h2>
+        <p class="sub">Kliniğinizde yarın böyle görünüyor. Randevuları düzenleyebilirsiniz — kendi gerçek örneklerinizi yazın.</p>
+        <div class="clinic-fields">
+          <div>
+            <label class="f-label" for="clinicName-tr">Klinik adı (SMS’te görünür)</label>
+            <input type="text" id="clinicName-tr" class="js-clinic-name" value="Gülümseme Diş Kliniği">
+          </div>
+          <div>
+            <label class="f-label" for="clinicPhone-tr">Klinik telefonu (geri arama için)</label>
+            <input type="tel" id="clinicPhone-tr" class="js-clinic-phone" value="+371 67 123 456">
+          </div>
+        </div>
+        <div class="appt-head"><span>Saat</span><span>Hasta</span><span>İşlem</span><span>Durum</span><span></span></div>
+        <div class="js-appt-list"></div>
+        <div style="margin-top:12px">
+          <button class="btn btn-ghost btn-small js-add-appt" type="button">+ Randevu ekle</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Hatırlatmaların gönderilmesi</h2>
+        <p class="sub">Ziyaretten bir gün önce her hasta, onay rica eden bir SMS alır.</p>
+        <button class="btn btn-primary js-send-btn" type="button">Hatırlatmaları gönder</button>
+        <p class="cost-note">Hasta başına: 1 SMS · yanıt aynı numaraya gelir</p>
+      </section>
+
+      <section class="card hidden js-card-dash">
+        <h2>Klinik özeti — yarın</h2>
+        <p class="sub">Hastalar yanıt verdikçe durum gerçek zamanlı güncellenir.</p>
+        <div class="stats">
+          <div class="stat"><div class="num js-st-sent">0</div><div class="lbl">Gönderilen hatırlatmalar</div></div>
+          <div class="stat good"><div class="num js-st-ok">0</div><div class="lbl">Onaylanan ziyaretler</div></div>
+          <div class="stat hl"><div class="num js-st-free">0</div><div class="lbl">Boşalan saatler</div></div>
+          <div class="stat good"><div class="num js-st-refill">0</div><div class="lbl">Bekleme listesinden doldurulan</div></div>
+        </div>
+      </section>
+
+      <section class="card hidden js-card-wait">
+        <h2>4. Bekleme listesi</h2>
+        <p class="sub">Boşalan saat, sırada bekleyen bir sonraki hastaya hemen teklif edilir.</p>
+        <div class="js-wait-list"></div>
+      </section>
+
+      <section class="result hidden js-result-banner">
+        <div class="big js-result-text">1 boşalan saat → bekleme listesinden dolduruldu</div>
+        <div class="money"><span class="js-money-saved">€0</span> <small>tasarruf edildi</small></div>
+        <div class="js-money-detail">0 ziyaret × 70 € (ortalama ziyaret değeri)</div>
+        <div class="fine js-money-month"></div>
+        <div class="fine">Örnek hesap — pilot ayda bunu kliniğinizin gerçek rakamlarıyla yeniden hesaplarız.</div>
+      </section>
+
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Demoyu yeniden başlat</button>
+
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-wrap">
+        <div class="thread-tabs js-thread-tabs"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title">Mesajlar</b>
+              <span class="js-phone-sub">Hastanın telefonu</span>
+            </div>
+            <div class="thread js-thread">
+              <div class="msg sys">SMS konuşmasını görmek için yukarıdan bir hasta seçin.</div>
+            </div>
+          </div>
+        </div>
+        <div class="reply-bar hidden js-reply-bar">
+          <div class="q js-reply-q">Hasta olarak yanıt ver:</div>
+          <div class="reply-btns">
+            <button class="btn-yes js-reply-yes" type="button">EVET</button>
+            <button class="btn-no js-reply-no" type="button">HAYIR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demo — gerçek SMS gönderilmez; bu, hizmetin bir simülasyonudur.
+</footer>
+</div><!-- /lang-tr -->
+
+<div id="lang-et" lang="et" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>SMS-meeldetuletused, mis vähendavad patsientide mitteilmumist</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Vastuvõtud</div>
+  <div class="step" data-step="2"><span class="n">2</span>Meeldetuletused</div>
+  <div class="step" data-step="3"><span class="n">3</span>Vastused</div>
+  <div class="step" data-step="4"><span class="n">4</span>Ootejärjekord</div>
+  <div class="step" data-step="5"><span class="n">5</span>Tulemus</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Proovige ise — see võtab 2 minutit</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+  </section>
+  <div class="grid">
+    <div class="left-col">
+
+      <section class="card">
+        <h2>1. Homse päeva vastuvõtud</h2>
+        <p class="sub">Nii näeb teie kliiniku homne päev välja. Vastuvõtte saab muuta — sisestage oma päris näited.</p>
+        <div class="clinic-fields">
+          <div>
+            <label class="f-label" for="clinicName-et">Kliiniku nimi (nähtav SMS-is)</label>
+            <input type="text" id="clinicName-et" class="js-clinic-name" value="Naeratuse Hambaravi">
+          </div>
+          <div>
+            <label class="f-label" for="clinicPhone-et">Kliiniku telefon (tagasihelistamiseks)</label>
+            <input type="tel" id="clinicPhone-et" class="js-clinic-phone" value="+371 67 123 456">
+          </div>
+        </div>
+        <div class="appt-head"><span>Kellaaeg</span><span>Patsient</span><span>Protseduur</span><span>Staatus</span><span></span></div>
+        <div class="js-appt-list"></div>
+        <div style="margin-top:12px">
+          <button class="btn btn-ghost btn-small js-add-appt" type="button">+ Lisa vastuvõtt</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Meeldetuletuste saatmine</h2>
+        <p class="sub">Päev enne visiiti saab iga patsient SMS-i palvega visiit kinnitada.</p>
+        <button class="btn btn-primary js-send-btn" type="button">Saada meeldetuletused</button>
+        <p class="cost-note">Patsiendi kohta: 1 SMS · vastus tuleb samale numbrile</p>
+      </section>
+
+      <section class="card hidden js-card-dash">
+        <h2>Kliiniku ülevaade — homme</h2>
+        <p class="sub">Staatus muutub reaalajas, niipea kui patsiendid vastavad.</p>
+        <div class="stats">
+          <div class="stat"><div class="num js-st-sent">0</div><div class="lbl">Saadetud meeldetuletused</div></div>
+          <div class="stat good"><div class="num js-st-ok">0</div><div class="lbl">Kinnitatud visiidid</div></div>
+          <div class="stat hl"><div class="num js-st-free">0</div><div class="lbl">Vabanenud ajad</div></div>
+          <div class="stat good"><div class="num js-st-refill">0</div><div class="lbl">Ootejärjekorrast täidetud</div></div>
+        </div>
+      </section>
+
+      <section class="card hidden js-card-wait">
+        <h2>4. Ootejärjekord</h2>
+        <p class="sub">Vabanenud aega pakume kohe järgmisele ootejärjekorras patsiendile.</p>
+        <div class="js-wait-list"></div>
+      </section>
+
+      <section class="result hidden js-result-banner">
+        <div class="big js-result-text">1 vabanenud aeg → täidetud ootejärjekorrast</div>
+        <div class="money"><span class="js-money-saved">€0</span> <small>säästetud</small></div>
+        <div class="js-money-detail">0 visiiti × 70 € (visiidi keskmine väärtus)</div>
+        <div class="fine js-money-month"></div>
+        <div class="fine">Näidisarvestus — pilootkuul arvutame selle ümber teie kliiniku päris numbritega.</div>
+      </section>
+
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Alusta demot uuesti</button>
+
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-wrap">
+        <div class="thread-tabs js-thread-tabs"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title">Sõnumid</b>
+              <span class="js-phone-sub">Patsiendi telefon</span>
+            </div>
+            <div class="thread js-thread">
+              <div class="msg sys">Valige ülal patsient, et näha tema SMS-vestlust.</div>
+            </div>
+          </div>
+        </div>
+        <div class="reply-bar hidden js-reply-bar">
+          <div class="q js-reply-q">Vasta patsiendina:</div>
+          <div class="reply-btns">
+            <button class="btn-yes js-reply-yes" type="button">JAH</button>
+            <button class="btn-no js-reply-no" type="button">EI</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demo — päris SMS-e ei saadeta; see on teenuse simulatsioon.
+</footer>
+</div><!-- /lang-et -->
+
+<div id="lang-lt" lang="lt" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>SMS priminimai, mažinantys pacientų neatvykimą</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Vizitai</div>
+  <div class="step" data-step="2"><span class="n">2</span>Priminimai</div>
+  <div class="step" data-step="3"><span class="n">3</span>Atsakymai</div>
+  <div class="step" data-step="4"><span class="n">4</span>Laukiančiųjų sąrašas</div>
+  <div class="step" data-step="5"><span class="n">5</span>Rezultatas</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Išbandykite patys — tai užtruks 2 minutes</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+  </section>
+  <div class="grid">
+    <div class="left-col">
+
+      <section class="card">
+        <h2>1. Rytojaus vizitai</h2>
+        <p class="sub">Taip atrodo jūsų klinikos rytojus. Vizitus galima redaguoti — įveskite savo tikrus pavyzdžius.</p>
+        <div class="clinic-fields">
+          <div>
+            <label class="f-label" for="clinicName-lt">Klinikos pavadinimas (matomas SMS žinutėje)</label>
+            <input type="text" id="clinicName-lt" class="js-clinic-name" value="Šypsenos odontologija">
+          </div>
+          <div>
+            <label class="f-label" for="clinicPhone-lt">Klinikos telefonas (perskambinimui)</label>
+            <input type="tel" id="clinicPhone-lt" class="js-clinic-phone" value="+371 67 123 456">
+          </div>
+        </div>
+        <div class="appt-head"><span>Laikas</span><span>Pacientas</span><span>Procedūra</span><span>Būsena</span><span></span></div>
+        <div class="js-appt-list"></div>
+        <div style="margin-top:12px">
+          <button class="btn btn-ghost btn-small js-add-appt" type="button">+ Pridėti vizitą</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Priminimų siuntimas</h2>
+        <p class="sub">Dieną prieš vizitą kiekvienas pacientas gauna SMS su prašymu patvirtinti vizitą.</p>
+        <button class="btn btn-primary js-send-btn" type="button">Siųsti priminimus</button>
+        <p class="cost-note">Vienam pacientui: 1 SMS · atsakymas ateina į tą patį numerį</p>
+      </section>
+
+      <section class="card hidden js-card-dash">
+        <h2>Klinikos apžvalga — rytoj</h2>
+        <p class="sub">Būsena keičiasi realiuoju laiku, kai tik pacientai atsako.</p>
+        <div class="stats">
+          <div class="stat"><div class="num js-st-sent">0</div><div class="lbl">Išsiųsti priminimai</div></div>
+          <div class="stat good"><div class="num js-st-ok">0</div><div class="lbl">Patvirtinti vizitai</div></div>
+          <div class="stat hl"><div class="num js-st-free">0</div><div class="lbl">Atlaisvinti laikai</div></div>
+          <div class="stat good"><div class="num js-st-refill">0</div><div class="lbl">Užpildyta iš laukiančiųjų sąrašo</div></div>
+        </div>
+      </section>
+
+      <section class="card hidden js-card-wait">
+        <h2>4. Laukiančiųjų sąrašas</h2>
+        <p class="sub">Atlaisvintą laiką iš karto siūlome kitam eilėje laukiančiam pacientui.</p>
+        <div class="js-wait-list"></div>
+      </section>
+
+      <section class="result hidden js-result-banner">
+        <div class="big js-result-text">1 atlaisvintas laikas → užpildytas iš laukiančiųjų sąrašo</div>
+        <div class="money"><span class="js-money-saved">€0</span> <small>sutaupyta</small></div>
+        <div class="js-money-detail">0 vizitų × 70 € (vidutinė vizito vertė)</div>
+        <div class="fine js-money-month"></div>
+        <div class="fine">Pavyzdinis skaičiavimas — bandomąjį mėnesį jį perskaičiuosime pagal tikrus jūsų klinikos skaičius.</div>
+      </section>
+
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Pradėti demonstraciją iš naujo</button>
+
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-wrap">
+        <div class="thread-tabs js-thread-tabs"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title">Žinutės</b>
+              <span class="js-phone-sub">Paciento telefonas</span>
+            </div>
+            <div class="thread js-thread">
+              <div class="msg sys">Pasirinkite pacientą viršuje, kad matytumėte jo SMS pokalbį.</div>
+            </div>
+          </div>
+        </div>
+        <div class="reply-bar hidden js-reply-bar">
+          <div class="q js-reply-q">Atsakyti kaip pacientui:</div>
+          <div class="reply-btns">
+            <button class="btn-yes js-reply-yes" type="button">TAIP</button>
+            <button class="btn-no js-reply-no" type="button">NE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demonstracija — tikros SMS žinutės nesiunčiamos; tai paslaugos simuliacija.
+</footer>
+</div><!-- /lang-lt -->
+
+<div id="lang-zh" lang="zh" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>减少患者爽约的短信提醒</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>预约</div>
+  <div class="step" data-step="2"><span class="n">2</span>提醒</div>
+  <div class="step" data-step="3"><span class="n">3</span>回复</div>
+  <div class="step" data-step="4"><span class="n">4</span>候诊名单</div>
+  <div class="step" data-step="5"><span class="n">5</span>结果</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">亲自试一试 — 只需 2 分钟</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+  </section>
+  <div class="grid">
+    <div class="left-col">
+
+      <section class="card">
+        <h2>1. 明天的预约</h2>
+        <p class="sub">这就是您诊所明天的安排。预约可以修改 — 请输入您自己的真实示例。</p>
+        <div class="clinic-fields">
+          <div>
+            <label class="f-label" for="clinicName-zh">诊所名称（显示在短信中）</label>
+            <input type="text" id="clinicName-zh" class="js-clinic-name" value="微笑牙科诊所">
+          </div>
+          <div>
+            <label class="f-label" for="clinicPhone-zh">诊所电话（用于回电）</label>
+            <input type="tel" id="clinicPhone-zh" class="js-clinic-phone" value="+371 67 123 456">
+          </div>
+        </div>
+        <div class="appt-head"><span>时间</span><span>患者</span><span>项目</span><span>状态</span><span></span></div>
+        <div class="js-appt-list"></div>
+        <div style="margin-top:12px">
+          <button class="btn btn-ghost btn-small js-add-appt" type="button">+ 添加预约</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. 发送提醒</h2>
+        <p class="sub">就诊前一天，每位患者都会收到一条短信，请其确认就诊。</p>
+        <button class="btn btn-primary js-send-btn" type="button">发送提醒</button>
+        <p class="cost-note">每位患者：1 条短信 · 回复发送到同一号码</p>
+      </section>
+
+      <section class="card hidden js-card-dash">
+        <h2>诊所概览 — 明天</h2>
+        <p class="sub">患者一回复，状态即实时更新。</p>
+        <div class="stats">
+          <div class="stat"><div class="num js-st-sent">0</div><div class="lbl">已发送提醒</div></div>
+          <div class="stat good"><div class="num js-st-ok">0</div><div class="lbl">已确认就诊</div></div>
+          <div class="stat hl"><div class="num js-st-free">0</div><div class="lbl">已释放时段</div></div>
+          <div class="stat good"><div class="num js-st-refill">0</div><div class="lbl">已由候诊名单填补</div></div>
+        </div>
+      </section>
+
+      <section class="card hidden js-card-wait">
+        <h2>4. 候诊名单</h2>
+        <p class="sub">释放出的时段会立即提供给下一位排队等候的患者。</p>
+        <div class="js-wait-list"></div>
+      </section>
+
+      <section class="result hidden js-result-banner">
+        <div class="big js-result-text">1 个释放时段 → 已由候诊名单填补</div>
+        <div class="money"><span class="js-money-saved">€0</span> <small>已节省</small></div>
+        <div class="js-money-detail">0 次就诊 × €70（平均就诊价值）</div>
+        <div class="fine js-money-month"></div>
+        <div class="fine">示例计算 — 在试点月份，我们会用您诊所的真实数据重新计算。</div>
+      </section>
+
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ 重新开始演示</button>
+
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-wrap">
+        <div class="thread-tabs js-thread-tabs"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title">短信</b>
+              <span class="js-phone-sub">患者的手机</span>
+            </div>
+            <div class="thread js-thread">
+              <div class="msg sys">在上方选择一位患者，查看其短信对话。</div>
+            </div>
+          </div>
+        </div>
+        <div class="reply-bar hidden js-reply-bar">
+          <div class="q js-reply-q">以患者身份回复：</div>
+          <div class="reply-btns">
+            <button class="btn-yes js-reply-yes" type="button">是</button>
+            <button class="btn-no js-reply-no" type="button">否</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · 演示 — 不会发送真实短信；这是该服务的模拟。
+</footer>
+</div><!-- /lang-zh -->
+
+<div id="lang-hi" lang="hi" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>SMS रिमाइंडर जो मरीज़ों का न आना कम करते हैं</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>अपॉइंटमेंट</div>
+  <div class="step" data-step="2"><span class="n">2</span>रिमाइंडर</div>
+  <div class="step" data-step="3"><span class="n">3</span>जवाब</div>
+  <div class="step" data-step="4"><span class="n">4</span>प्रतीक्षा सूची</div>
+  <div class="step" data-step="5"><span class="n">5</span>परिणाम</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">खुद आज़माएँ — इसमें 2 मिनट लगेंगे</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+  </section>
+  <div class="grid">
+    <div class="left-col">
+
+      <section class="card">
+        <h2>1. कल के अपॉइंटमेंट</h2>
+        <p class="sub">आपके क्लिनिक में कल का दिन ऐसा दिखता है। अपॉइंटमेंट बदले जा सकते हैं — अपने असली उदाहरण लिखें।</p>
+        <div class="clinic-fields">
+          <div>
+            <label class="f-label" for="clinicName-hi">क्लिनिक का नाम (SMS में दिखेगा)</label>
+            <input type="text" id="clinicName-hi" class="js-clinic-name" value="मुस्कान डेंटल क्लिनिक">
+          </div>
+          <div>
+            <label class="f-label" for="clinicPhone-hi">क्लिनिक का फ़ोन (वापस कॉल के लिए)</label>
+            <input type="tel" id="clinicPhone-hi" class="js-clinic-phone" value="+371 67 123 456">
+          </div>
+        </div>
+        <div class="appt-head"><span>समय</span><span>मरीज़</span><span>प्रक्रिया</span><span>स्थिति</span><span></span></div>
+        <div class="js-appt-list"></div>
+        <div style="margin-top:12px">
+          <button class="btn btn-ghost btn-small js-add-appt" type="button">+ अपॉइंटमेंट जोड़ें</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. रिमाइंडर भेजना</h2>
+        <p class="sub">विज़िट से एक दिन पहले हर मरीज़ को पुष्टि के अनुरोध वाला SMS मिलता है।</p>
+        <button class="btn btn-primary js-send-btn" type="button">रिमाइंडर भेजें</button>
+        <p class="cost-note">प्रति मरीज़: 1 SMS · जवाब उसी नंबर पर आता है</p>
+      </section>
+
+      <section class="card hidden js-card-dash">
+        <h2>क्लिनिक अवलोकन — कल</h2>
+        <p class="sub">मरीज़ों के जवाब देते ही स्थिति रीयल-टाइम में बदलती है।</p>
+        <div class="stats">
+          <div class="stat"><div class="num js-st-sent">0</div><div class="lbl">भेजे गए रिमाइंडर</div></div>
+          <div class="stat good"><div class="num js-st-ok">0</div><div class="lbl">पुष्ट विज़िट</div></div>
+          <div class="stat hl"><div class="num js-st-free">0</div><div class="lbl">खाली हुए समय</div></div>
+          <div class="stat good"><div class="num js-st-refill">0</div><div class="lbl">प्रतीक्षा सूची से भरे गए</div></div>
+        </div>
+      </section>
+
+      <section class="card hidden js-card-wait">
+        <h2>4. प्रतीक्षा सूची</h2>
+        <p class="sub">खाली हुआ समय तुरंत कतार में अगले मरीज़ को पेश किया जाता है।</p>
+        <div class="js-wait-list"></div>
+      </section>
+
+      <section class="result hidden js-result-banner">
+        <div class="big js-result-text">1 खाली समय → प्रतीक्षा सूची से भरा गया</div>
+        <div class="money"><span class="js-money-saved">€0</span> <small>बचाए गए</small></div>
+        <div class="js-money-detail">0 विज़िट × €70 (औसत विज़िट मूल्य)</div>
+        <div class="fine js-money-month"></div>
+        <div class="fine">उदाहरण गणना — पायलट महीने में हम इसे आपके क्लिनिक के असली आँकड़ों से फिर से गिनेंगे।</div>
+      </section>
+
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ डेमो फिर से शुरू करें</button>
+
+    </div>
+
+    <div class="phone-col">
+      <div class="phone-wrap">
+        <div class="thread-tabs js-thread-tabs"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title">संदेश</b>
+              <span class="js-phone-sub">मरीज़ का फ़ोन</span>
+            </div>
+            <div class="thread js-thread">
+              <div class="msg sys">उनकी SMS बातचीत देखने के लिए ऊपर से मरीज़ चुनें।</div>
+            </div>
+          </div>
+        </div>
+        <div class="reply-bar hidden js-reply-bar">
+          <div class="q js-reply-q">मरीज़ बनकर जवाब दें:</div>
+          <div class="reply-btns">
+            <button class="btn-yes js-reply-yes" type="button">हाँ</button>
+            <button class="btn-no js-reply-no" type="button">नहीं</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · डेमो — असली SMS नहीं भेजे जाते; यह सेवा का सिमुलेशन है।
+</footer>
+</div><!-- /lang-hi -->
 
 <script>
 (function(){
   "use strict";
+  var I18N = {
+  "lv": {
+    "locale": "lv-LV",
+    "yes": "JĀ",
+    "no": "NĒ",
+    "clinicFallback": "Klīnika",
+    "reminder": "[{clinic}] Atgādinājums: Jūsu vizīte ir rīt, {date} plkst. {time}. Atbildiet {yes}, ja ieradīsieties, vai {no}, ja nevarat ierasties.",
+    "rebook": "Paldies, vizīte atcelta. Lai vienotos par jaunu laiku, zvaniet {phone} vai mēs ar Jums sazināsimies.",
+    "offer": "[{clinic}] Labdien! Atbrīvojies laiks rīt, {date} plkst. {time} ({proc}). Vai vēlaties to rezervēt? Atbildiet {yes}, ja der, vai {no}, ja neder.",
+    "chips": {
+      "wait": "Gaida",
+      "sent": "Nosūtīts",
+      "ok": "✓ Apstiprināta",
+      "no": "Atbrīvots",
+      "refill": "✓ Aizpildīts no saraksta"
+    },
+    "delTitle": "Dzēst",
+    "gCount": "Solis {n} no 5",
+    "g1": "<b>Solis 1 — rītdienas pieraksti.</b> Šādi izskatās jūsu klīnikas rītdiena. Ja vēlaties, ierakstiet savus īstos pierakstus. Pēc tam spiediet zaļo pogu <b>«Nosūtīt atgādinājumus»</b>.",
+    "g2": "<b>Solis 2 — īsziņa pacientam.</b> Katrs pacients tikko saņēma šādu īsziņu — to redzat telefonā ekrānā. Tagad <b>spēlējiet pacientu</b>: izvēlieties pacientu virs telefona un atbildiet <b>{yes}</b> vai <b>{no}</b>. Iesakām pamēģināt arī «{no}» — tad redzēsiet galveno ieguvumu.",
+    "g3": "<b>Solis 3 — laiks atbrīvojies.</b> Atbilde «{no}» pienāca jau šodien, tāpēc klīnika laikus zina: rīt plkst. {time} krēsls būs brīvs — tas iezīmēts dzeltenā krāsā. Parasti klīnika to uzzina tikai tad, kad pacients neierodas. Tagad spiediet <b>«Piedāvāt laiku»</b> gaidīšanas sarakstā.",
+    "g4": "<b>Solis 4 — piedāvājums gaidīšanas sarakstam.</b> Paciente, kura gaida rindā, tikko saņēma īsziņu ar piedāvājumu — viņas sarunu redzat telefonā. Atbildiet viņas vietā: spiediet <b>{yes}</b>.",
+    "g5": "<b>Solis 5 — rezultāts.</b> Laiks, kas būtu palicis tukšs, ir aizpildīts, un klīnika nezaudēja vizītes vērtību. Tā pakalpojums strādā katru dienu — automātiski, bez papildu darba reģistratūrai. Pilotā vienu mēnesi to izmērām ar jūsu klīnikas īstajiem skaitļiem.",
+    "waitTab": "gaid. saraksts",
+    "phoneSubWait": "Gaidīšanas saraksts",
+    "phoneSubAppt": "Vizīte rīt · {time}",
+    "replyQ": "Atbildēt kā pacientam ({name}):",
+    "sendDone": "Atgādinājumi nosūtīti ✓",
+    "offerBooked": "✓ Laiks aizpildīts",
+    "offerSent": "Piedāvājums nosūtīts…",
+    "offerBtn": "Piedāvāt {time} laiku",
+    "bookedMsg": "[{clinic}] Paldies! Jūsu vizīte ir rezervēta rīt, {date} plkst. {time}. Gaidīsim Jūs!",
+    "declineMsg": "Saprotam, paldies par atbildi! Paziņosim, ja atbrīvosies cits laiks.",
+    "resultRefill1": "{n} atbrīvots laiks → aizpildīts no gaidīšanas saraksta",
+    "resultRefillN": "{n} atbrīvoti laiki → aizpildīti no gaidīšanas saraksta",
+    "resultAllOk": "Visas vizītes apstiprinātas — neviens laiks nepaliek tukšs",
+    "moneyDetail1": "{n} saglabāta vizīte × €{avg} (vidējā vizītes vērtība)",
+    "moneyDetailN": "{n} saglabātas vizītes × €{avg} (vidējā vizītes vērtība)",
+    "moneyMonth": "Ja tā katru darba dienu: ≈ €{amount} mēnesī",
+    "appts": [
+      [
+        "Anna",
+        "Higiēna"
+      ],
+      [
+        "Jānis",
+        "Konsultācija"
+      ],
+      [
+        "Marta",
+        "Plombēšana"
+      ],
+      [
+        "Pēteris",
+        "Protezēšana"
+      ],
+      [
+        "Elīna",
+        "Higiēna"
+      ],
+      [
+        "Roberts",
+        "Implanta pārbaude"
+      ]
+    ],
+    "waitName": "Līga",
+    "waitWants": "Higiēna — jebkurš brīvais laiks",
+    "phoneTitle": "Īsziņas",
+    "phoneSub": "Pacienta telefons",
+    "threadSys": "Izvēlieties pacientu augšā, lai redzētu viņa īsziņu sarunu."
+  },
+  "en": {
+    "locale": "en-GB",
+    "yes": "YES",
+    "no": "NO",
+    "clinicFallback": "Clinic",
+    "reminder": "[{clinic}] Reminder: your appointment is tomorrow, {date} at {time}. Reply {yes} if you are coming, or {no} if you cannot make it.",
+    "rebook": "Thank you, your appointment is cancelled. To book a new time, call {phone} or we will contact you.",
+    "offer": "[{clinic}] Hello! A slot has opened up tomorrow, {date} at {time} ({proc}). Would you like to book it? Reply {yes} if it suits you, or {no} if not.",
+    "chips": {
+      "wait": "Waiting",
+      "sent": "Sent",
+      "ok": "✓ Confirmed",
+      "no": "Freed up",
+      "refill": "✓ Filled from waitlist"
+    },
+    "delTitle": "Delete",
+    "gCount": "Step {n} of 5",
+    "g1": "<b>Step 1 — tomorrow's appointments.</b> This is what tomorrow looks like at your clinic. If you like, type in your own real appointments. Then press the green <b>“Send reminders”</b> button.",
+    "g2": "<b>Step 2 — the text to the patient.</b> Every patient just received a message like this — you can see it on the phone screen. Now <b>play the patient</b>: pick a patient above the phone and reply <b>{yes}</b> or <b>{no}</b>. We recommend trying “{no}” too — that is where the main benefit shows.",
+    "g3": "<b>Step 3 — a slot freed up.</b> The “{no}” reply arrived today, so the clinic knows in good time: tomorrow at {time} the chair will be free — it is highlighted in yellow. Normally the clinic only finds out when the patient does not show up. Now press <b>“Offer the slot”</b> in the waitlist.",
+    "g4": "<b>Step 4 — the offer to the waitlist.</b> The patient waiting in line just received a text with the offer — you can see her conversation on the phone. Reply on her behalf: press <b>{yes}</b>.",
+    "g5": "<b>Step 5 — the result.</b> The slot that would have stayed empty is filled, and the clinic did not lose the value of the visit. That is how the service works every day — automatically, with no extra work for reception. In the pilot we measure it for one month with your clinic's real numbers.",
+    "waitTab": "waitlist",
+    "phoneSubWait": "Waitlist",
+    "phoneSubAppt": "Appointment tomorrow · {time}",
+    "replyQ": "Reply as the patient ({name}):",
+    "sendDone": "Reminders sent ✓",
+    "offerBooked": "✓ Slot filled",
+    "offerSent": "Offer sent…",
+    "offerBtn": "Offer the {time} slot",
+    "bookedMsg": "[{clinic}] Thank you! Your appointment is booked for tomorrow, {date} at {time}. See you then!",
+    "declineMsg": "Understood, thanks for replying! We will let you know if another slot opens up.",
+    "resultRefill1": "{n} freed slot → filled from the waitlist",
+    "resultRefillN": "{n} freed slots → filled from the waitlist",
+    "resultAllOk": "All visits confirmed — no slot is left empty",
+    "moneyDetail1": "{n} saved visit × €{avg} (average visit value)",
+    "moneyDetailN": "{n} saved visits × €{avg} (average visit value)",
+    "moneyMonth": "If that happens every working day: ≈ €{amount} a month",
+    "appts": [
+      [
+        "Anna",
+        "Hygiene"
+      ],
+      [
+        "John",
+        "Consultation"
+      ],
+      [
+        "Marta",
+        "Filling"
+      ],
+      [
+        "Peter",
+        "Prosthetics"
+      ],
+      [
+        "Elena",
+        "Hygiene"
+      ],
+      [
+        "Robert",
+        "Implant check"
+      ]
+    ],
+    "waitName": "Lisa",
+    "waitWants": "Hygiene — any free slot",
+    "phoneTitle": "Messages",
+    "phoneSub": "Patient's phone",
+    "threadSys": "Pick a patient above to see their text conversation."
+  },
+  "de": {
+    "locale": "de-DE",
+    "yes": "JA",
+    "no": "NEIN",
+    "clinicFallback": "Praxis",
+    "reminder": "[{clinic}] Erinnerung: Ihr Termin ist morgen, {date} um {time} Uhr. Antworten Sie {yes}, wenn Sie kommen, oder {no}, wenn Sie nicht kommen können.",
+    "rebook": "Vielen Dank, Ihr Termin ist abgesagt. Für einen neuen Termin rufen Sie {phone} an oder wir melden uns bei Ihnen.",
+    "offer": "[{clinic}] Guten Tag! Morgen, {date} um {time} Uhr ({proc}), ist ein Termin frei geworden. Möchten Sie ihn buchen? Antworten Sie {yes}, wenn es passt, oder {no}, wenn nicht.",
+    "chips": {
+      "wait": "Wartet",
+      "sent": "Gesendet",
+      "ok": "✓ Bestätigt",
+      "no": "Frei geworden",
+      "refill": "✓ Von Warteliste gefüllt"
+    },
+    "delTitle": "Löschen",
+    "gCount": "Schritt {n} von 5",
+    "g1": "<b>Schritt 1 — Termine für morgen.</b> So sieht der morgige Tag in Ihrer Praxis aus. Wenn Sie möchten, tragen Sie Ihre eigenen echten Termine ein. Drücken Sie dann die grüne Taste <b>„Erinnerungen senden“</b>.",
+    "g2": "<b>Schritt 2 — die SMS an den Patienten.</b> Jeder Patient hat gerade eine solche SMS erhalten — Sie sehen sie auf dem Handybildschirm. Spielen Sie jetzt <b>den Patienten</b>: Wählen Sie über dem Handy einen Patienten und antworten Sie <b>{yes}</b> oder <b>{no}</b>. Wir empfehlen, auch „{no}“ auszuprobieren — dann sehen Sie den größten Nutzen.",
+    "g3": "<b>Schritt 3 — eine Zeit ist frei geworden.</b> Die Antwort „{no}“ kam schon heute, die Praxis weiß also rechtzeitig Bescheid: Morgen um {time} Uhr bleibt der Stuhl frei — gelb markiert. Normalerweise erfährt die Praxis das erst, wenn der Patient nicht erscheint. Drücken Sie jetzt <b>„Zeit anbieten“</b> in der Warteliste.",
+    "g4": "<b>Schritt 4 — das Angebot an die Warteliste.</b> Die wartende Patientin hat gerade eine SMS mit dem Angebot erhalten — ihren Verlauf sehen Sie auf dem Handy. Antworten Sie für sie: Drücken Sie <b>{yes}</b>.",
+    "g5": "<b>Schritt 5 — das Ergebnis.</b> Die Zeit, die leer geblieben wäre, ist gefüllt, und die Praxis hat den Wert des Termins nicht verloren. So arbeitet der Service jeden Tag — automatisch, ohne Zusatzarbeit für den Empfang. Im Pilot messen wir das einen Monat lang mit den echten Zahlen Ihrer Praxis.",
+    "waitTab": "Warteliste",
+    "phoneSubWait": "Warteliste",
+    "phoneSubAppt": "Termin morgen · {time}",
+    "replyQ": "Als Patient antworten ({name}):",
+    "sendDone": "Erinnerungen gesendet ✓",
+    "offerBooked": "✓ Zeit gefüllt",
+    "offerSent": "Angebot gesendet…",
+    "offerBtn": "Zeit {time} anbieten",
+    "bookedMsg": "[{clinic}] Vielen Dank! Ihr Termin ist für morgen, {date} um {time} Uhr, gebucht. Wir freuen uns auf Sie!",
+    "declineMsg": "Verstanden, danke für Ihre Antwort! Wir melden uns, wenn eine andere Zeit frei wird.",
+    "resultRefill1": "{n} frei gewordene Zeit → von der Warteliste gefüllt",
+    "resultRefillN": "{n} frei gewordene Zeiten → von der Warteliste gefüllt",
+    "resultAllOk": "Alle Termine bestätigt — keine Zeit bleibt leer",
+    "moneyDetail1": "{n} geretteter Termin × {avg} € (durchschnittlicher Terminwert)",
+    "moneyDetailN": "{n} gerettete Termine × {avg} € (durchschnittlicher Terminwert)",
+    "moneyMonth": "Wenn das jeden Arbeitstag passiert: ≈ {amount} € im Monat",
+    "appts": [
+      [
+        "Anna",
+        "Prophylaxe"
+      ],
+      [
+        "Jonas",
+        "Beratung"
+      ],
+      [
+        "Marta",
+        "Füllung"
+      ],
+      [
+        "Peter",
+        "Prothetik"
+      ],
+      [
+        "Elena",
+        "Prophylaxe"
+      ],
+      [
+        "Robert",
+        "Implantatkontrolle"
+      ]
+    ],
+    "waitName": "Lisa",
+    "waitWants": "Prophylaxe — jede freie Zeit",
+    "phoneTitle": "Nachrichten",
+    "phoneSub": "Handy des Patienten",
+    "threadSys": "Wählen Sie oben einen Patienten, um seinen SMS-Verlauf zu sehen."
+  },
+  "es": {
+    "locale": "es-ES",
+    "yes": "SÍ",
+    "no": "NO",
+    "clinicFallback": "Clínica",
+    "reminder": "[{clinic}] Recordatorio: su cita es mañana, {date} a las {time}. Responda {yes} si va a venir, o {no} si no puede venir.",
+    "rebook": "Gracias, su cita queda cancelada. Para acordar una nueva hora, llame al {phone} o nos pondremos en contacto con usted.",
+    "offer": "[{clinic}] ¡Hola! Se ha liberado un hueco mañana, {date} a las {time} ({proc}). ¿Quiere reservarlo? Responda {yes} si le viene bien, o {no} si no.",
+    "chips": {
+      "wait": "En espera",
+      "sent": "Enviado",
+      "ok": "✓ Confirmada",
+      "no": "Liberado",
+      "refill": "✓ Cubierto desde la lista"
+    },
+    "delTitle": "Eliminar",
+    "gCount": "Paso {n} de 5",
+    "g1": "<b>Paso 1 — citas de mañana.</b> Así se ve el día de mañana en su clínica. Si quiere, escriba sus propias citas reales. Después pulse el botón verde <b>«Enviar recordatorios»</b>.",
+    "g2": "<b>Paso 2 — el SMS al paciente.</b> Cada paciente acaba de recibir un SMS como este: lo ve en la pantalla del teléfono. Ahora <b>haga de paciente</b>: elija un paciente encima del teléfono y responda <b>{yes}</b> o <b>{no}</b>. Le recomendamos probar también el «{no}»: ahí se ve el beneficio principal.",
+    "g3": "<b>Paso 3 — un hueco se ha liberado.</b> La respuesta «{no}» llegó hoy, así que la clínica lo sabe a tiempo: mañana a las {time} el sillón estará libre, marcado en amarillo. Normalmente la clínica se entera solo cuando el paciente no aparece. Ahora pulse <b>«Ofrecer el hueco»</b> en la lista de espera.",
+    "g4": "<b>Paso 4 — la oferta a la lista de espera.</b> La paciente que espera en la lista acaba de recibir un SMS con la oferta: ve su conversación en el teléfono. Responda en su lugar: pulse <b>{yes}</b>.",
+    "g5": "<b>Paso 5 — el resultado.</b> El hueco que habría quedado vacío está cubierto y la clínica no perdió el valor de la visita. Así funciona el servicio cada día: automáticamente, sin trabajo extra para recepción. En el piloto lo medimos durante un mes con las cifras reales de su clínica.",
+    "waitTab": "lista de espera",
+    "phoneSubWait": "Lista de espera",
+    "phoneSubAppt": "Cita mañana · {time}",
+    "replyQ": "Responder como el paciente ({name}):",
+    "sendDone": "Recordatorios enviados ✓",
+    "offerBooked": "✓ Hueco cubierto",
+    "offerSent": "Oferta enviada…",
+    "offerBtn": "Ofrecer el hueco de las {time}",
+    "bookedMsg": "[{clinic}] ¡Gracias! Su cita queda reservada para mañana, {date} a las {time}. ¡Le esperamos!",
+    "declineMsg": "Entendido, ¡gracias por responder! Le avisaremos si se libera otro hueco.",
+    "resultRefill1": "{n} hueco liberado → cubierto desde la lista de espera",
+    "resultRefillN": "{n} huecos liberados → cubiertos desde la lista de espera",
+    "resultAllOk": "Todas las visitas confirmadas: ningún hueco queda vacío",
+    "moneyDetail1": "{n} visita salvada × {avg} € (valor medio de una visita)",
+    "moneyDetailN": "{n} visitas salvadas × {avg} € (valor medio de una visita)",
+    "moneyMonth": "Si ocurre cada día laborable: ≈ {amount} € al mes",
+    "appts": [
+      [
+        "Ana",
+        "Higiene"
+      ],
+      [
+        "Juan",
+        "Consulta"
+      ],
+      [
+        "Marta",
+        "Empaste"
+      ],
+      [
+        "Pedro",
+        "Prótesis"
+      ],
+      [
+        "Elena",
+        "Higiene"
+      ],
+      [
+        "Roberto",
+        "Revisión de implante"
+      ]
+    ],
+    "waitName": "Lucía",
+    "waitWants": "Higiene — cualquier hueco libre",
+    "phoneTitle": "Mensajes",
+    "phoneSub": "Teléfono del paciente",
+    "threadSys": "Elija un paciente arriba para ver su conversación por SMS."
+  },
+  "fr": {
+    "locale": "fr-FR",
+    "yes": "OUI",
+    "no": "NON",
+    "clinicFallback": "Cabinet",
+    "reminder": "[{clinic}] Rappel : votre rendez-vous est demain, {date} à {time}. Répondez {yes} si vous venez, ou {no} si vous ne pouvez pas venir.",
+    "rebook": "Merci, votre rendez-vous est annulé. Pour convenir d’un nouvel horaire, appelez le {phone} ou nous vous contacterons.",
+    "offer": "[{clinic}] Bonjour ! Un créneau s’est libéré demain, {date} à {time} ({proc}). Souhaitez-vous le réserver ? Répondez {yes} si cela vous convient, ou {no} sinon.",
+    "chips": {
+      "wait": "En attente",
+      "sent": "Envoyé",
+      "ok": "✓ Confirmé",
+      "no": "Libéré",
+      "refill": "✓ Rempli depuis la liste"
+    },
+    "delTitle": "Supprimer",
+    "gCount": "Étape {n} sur 5",
+    "g1": "<b>Étape 1 — les rendez-vous de demain.</b> Voici à quoi ressemble la journée de demain dans votre cabinet. Si vous le souhaitez, saisissez vos propres rendez-vous réels. Puis appuyez sur le bouton vert <b>« Envoyer les rappels »</b>.",
+    "g2": "<b>Étape 2 — le SMS au patient.</b> Chaque patient vient de recevoir un SMS comme celui-ci — vous le voyez sur l’écran du téléphone. Maintenant, <b>jouez le patient</b> : choisissez un patient au-dessus du téléphone et répondez <b>{yes}</b> ou <b>{no}</b>. Nous vous conseillons d’essayer aussi « {no} » — c’est là que se voit le principal bénéfice.",
+    "g3": "<b>Étape 3 — un créneau s’est libéré.</b> La réponse « {no} » est arrivée dès aujourd’hui, le cabinet le sait donc à temps : demain à {time}, le fauteuil sera libre — surligné en jaune. Normalement, le cabinet ne l’apprend que lorsque le patient ne vient pas. Appuyez maintenant sur <b>« Proposer le créneau »</b> dans la liste d’attente.",
+    "g4": "<b>Étape 4 — l’offre à la liste d’attente.</b> La patiente en attente vient de recevoir un SMS avec l’offre — vous voyez sa conversation sur le téléphone. Répondez à sa place : appuyez sur <b>{yes}</b>.",
+    "g5": "<b>Étape 5 — le résultat.</b> Le créneau qui serait resté vide est rempli, et le cabinet n’a pas perdu la valeur du rendez-vous. C’est ainsi que le service fonctionne chaque jour — automatiquement, sans travail supplémentaire pour l’accueil. Pendant le pilote, nous le mesurons un mois avec les vrais chiffres de votre cabinet.",
+    "waitTab": "liste d’attente",
+    "phoneSubWait": "Liste d’attente",
+    "phoneSubAppt": "Rendez-vous demain · {time}",
+    "replyQ": "Répondre en tant que patient ({name}) :",
+    "sendDone": "Rappels envoyés ✓",
+    "offerBooked": "✓ Créneau rempli",
+    "offerSent": "Offre envoyée…",
+    "offerBtn": "Proposer le créneau de {time}",
+    "bookedMsg": "[{clinic}] Merci ! Votre rendez-vous est réservé pour demain, {date} à {time}. À demain !",
+    "declineMsg": "Bien noté, merci pour votre réponse ! Nous vous préviendrons si un autre créneau se libère.",
+    "resultRefill1": "{n} créneau libéré → rempli depuis la liste d’attente",
+    "resultRefillN": "{n} créneaux libérés → remplis depuis la liste d’attente",
+    "resultAllOk": "Tous les rendez-vous confirmés — aucun créneau ne reste vide",
+    "moneyDetail1": "{n} rendez-vous sauvé × {avg} € (valeur moyenne d’un rendez-vous)",
+    "moneyDetailN": "{n} rendez-vous sauvés × {avg} € (valeur moyenne d’un rendez-vous)",
+    "moneyMonth": "Si cela arrive chaque jour ouvrable : ≈ {amount} € par mois",
+    "appts": [
+      [
+        "Anna",
+        "Détartrage"
+      ],
+      [
+        "Jean",
+        "Consultation"
+      ],
+      [
+        "Marta",
+        "Plombage"
+      ],
+      [
+        "Pierre",
+        "Prothèse"
+      ],
+      [
+        "Élise",
+        "Détartrage"
+      ],
+      [
+        "Robert",
+        "Contrôle d’implant"
+      ]
+    ],
+    "waitName": "Léa",
+    "waitWants": "Détartrage — n’importe quel créneau libre",
+    "phoneTitle": "Messages",
+    "phoneSub": "Téléphone du patient",
+    "threadSys": "Choisissez un patient ci-dessus pour voir sa conversation SMS."
+  },
+  "pl": {
+    "locale": "pl-PL",
+    "yes": "TAK",
+    "no": "NIE",
+    "clinicFallback": "Klinika",
+    "reminder": "[{clinic}] Przypomnienie: Twoja wizyta jest jutro, {date} o {time}. Odpowiedz {yes}, jeśli przyjdziesz, albo {no}, jeśli nie możesz przyjść.",
+    "rebook": "Dziękujemy, wizyta została odwołana. Aby umówić nowy termin, zadzwoń pod {phone} albo my się z Tobą skontaktujemy.",
+    "offer": "[{clinic}] Dzień dobry! Zwolnił się termin jutro, {date} o {time} ({proc}). Czy chcesz go zarezerwować? Odpowiedz {yes}, jeśli Ci pasuje, albo {no}, jeśli nie.",
+    "chips": {
+      "wait": "Oczekuje",
+      "sent": "Wysłano",
+      "ok": "✓ Potwierdzona",
+      "no": "Zwolniony",
+      "refill": "✓ Obsadzony z listy"
+    },
+    "delTitle": "Usuń",
+    "gCount": "Krok {n} z 5",
+    "g1": "<b>Krok 1 — wizyty na jutro.</b> Tak wygląda jutrzejszy dzień w Twojej klinice. Jeśli chcesz, wpisz własne, prawdziwe wizyty. Potem naciśnij zielony przycisk <b>„Wyślij przypomnienia”</b>.",
+    "g2": "<b>Krok 2 — SMS do pacjenta.</b> Każdy pacjent właśnie otrzymał takiego SMS-a — widzisz go na ekranie telefonu. Teraz <b>wciel się w pacjenta</b>: wybierz pacjenta nad telefonem i odpowiedz <b>{yes}</b> albo <b>{no}</b>. Polecamy spróbować też „{no}” — wtedy zobaczysz główną korzyść.",
+    "g3": "<b>Krok 3 — termin się zwolnił.</b> Odpowiedź „{no}” przyszła już dziś, więc klinika wie na czas: jutro o {time} fotel będzie wolny — oznaczony na żółto. Zwykle klinika dowiaduje się o tym dopiero, gdy pacjent się nie pojawia. Teraz naciśnij <b>„Zaproponuj termin”</b> na liście oczekujących.",
+    "g4": "<b>Krok 4 — propozycja dla listy oczekujących.</b> Pacjentka z listy właśnie otrzymała SMS z propozycją — jej rozmowę widzisz na telefonie. Odpowiedz w jej imieniu: naciśnij <b>{yes}</b>.",
+    "g5": "<b>Krok 5 — wynik.</b> Termin, który zostałby pusty, jest obsadzony, a klinika nie straciła wartości wizyty. Tak usługa działa każdego dnia — automatycznie, bez dodatkowej pracy recepcji. W pilotażu mierzymy to przez miesiąc na prawdziwych liczbach Twojej kliniki.",
+    "waitTab": "lista oczekujących",
+    "phoneSubWait": "Lista oczekujących",
+    "phoneSubAppt": "Wizyta jutro · {time}",
+    "replyQ": "Odpowiedz jako pacjent ({name}):",
+    "sendDone": "Przypomnienia wysłane ✓",
+    "offerBooked": "✓ Termin obsadzony",
+    "offerSent": "Propozycja wysłana…",
+    "offerBtn": "Zaproponuj termin {time}",
+    "bookedMsg": "[{clinic}] Dziękujemy! Twoja wizyta jest zarezerwowana na jutro, {date} o {time}. Do zobaczenia!",
+    "declineMsg": "Rozumiemy, dziękujemy za odpowiedź! Damy znać, jeśli zwolni się inny termin.",
+    "resultRefill1": "{n} zwolniony termin → obsadzony z listy oczekujących",
+    "resultRefillN": "{n} zwolnione terminy → obsadzone z listy oczekujących",
+    "resultAllOk": "Wszystkie wizyty potwierdzone — żaden termin nie zostaje pusty",
+    "moneyDetail1": "{n} uratowana wizyta × {avg} € (średnia wartość wizyty)",
+    "moneyDetailN": "{n} uratowane wizyty × {avg} € (średnia wartość wizyty)",
+    "moneyMonth": "Jeśli tak każdego dnia roboczego: ≈ {amount} € miesięcznie",
+    "appts": [
+      [
+        "Anna",
+        "Higienizacja"
+      ],
+      [
+        "Jan",
+        "Konsultacja"
+      ],
+      [
+        "Marta",
+        "Plomba"
+      ],
+      [
+        "Piotr",
+        "Protetyka"
+      ],
+      [
+        "Elżbieta",
+        "Higienizacja"
+      ],
+      [
+        "Robert",
+        "Kontrola implantu"
+      ]
+    ],
+    "waitName": "Lidia",
+    "waitWants": "Higienizacja — dowolny wolny termin",
+    "phoneTitle": "Wiadomości",
+    "phoneSub": "Telefon pacjenta",
+    "threadSys": "Wybierz pacjenta powyżej, aby zobaczyć jego rozmowę SMS."
+  },
+  "tr": {
+    "locale": "tr-TR",
+    "yes": "EVET",
+    "no": "HAYIR",
+    "clinicFallback": "Klinik",
+    "reminder": "[{clinic}] Hatırlatma: randevunuz yarın, {date} saat {time}. Gelecekseniz {yes}, gelemeyecekseniz {no} yazıp yanıtlayın.",
+    "rebook": "Teşekkürler, randevunuz iptal edildi. Yeni bir saat ayarlamak için {phone} numarasını arayın ya da biz sizinle iletişime geçelim.",
+    "offer": "[{clinic}] Merhaba! Yarın, {date} saat {time} ({proc}) için bir saat boşaldı. Rezerve etmek ister misiniz? Size uyuyorsa {yes}, uymuyorsa {no} yazıp yanıtlayın.",
+    "chips": {
+      "wait": "Bekliyor",
+      "sent": "Gönderildi",
+      "ok": "✓ Onaylandı",
+      "no": "Boşaldı",
+      "refill": "✓ Listeden dolduruldu"
+    },
+    "delTitle": "Sil",
+    "gCount": "Adım {n} / 5",
+    "g1": "<b>Adım 1 — yarınki randevular.</b> Kliniğinizde yarın böyle görünüyor. İsterseniz kendi gerçek randevularınızı yazın. Sonra yeşil <b>“Hatırlatmaları gönder”</b> düğmesine basın.",
+    "g2": "<b>Adım 2 — hastaya SMS.</b> Her hasta az önce böyle bir SMS aldı — telefon ekranında görüyorsunuz. Şimdi <b>hasta rolünü oynayın</b>: telefonun üstünden bir hasta seçin ve <b>{yes}</b> ya da <b>{no}</b> diye yanıtlayın. “{no}”yu da denemenizi öneririz — asıl fayda orada görünür.",
+    "g3": "<b>Adım 3 — bir saat boşaldı.</b> “{no}” yanıtı bugünden geldi, klinik zamanında biliyor: yarın saat {time} koltuk boş olacak — sarıyla işaretlendi. Normalde klinik bunu ancak hasta gelmeyince öğrenir. Şimdi bekleme listesinde <b>“Saati teklif et”</b>e basın.",
+    "g4": "<b>Adım 4 — bekleme listesine teklif.</b> Sırada bekleyen hasta az önce teklif içeren bir SMS aldı — konuşmasını telefonda görüyorsunuz. Onun yerine yanıtlayın: <b>{yes}</b>e basın.",
+    "g5": "<b>Adım 5 — sonuç.</b> Boş kalacak saat dolduruldu ve klinik ziyaretin değerini kaybetmedi. Hizmet her gün böyle çalışır — otomatik olarak, resepsiyona ek iş çıkarmadan. Pilotda bunu bir ay boyunca kliniğinizin gerçek rakamlarıyla ölçeriz.",
+    "waitTab": "bekleme listesi",
+    "phoneSubWait": "Bekleme listesi",
+    "phoneSubAppt": "Yarın ziyaret · {time}",
+    "replyQ": "Hasta olarak yanıt ver ({name}):",
+    "sendDone": "Hatırlatmalar gönderildi ✓",
+    "offerBooked": "✓ Saat dolduruldu",
+    "offerSent": "Teklif gönderildi…",
+    "offerBtn": "{time} saatini teklif et",
+    "bookedMsg": "[{clinic}] Teşekkürler! Randevunuz yarın, {date} saat {time} için rezerve edildi. Sizi bekliyoruz!",
+    "declineMsg": "Anlaşıldı, yanıtınız için teşekkürler! Başka bir saat boşalırsa haber veririz.",
+    "resultRefill1": "{n} boşalan saat → bekleme listesinden dolduruldu",
+    "resultRefillN": "{n} boşalan saat → bekleme listesinden dolduruldu",
+    "resultAllOk": "Tüm ziyaretler onaylandı — hiçbir saat boş kalmıyor",
+    "moneyDetail1": "{n} kurtarılan ziyaret × {avg} € (ortalama ziyaret değeri)",
+    "moneyDetailN": "{n} kurtarılan ziyaret × {avg} € (ortalama ziyaret değeri)",
+    "moneyMonth": "Her iş günü böyle olursa: ayda ≈ {amount} €",
+    "appts": [
+      [
+        "Ayşe",
+        "Hijyen"
+      ],
+      [
+        "Murat",
+        "Muayene"
+      ],
+      [
+        "Merve",
+        "Dolgu"
+      ],
+      [
+        "Peter",
+        "Protez"
+      ],
+      [
+        "Elif",
+        "Hijyen"
+      ],
+      [
+        "Robert",
+        "İmplant kontrolü"
+      ]
+    ],
+    "waitName": "Leyla",
+    "waitWants": "Hijyen — boş olan herhangi bir saat",
+    "phoneTitle": "Mesajlar",
+    "phoneSub": "Hastanın telefonu",
+    "threadSys": "SMS konuşmasını görmek için yukarıdan bir hasta seçin."
+  },
+  "et": {
+    "locale": "et-EE",
+    "yes": "JAH",
+    "no": "EI",
+    "clinicFallback": "Kliinik",
+    "reminder": "[{clinic}] Meeldetuletus: teie visiit on homme, {date} kell {time}. Vastake {yes}, kui tulete, või {no}, kui te ei saa tulla.",
+    "rebook": "Aitäh, visiit on tühistatud. Uue aja kokkuleppimiseks helistage {phone} või võtame teiega ise ühendust.",
+    "offer": "[{clinic}] Tere! Homme, {date} kell {time} ({proc}) vabanes üks aeg. Kas soovite selle broneerida? Vastake {yes}, kui sobib, või {no}, kui ei sobi.",
+    "chips": {
+      "wait": "Ootab",
+      "sent": "Saadetud",
+      "ok": "✓ Kinnitatud",
+      "no": "Vabanenud",
+      "refill": "✓ Täidetud järjekorrast"
+    },
+    "delTitle": "Kustuta",
+    "gCount": "Samm {n} / 5",
+    "g1": "<b>Samm 1 — homse päeva vastuvõtud.</b> Nii näeb teie kliiniku homne päev välja. Kui soovite, sisestage oma päris vastuvõtud. Seejärel vajutage rohelist nuppu <b>«Saada meeldetuletused»</b>.",
+    "g2": "<b>Samm 2 — SMS patsiendile.</b> Iga patsient sai just sellise SMS-i — näete seda telefoni ekraanil. Nüüd <b>mängige patsienti</b>: valige telefoni kohalt patsient ja vastake <b>{yes}</b> või <b>{no}</b>. Soovitame proovida ka «{no}» — siis näete peamist kasu.",
+    "g3": "<b>Samm 3 — aeg vabanes.</b> Vastus «{no}» saabus juba täna, nii et kliinik teab õigel ajal: homme kell {time} on tool vaba — märgitud kollasega. Tavaliselt saab kliinik sellest teada alles siis, kui patsient kohale ei ilmu. Nüüd vajutage ootejärjekorras <b>«Paku aega»</b>.",
+    "g4": "<b>Samm 4 — pakkumine ootejärjekorrale.</b> Järjekorras ootav patsient sai just pakkumisega SMS-i — tema vestlust näete telefonis. Vastake tema eest: vajutage <b>{yes}</b>.",
+    "g5": "<b>Samm 5 — tulemus.</b> Aeg, mis oleks tühjaks jäänud, on täidetud ja kliinik ei kaotanud visiidi väärtust. Nii töötab teenus iga päev — automaatselt, ilma registratuuri lisatööta. Piloodis mõõdame seda ühe kuu teie kliiniku päris numbritega.",
+    "waitTab": "ootejärjekord",
+    "phoneSubWait": "Ootejärjekord",
+    "phoneSubAppt": "Visiit homme · {time}",
+    "replyQ": "Vasta patsiendina ({name}):",
+    "sendDone": "Meeldetuletused saadetud ✓",
+    "offerBooked": "✓ Aeg täidetud",
+    "offerSent": "Pakkumine saadetud…",
+    "offerBtn": "Paku kella {time} aega",
+    "bookedMsg": "[{clinic}] Aitäh! Teie visiit on broneeritud homseks, {date} kell {time}. Ootame teid!",
+    "declineMsg": "Arusaadav, aitäh vastuse eest! Anname teada, kui vabaneb mõni muu aeg.",
+    "resultRefill1": "{n} vabanenud aeg → täidetud ootejärjekorrast",
+    "resultRefillN": "{n} vabanenud aega → täidetud ootejärjekorrast",
+    "resultAllOk": "Kõik visiidid kinnitatud — ükski aeg ei jää tühjaks",
+    "moneyDetail1": "{n} päästetud visiit × {avg} € (visiidi keskmine väärtus)",
+    "moneyDetailN": "{n} päästetud visiiti × {avg} € (visiidi keskmine väärtus)",
+    "moneyMonth": "Kui nii igal tööpäeval: ≈ {amount} € kuus",
+    "appts": [
+      [
+        "Anna",
+        "Hügieen"
+      ],
+      [
+        "Jaan",
+        "Konsultatsioon"
+      ],
+      [
+        "Marta",
+        "Plommimine"
+      ],
+      [
+        "Peeter",
+        "Proteesimine"
+      ],
+      [
+        "Eliina",
+        "Hügieen"
+      ],
+      [
+        "Robert",
+        "Implantaadi kontroll"
+      ]
+    ],
+    "waitName": "Liisa",
+    "waitWants": "Hügieen — ükskõik milline vaba aeg",
+    "phoneTitle": "Sõnumid",
+    "phoneSub": "Patsiendi telefon",
+    "threadSys": "Valige ülal patsient, et näha tema SMS-vestlust."
+  },
+  "lt": {
+    "locale": "lt-LT",
+    "yes": "TAIP",
+    "no": "NE",
+    "clinicFallback": "Klinika",
+    "reminder": "[{clinic}] Priminimas: jūsų vizitas yra rytoj, {date} {time} val. Atsakykite {yes}, jei atvyksite, arba {no}, jei atvykti negalite.",
+    "rebook": "Ačiū, vizitas atšauktas. Dėl naujo laiko skambinkite {phone} arba mes su jumis susisieksime.",
+    "offer": "[{clinic}] Sveiki! Rytoj, {date} {time} val. ({proc}) atsilaisvino laikas. Ar norite jį rezervuoti? Atsakykite {yes}, jei tinka, arba {no}, jei netinka.",
+    "chips": {
+      "wait": "Laukia",
+      "sent": "Išsiųsta",
+      "ok": "✓ Patvirtinta",
+      "no": "Atlaisvinta",
+      "refill": "✓ Užpildyta iš sąrašo"
+    },
+    "delTitle": "Ištrinti",
+    "gCount": "{n} žingsnis iš 5",
+    "g1": "<b>1 žingsnis — rytojaus vizitai.</b> Taip atrodo jūsų klinikos rytojus. Jei norite, įveskite savo tikrus vizitus. Tada spauskite žalią mygtuką <b>„Siųsti priminimus“</b>.",
+    "g2": "<b>2 žingsnis — SMS pacientui.</b> Kiekvienas pacientas ką tik gavo tokią SMS žinutę — ją matote telefono ekrane. Dabar <b>suvaidinkite pacientą</b>: pasirinkite pacientą virš telefono ir atsakykite <b>{yes}</b> arba <b>{no}</b>. Rekomenduojame išbandyti ir „{no}“ — tada pamatysite pagrindinę naudą.",
+    "g3": "<b>3 žingsnis — laikas atsilaisvino.</b> Atsakymas „{no}“ atėjo jau šiandien, todėl klinika žino laiku: rytoj {time} val. kėdė bus laisva — pažymėta geltonai. Paprastai klinika tai sužino tik tada, kai pacientas neatvyksta. Dabar spauskite <b>„Siūlyti laiką“</b> laukiančiųjų sąraše.",
+    "g4": "<b>4 žingsnis — pasiūlymas laukiančiųjų sąrašui.</b> Eilėje laukianti pacientė ką tik gavo SMS su pasiūlymu — jos pokalbį matote telefone. Atsakykite už ją: spauskite <b>{yes}</b>.",
+    "g5": "<b>5 žingsnis — rezultatas.</b> Laikas, kuris būtų likęs tuščias, užpildytas, o klinika neprarado vizito vertės. Taip paslauga veikia kiekvieną dieną — automatiškai, be papildomo darbo registratūrai. Bandomąjį mėnesį tai matuojame pagal tikrus jūsų klinikos skaičius.",
+    "waitTab": "laukiančiųjų sąrašas",
+    "phoneSubWait": "Laukiančiųjų sąrašas",
+    "phoneSubAppt": "Vizitas rytoj · {time}",
+    "replyQ": "Atsakyti kaip pacientui ({name}):",
+    "sendDone": "Priminimai išsiųsti ✓",
+    "offerBooked": "✓ Laikas užpildytas",
+    "offerSent": "Pasiūlymas išsiųstas…",
+    "offerBtn": "Siūlyti {time} val. laiką",
+    "bookedMsg": "[{clinic}] Ačiū! Jūsų vizitas rezervuotas rytoj, {date} {time} val. Lauksime jūsų!",
+    "declineMsg": "Suprantame, ačiū už atsakymą! Pranešime, jei atsilaisvins kitas laikas.",
+    "resultRefill1": "{n} atlaisvintas laikas → užpildytas iš laukiančiųjų sąrašo",
+    "resultRefillN": "{n} atlaisvinti laikai → užpildyti iš laukiančiųjų sąrašo",
+    "resultAllOk": "Visi vizitai patvirtinti — nė vienas laikas nelieka tuščias",
+    "moneyDetail1": "{n} išgelbėtas vizitas × {avg} € (vidutinė vizito vertė)",
+    "moneyDetailN": "{n} išgelbėti vizitai × {avg} € (vidutinė vizito vertė)",
+    "moneyMonth": "Jei taip kiekvieną darbo dieną: ≈ {amount} € per mėnesį",
+    "appts": [
+      [
+        "Ona",
+        "Higiena"
+      ],
+      [
+        "Jonas",
+        "Konsultacija"
+      ],
+      [
+        "Marta",
+        "Plombavimas"
+      ],
+      [
+        "Petras",
+        "Protezavimas"
+      ],
+      [
+        "Elena",
+        "Higiena"
+      ],
+      [
+        "Robertas",
+        "Implanto patikra"
+      ]
+    ],
+    "waitName": "Lina",
+    "waitWants": "Higiena — bet koks laisvas laikas",
+    "phoneTitle": "Žinutės",
+    "phoneSub": "Paciento telefonas",
+    "threadSys": "Pasirinkite pacientą viršuje, kad matytumėte jo SMS pokalbį."
+  },
+  "zh": {
+    "locale": "zh-CN",
+    "yes": "是",
+    "no": "否",
+    "clinicFallback": "诊所",
+    "reminder": "[{clinic}] 提醒：您的预约在明天（{date}）{time}。如果您能来，请回复{yes}；如果不能来，请回复{no}。",
+    "rebook": "谢谢，您的预约已取消。如需改约，请致电 {phone}，或我们会与您联系。",
+    "offer": "[{clinic}] 您好！明天（{date}）{time}（{proc}）有一个时段空出。您想预订吗？如果合适请回复{yes}，不合适请回复{no}。",
+    "chips": {
+      "wait": "等待中",
+      "sent": "已发送",
+      "ok": "✓ 已确认",
+      "no": "已释放",
+      "refill": "✓ 已由名单填补"
+    },
+    "delTitle": "删除",
+    "gCount": "第 {n} 步，共 5 步",
+    "g1": "<b>第 1 步 — 明天的预约。</b>这就是您诊所明天的安排。如果愿意，请输入您自己的真实预约。然后点击绿色按钮<b>“发送提醒”</b>。",
+    "g2": "<b>第 2 步 — 给患者的短信。</b>每位患者刚刚都收到了这样一条短信 — 您可以在手机屏幕上看到。现在<b>扮演患者</b>：在手机上方选择一位患者，回复<b>{yes}</b>或<b>{no}</b>。建议也试试回复“{no}” — 那样能看到主要好处。",
+    "g3": "<b>第 3 步 — 时段已释放。</b>“{no}”的回复今天就已收到，所以诊所提前知道：明天 {time} 牙椅将空闲 — 已用黄色标出。通常诊所要等到患者没来才知道。现在点击候诊名单中的<b>“提供时段”</b>。",
+    "g4": "<b>第 4 步 — 向候诊名单发出邀请。</b>排队等候的患者刚刚收到了邀请短信 — 您可以在手机上看到她的对话。替她回复：点击<b>{yes}</b>。",
+    "g5": "<b>第 5 步 — 结果。</b>原本会空着的时段已被填补，诊所没有损失这次就诊的价值。该服务每天都这样运作 — 自动运行，前台无需额外工作。试点期间，我们会用您诊所的真实数据测量一个月。",
+    "waitTab": "候诊名单",
+    "phoneSubWait": "候诊名单",
+    "phoneSubAppt": "明天就诊 · {time}",
+    "replyQ": "以患者身份回复（{name}）：",
+    "sendDone": "提醒已发送 ✓",
+    "offerBooked": "✓ 时段已填补",
+    "offerSent": "邀请已发送…",
+    "offerBtn": "提供 {time} 时段",
+    "bookedMsg": "[{clinic}] 谢谢！您的预约已订在明天（{date}）{time}。期待您的到来！",
+    "declineMsg": "明白，谢谢您的回复！如果有其他时段空出，我们会通知您。",
+    "resultRefill1": "{n} 个释放时段 → 已由候诊名单填补",
+    "resultRefillN": "{n} 个释放时段 → 已由候诊名单填补",
+    "resultAllOk": "所有就诊均已确认 — 没有时段空着",
+    "moneyDetail1": "{n} 次挽回的就诊 × €{avg}（平均就诊价值）",
+    "moneyDetailN": "{n} 次挽回的就诊 × €{avg}（平均就诊价值）",
+    "moneyMonth": "如果每个工作日都如此：每月约 €{amount}",
+    "appts": [
+      [
+        "安娜",
+        "洁牙"
+      ],
+      [
+        "约翰",
+        "咨询"
+      ],
+      [
+        "玛尔塔",
+        "补牙"
+      ],
+      [
+        "彼得",
+        "义齿"
+      ],
+      [
+        "埃琳娜",
+        "洁牙"
+      ],
+      [
+        "罗伯特",
+        "种植体检查"
+      ]
+    ],
+    "waitName": "丽莎",
+    "waitWants": "洁牙 — 任何空闲时段",
+    "phoneTitle": "短信",
+    "phoneSub": "患者的手机",
+    "threadSys": "在上方选择一位患者，查看其短信对话。"
+  },
+  "hi": {
+    "locale": "hi-IN",
+    "yes": "हाँ",
+    "no": "नहीं",
+    "clinicFallback": "क्लिनिक",
+    "reminder": "[{clinic}] रिमाइंडर: आपका अपॉइंटमेंट कल, {date} को {time} बजे है। यदि आप आ रहे हैं तो {yes} लिखकर जवाब दें, या नहीं आ सकते तो {no} लिखें।",
+    "rebook": "धन्यवाद, आपका अपॉइंटमेंट रद्द कर दिया गया है। नया समय तय करने के लिए {phone} पर कॉल करें या हम आपसे संपर्क करेंगे।",
+    "offer": "[{clinic}] नमस्ते! कल, {date} को {time} बजे ({proc}) का समय खाली हुआ है। क्या आप इसे बुक करना चाहेंगे? यदि समय ठीक है तो {yes} लिखकर जवाब दें, नहीं तो {no} लिखें।",
+    "chips": {
+      "wait": "प्रतीक्षा में",
+      "sent": "भेजा गया",
+      "ok": "✓ पुष्ट",
+      "no": "खाली हुआ",
+      "refill": "✓ सूची से भरा गया"
+    },
+    "delTitle": "हटाएँ",
+    "gCount": "चरण {n} / 5",
+    "g1": "<b>चरण 1 — कल के अपॉइंटमेंट।</b> आपके क्लिनिक में कल का दिन ऐसा दिखता है। यदि चाहें तो अपने असली अपॉइंटमेंट लिखें। फिर हरा बटन <b>“रिमाइंडर भेजें”</b> दबाएँ।",
+    "g2": "<b>चरण 2 — मरीज़ को SMS।</b> हर मरीज़ को अभी ऐसा ही SMS मिला है — आप उसे फ़ोन स्क्रीन पर देख सकते हैं। अब <b>मरीज़ बनकर</b> खेलें: फ़ोन के ऊपर से मरीज़ चुनें और <b>{yes}</b> या <b>{no}</b> जवाब दें। हम “{no}” भी आज़माने की सलाह देते हैं — मुख्य लाभ वहीं दिखता है।",
+    "g3": "<b>चरण 3 — समय खाली हुआ।</b> “{no}” जवाब आज ही आ गया, इसलिए क्लिनिक को समय पर पता है: कल {time} बजे कुर्सी खाली रहेगी — पीले रंग में चिह्नित। आमतौर पर क्लिनिक को यह तब पता चलता है जब मरीज़ आता ही नहीं। अब प्रतीक्षा सूची में <b>“समय पेश करें”</b> दबाएँ।",
+    "g4": "<b>चरण 4 — प्रतीक्षा सूची को प्रस्ताव।</b> कतार में प्रतीक्षा कर रही मरीज़ को अभी प्रस्ताव वाला SMS मिला है — उनकी बातचीत आप फ़ोन पर देख सकते हैं। उनकी ओर से जवाब दें: <b>{yes}</b> दबाएँ।",
+    "g5": "<b>चरण 5 — परिणाम।</b> जो समय खाली रह जाता, वह भर गया और क्लिनिक ने विज़िट का मूल्य नहीं खोया। सेवा हर दिन ऐसे ही काम करती है — अपने आप, रिसेप्शन के लिए बिना अतिरिक्त काम के। पायलट में हम इसे एक महीने तक आपके क्लिनिक के असली आँकड़ों से मापते हैं।",
+    "waitTab": "प्रतीक्षा सूची",
+    "phoneSubWait": "प्रतीक्षा सूची",
+    "phoneSubAppt": "कल विज़िट · {time}",
+    "replyQ": "मरीज़ बनकर जवाब दें ({name}):",
+    "sendDone": "रिमाइंडर भेजे गए ✓",
+    "offerBooked": "✓ समय भर गया",
+    "offerSent": "प्रस्ताव भेजा गया…",
+    "offerBtn": "{time} बजे का समय पेश करें",
+    "bookedMsg": "[{clinic}] धन्यवाद! आपका अपॉइंटमेंट कल, {date} को {time} बजे के लिए बुक है। हम आपकी प्रतीक्षा करेंगे!",
+    "declineMsg": "समझ गए, जवाब के लिए धन्यवाद! यदि कोई और समय खाली हुआ तो हम बता देंगे।",
+    "resultRefill1": "{n} खाली समय → प्रतीक्षा सूची से भरा गया",
+    "resultRefillN": "{n} खाली समय → प्रतीक्षा सूची से भरे गए",
+    "resultAllOk": "सभी विज़िट पुष्ट — कोई समय खाली नहीं रहता",
+    "moneyDetail1": "{n} बचाई गई विज़िट × €{avg} (औसत विज़िट मूल्य)",
+    "moneyDetailN": "{n} बचाई गई विज़िट × €{avg} (औसत विज़िट मूल्य)",
+    "moneyMonth": "यदि हर कार्यदिवस ऐसा हो: महीने में ≈ €{amount}",
+    "appts": [
+      [
+        "अन्ना",
+        "हाइजीन"
+      ],
+      [
+        "जॉन",
+        "परामर्श"
+      ],
+      [
+        "मार्ता",
+        "फिलिंग"
+      ],
+      [
+        "पीटर",
+        "प्रोस्थेटिक्स"
+      ],
+      [
+        "एलेना",
+        "हाइजीन"
+      ],
+      [
+        "रॉबर्ट",
+        "इम्प्लांट जाँच"
+      ]
+    ],
+    "waitName": "लीज़ा",
+    "waitWants": "हाइजीन — कोई भी खाली समय",
+    "phoneTitle": "संदेश",
+    "phoneSub": "मरीज़ का फ़ोन",
+    "threadSys": "उनकी SMS बातचीत देखने के लिए ऊपर से मरीज़ चुनें।"
+  }
+};
 
-  /* ---------- Dates: tomorrow, in Latvian ---------- */
-  var WEEKDAYS = ["svētdien","pirmdien","otrdien","trešdien","ceturtdien","piektdien","sestdien"];
-  var MONTHS = ["janvārī","februārī","martā","aprīlī","maijā","jūnijā","jūlijā","augustā","septembrī","oktobrī","novembrī","decembrī"];
-  var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
-  var dateStr = WEEKDAYS[tomorrow.getDay()] + ", " + tomorrow.getDate() + ". " + MONTHS[tomorrow.getMonth()];
-
-  /* ---------- State ---------- */
-  var AVG_VISIT = 70;
-  var appts = [
-    {id:1, time:"09:00", name:"Anna",   proc:"Higiēna",            status:"wait", thread:[], answered:false},
-    {id:2, time:"09:40", name:"Jānis",  proc:"Konsultācija",       status:"wait", thread:[], answered:false},
-    {id:3, time:"10:30", name:"Marta",  proc:"Plombēšana",         status:"wait", thread:[], answered:false},
-    {id:4, time:"11:15", name:"Pēteris",proc:"Protezēšana",        status:"wait", thread:[], answered:false, autoNo:true},
-    {id:5, time:"13:00", name:"Elīna",  proc:"Higiēna",            status:"wait", thread:[], answered:false},
-    {id:6, time:"14:20", name:"Roberts",proc:"Implanta pārbaude",  status:"wait", thread:[], answered:false}
-  ];
-  var waitlist = [
-    {id:"w1", name:"Līga", wants:"Higiēna — jebkurš brīvais laiks", status:"waiting", thread:[], answered:false, offeredAppt:null}
-  ];
-  var nextId = 7;
-  var sent = false;
-  var activeThread = null; /* {kind:'appt'|'wait', id} */
-
-  /* ---------- DOM helpers ---------- */
-  function $(id){ return document.getElementById(id); }
+  function fmt(tpl, vars){
+    return tpl.replace(/\{(\w+)\}/g, function(m, k){
+      return Object.prototype.hasOwnProperty.call(vars, k) ? vars[k] : m;
+    });
+  }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-  function clinicName(){ return $("clinicName").value.trim() || "Klīnika"; }
-  function clinicPhone(){ return $("clinicPhone").value.trim() || ""; }
 
-  function reminderText(a){
-    return "[" + clinicName() + "] Atgādinājums: Jūsu vizīte ir rīt, " + dateStr +
-           " plkst. " + a.time + ". Atbildiet JĀ, ja ieradīsieties, vai NĒ, ja nevarat ierasties.";
-  }
-  function rebookText(){
-    return "Paldies, vizīte atcelta. Lai vienotos par jaunu laiku, zvaniet " + clinicPhone() + " vai mēs ar Jums sazināsimies.";
-  }
-  function offerText(a){
-    return "[" + clinicName() + "] Labdien! Atbrīvojies laiks rīt, " + dateStr + " plkst. " + a.time +
-           " (" + a.proc + "). Vai vēlaties to rezervēt? Atbildiet JĀ, ja der, vai NĒ, ja neder.";
-  }
+  function initDemo(lang){
+    var root = document.getElementById("lang-" + lang);
+    if(!root) return;
+    var L = I18N[lang];
+    function q(sel){ return root.querySelector(sel); }
+    function qa(sel){ return root.querySelectorAll(sel); }
 
-  /* ---------- Appointment list ---------- */
-  var STATUS_CHIP = {
-    wait:  {cls:"wait",   txt:"Gaida"},
-    sent:  {cls:"sent",   txt:"Nosūtīts"},
-    ok:    {cls:"ok",     txt:"✓ Apstiprināta"},
-    no:    {cls:"free",   txt:"Atbrīvots"},
-    refill:{cls:"refill", txt:"✓ Aizpildīts no saraksta"}
-  };
-  function renderAppts(){
-    var wrap = $("apptList"); wrap.innerHTML = "";
-    appts.forEach(function(a){
-      var row = document.createElement("div");
-      row.className = "appt-row" + (a.status==="no" ? " freed" : "") + (a.status==="refill" ? " refilled" : "");
-      var chip = STATUS_CHIP[a.status] || STATUS_CHIP.wait;
-      var displayName = a.status==="refill" && a.refilledBy ? a.refilledBy : a.name;
-      row.innerHTML =
-        '<input type="text" inputmode="numeric" maxlength="5" value="' + esc(a.time) + '" data-f="time" ' + (sent?"disabled":"") + '>' +
-        '<input type="text" value="' + esc(displayName) + '" data-f="name" ' + (sent?"disabled":"") + '>' +
-        '<input type="text" value="' + esc(a.proc) + '" data-f="proc" ' + (sent?"disabled":"") + '>' +
-        '<span class="chip ' + chip.cls + '">' + chip.txt + '</span>' +
-        (sent ? '<span class="del-cell"></span>' : '<button class="del-btn del-cell" type="button" title="Dzēst">×</button>');
-      row.querySelectorAll("input").forEach(function(inp){
-        inp.addEventListener("change", function(){
-          a[inp.getAttribute("data-f")] = inp.value;
+    /* ---------- Date: tomorrow, localized ---------- */
+    var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+    var dateStr;
+    if(lang === "lv"){
+      var WEEKDAYS = ["svētdien","pirmdien","otrdien","trešdien","ceturtdien","piektdien","sestdien"];
+      var MONTHS = ["janvārī","februārī","martā","aprīlī","maijā","jūnijā","jūlijā","augustā","septembrī","oktobrī","novembrī","decembrī"];
+      dateStr = WEEKDAYS[tomorrow.getDay()] + ", " + tomorrow.getDate() + ". " + MONTHS[tomorrow.getMonth()];
+    } else {
+      try {
+        dateStr = new Intl.DateTimeFormat(L.locale, {weekday:"long", day:"numeric", month:"long"}).format(tomorrow);
+      } catch(e) {
+        dateStr = tomorrow.toLocaleDateString();
+      }
+    }
+
+    /* ---------- State ---------- */
+    var AVG_VISIT = 70;
+    var TIMES = ["09:00","09:40","10:30","11:15","13:00","14:20"];
+    var appts = L.appts.map(function(p, i){
+      return {id:i+1, time:TIMES[i], name:p[0], proc:p[1], status:"wait", thread:[], answered:false, autoNo:(i===3)};
+    });
+    var waitlist = [
+      {id:"w1", name:L.waitName, wants:L.waitWants, status:"waiting", thread:[], answered:false, offeredAppt:null}
+    ];
+    var nextId = 7;
+    var sent = false;
+    var activeThread = null;
+
+    function clinicName(){ return q(".js-clinic-name").value.trim() || L.clinicFallback; }
+    function clinicPhone(){ return q(".js-clinic-phone").value.trim() || ""; }
+    function reminderText(a){
+      return fmt(L.reminder, {clinic:clinicName(), date:dateStr, time:a.time, yes:L.yes, no:L.no});
+    }
+    function rebookText(){ return fmt(L.rebook, {phone:clinicPhone()}); }
+    function offerText(a){
+      return fmt(L.offer, {clinic:clinicName(), date:dateStr, time:a.time, proc:a.proc, yes:L.yes, no:L.no});
+    }
+
+    /* ---------- Appointment list ---------- */
+    var CHIP_CLS = {wait:"wait", sent:"sent", ok:"ok", no:"free", refill:"refill"};
+    function renderAppts(){
+      var wrap = q(".js-appt-list"); wrap.innerHTML = "";
+      appts.forEach(function(a){
+        var row = document.createElement("div");
+        row.className = "appt-row" + (a.status==="no" ? " freed" : "") + (a.status==="refill" ? " refilled" : "");
+        var displayName = a.status==="refill" && a.refilledBy ? a.refilledBy : a.name;
+        row.innerHTML =
+          '<input type="text" inputmode="numeric" maxlength="5" value="' + esc(a.time) + '" data-f="time" ' + (sent?"disabled":"") + '>' +
+          '<input type="text" value="' + esc(displayName) + '" data-f="name" ' + (sent?"disabled":"") + '>' +
+          '<input type="text" value="' + esc(a.proc) + '" data-f="proc" ' + (sent?"disabled":"") + '>' +
+          '<span class="chip ' + CHIP_CLS[a.status] + '">' + esc(L.chips[a.status]) + '</span>' +
+          (sent ? '<span class="del-cell"></span>' : '<button class="del-btn del-cell" type="button" title="' + esc(L.delTitle) + '">×</button>');
+        row.querySelectorAll("input").forEach(function(inp){
+          inp.addEventListener("change", function(){ a[inp.getAttribute("data-f")] = inp.value; });
         });
+        var del = row.querySelector(".del-btn");
+        if(del){ del.addEventListener("click", function(){
+          appts = appts.filter(function(x){ return x.id !== a.id; });
+          renderAppts();
+        });}
+        wrap.appendChild(row);
       });
-      var del = row.querySelector(".del-btn");
-      if(del){ del.addEventListener("click", function(){
-        appts = appts.filter(function(x){ return x.id !== a.id; });
-        renderAppts();
-      });}
-      wrap.appendChild(row);
-    });
-  }
-  $("addApptBtn").addEventListener("click", function(){
-    appts.push({id:nextId++, time:"15:00", name:"", proc:"", status:"wait", thread:[], answered:false});
-    renderAppts();
-  });
-
-  /* ---------- Steps indicator ---------- */
-  function setStep(n){
-    document.querySelectorAll("#steps .step").forEach(function(el){
-      var s = parseInt(el.getAttribute("data-step"),10);
-      el.classList.toggle("active", s===n);
-      el.classList.toggle("done", s<n);
-    });
-  }
-
-  /* ---------- Self-guide banner ---------- */
-  var guideStage = 1;
-  function scrollToEl(el){
-    if(el && window.innerWidth < 920){ el.scrollIntoView({behavior:"smooth", block:"start"}); }
-  }
-  function setGuide(n, html){
-    guideStage = n;
-    $("gCount").textContent = "Solis " + n + " no 5";
-    $("gText").innerHTML = html;
-    var segs = $("gProgress").children;
-    for(var i=0;i<segs.length;i++){ segs[i].classList.toggle("on", i<n); }
-    document.querySelectorAll(".pulse").forEach(function(el){ el.classList.remove("pulse"); });
-    if(n===1){ $("sendBtn").classList.add("pulse"); }
-    if(n===2 || n===4){ $("replyYes").classList.add("pulse"); $("replyNo").classList.add("pulse"); }
-    if(n===3){ renderWaitlist(); } /* the offer button picks up .pulse inside renderWaitlist */
-  }
-  var GUIDE = {
-    g1: "<b>Solis 1 — rītdienas pieraksti.</b> Šādi izskatās jūsu klīnikas rītdiena. Ja vēlaties, ierakstiet savus īstos pierakstus. Pēc tam spiediet zaļo pogu <b>«Nosūtīt atgādinājumus»</b>.",
-    g2: "<b>Solis 2 — īsziņa pacientam.</b> Katrs pacients tikko saņēma šādu īsziņu — to redzat telefonā ekrānā. Tagad <b>spēlējiet pacientu</b>: izvēlieties pacientu virs telefona un atbildiet <b>JĀ</b> vai <b>NĒ</b>. Iesakām pamēģināt arī «NĒ» — tad redzēsiet galveno ieguvumu.",
-    g4: "<b>Solis 4 — piedāvājums gaidīšanas sarakstam.</b> Paciente, kura gaida rindā, tikko saņēma īsziņu ar piedāvājumu — viņas sarunu redzat telefonā. Atbildiet viņas vietā: spiediet <b>JĀ</b>.",
-    g5: "<b>Solis 5 — rezultāts.</b> Laiks, kas būtu palicis tukšs, ir aizpildīts, un klīnika nezaudēja vizītes vērtību. Tā pakalpojums strādā katru dienu — automātiski, bez papildu darba reģistratūrai. Pilotā vienu mēnesi to izmērām ar jūsu klīnikas īstajiem skaitļiem."
-  };
-  function guideFreed(){
-    if(guideStage > 2) return;
-    var freed = freedAppts();
-    if(!freed.length) return;
-    setGuide(3, "<b>Solis 3 — laiks atbrīvojies.</b> Atbilde «NĒ» pienāca jau šodien, tāpēc klīnika laikus zina: rīt plkst. " + esc(freed[0].time) +
-      " krēsls būs brīvs — tas iezīmēts dzeltenā krāsā. Parasti klīnika to uzzina tikai tad, kad pacients neierodas. Tagad spiediet <b>«Piedāvāt laiku»</b> gaidīšanas sarakstā.");
-    scrollToEl($("card-wait"));
-  }
-
-  /* ---------- Phone threads ---------- */
-  function threadOwner(){
-    if(!activeThread) return null;
-    if(activeThread.kind==="appt") return appts.filter(function(a){return a.id===activeThread.id;})[0] || null;
-    return waitlist.filter(function(w){return w.id===activeThread.id;})[0] || null;
-  }
-  function renderTabs(){
-    var wrap = $("threadTabs"); wrap.innerHTML = "";
-    function dotCls(st){ return st==="ok"||st==="refill" ? "ok" : (st==="no" ? "no" : (st==="sent" ? "sent" : "")); }
-    appts.forEach(function(a){
-      if(!a.thread.length) return;
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "ttab" + (activeThread && activeThread.kind==="appt" && activeThread.id===a.id ? " active" : "");
-      b.innerHTML = '<span class="dot ' + dotCls(a.status) + '"></span>' + esc(a.name) + " · " + esc(a.time);
-      b.addEventListener("click", function(){ activeThread = {kind:"appt", id:a.id}; renderTabs(); renderThread(); });
-      wrap.appendChild(b);
-    });
-    waitlist.forEach(function(w){
-      if(!w.thread.length) return;
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "ttab" + (activeThread && activeThread.kind==="wait" && activeThread.id===w.id ? " active" : "");
-      b.innerHTML = '<span class="dot ' + (w.status==="booked" ? "ok" : "sent") + '"></span>' + esc(w.name) + " · gaid. saraksts";
-      b.addEventListener("click", function(){ activeThread = {kind:"wait", id:w.id}; renderTabs(); renderThread(); });
-      wrap.appendChild(b);
-    });
-  }
-  function renderThread(){
-    var t = $("thread"); t.innerHTML = "";
-    var owner = threadOwner();
-    if(!owner){
-      t.innerHTML = '<div class="msg sys">Izvēlieties pacientu augšā, lai redzētu viņa īsziņu sarunu.</div>';
-      $("phoneTitle").textContent = "Īsziņas";
-      $("phoneSub").textContent = "Pacienta telefons";
-      $("replyBar").classList.add("hidden");
-      return;
     }
-    $("phoneTitle").textContent = owner.name;
-    $("phoneSub").textContent = activeThread.kind==="wait" ? "Gaidīšanas saraksts" : "Vizīte rīt · " + owner.time;
-    owner.thread.forEach(function(m){
-      var d = document.createElement("div");
-      d.className = "msg " + m.who;
-      d.textContent = m.text;
-      t.appendChild(d);
+    q(".js-add-appt").addEventListener("click", function(){
+      appts.push({id:nextId++, time:"15:00", name:"", proc:"", status:"wait", thread:[], answered:false});
+      renderAppts();
     });
-    t.scrollTop = t.scrollHeight;
-    updateReplyBar();
-  }
-  function pushMsg(owner, who, text){
-    owner.thread.push({who:who, text:text});
-    var isActive = threadOwner() === owner;
-    if(isActive) renderThread();
-    renderTabs();
-  }
-  function showTyping(owner, cb, delay){
-    var isActive = threadOwner() === owner;
-    var tEl = null;
-    if(isActive){
-      tEl = document.createElement("div");
-      tEl.className = "typing"; tEl.innerHTML = "<i></i><i></i><i></i>";
-      $("thread").appendChild(tEl);
-      $("thread").scrollTop = $("thread").scrollHeight;
+
+    /* ---------- Steps indicator ---------- */
+    function setStep(n){
+      qa(".js-steps .step").forEach(function(el){
+        var s = parseInt(el.getAttribute("data-step"),10);
+        el.classList.toggle("active", s===n);
+        el.classList.toggle("done", s<n);
+      });
     }
-    setTimeout(function(){
-      if(tEl) tEl.remove();
-      cb();
-    }, delay || 1600);
-  }
 
-  /* ---------- Reply bar ---------- */
-  function updateReplyBar(){
-    var owner = threadOwner();
-    var bar = $("replyBar");
-    if(!owner || !sent || owner.answered){ bar.classList.add("hidden"); return; }
-    if(activeThread.kind==="wait" && owner.status!=="offered"){ bar.classList.add("hidden"); return; }
-    bar.classList.remove("hidden");
-    $("replyQ").textContent = "Atbildēt kā pacientam (" + owner.name + "):";
-  }
-  $("replyYes").addEventListener("click", function(){ answerActive(true); });
-  $("replyNo").addEventListener("click", function(){ answerActive(false); });
-
-  function answerActive(yes){
-    var owner = threadOwner();
-    if(!owner || owner.answered) return;
-    if(activeThread.kind==="wait"){ answerWaitlist(owner, yes); return; }
-    answerAppt(owner, yes);
-  }
-
-  function answerAppt(a, yes){
-    a.answered = true;
-    pushMsg(a, "out", yes ? "JĀ" : "NĒ");
-    if(yes){
-      a.status = "ok";
-    } else {
-      a.status = "no";
-      setTimeout(function(){ pushMsg(a, "in", rebookText()); }, 700);
-      setStep(4);
-      renderWaitlist();
-      guideFreed();
+    /* ---------- Self-guide banner ---------- */
+    var guideStage = 1;
+    function scrollToEl(el){
+      if(el && window.innerWidth < 920){ el.scrollIntoView({behavior:"smooth", block:"start"}); }
     }
-    renderAppts(); renderTabs(); updateStats(); updateReplyBar(); checkResult();
-  }
+    function setGuide(n, html){
+      guideStage = n;
+      q(".js-g-count").textContent = fmt(L.gCount, {n:n});
+      q(".js-g-text").innerHTML = html;
+      var segs = q(".js-g-progress").children;
+      for(var i=0;i<segs.length;i++){ segs[i].classList.toggle("on", i<n); }
+      qa(".pulse").forEach(function(el){ el.classList.remove("pulse"); });
+      if(n===1){ q(".js-send-btn").classList.add("pulse"); }
+      if(n===2 || n===4){ q(".js-reply-yes").classList.add("pulse"); q(".js-reply-no").classList.add("pulse"); }
+      if(n===3){ renderWaitlist(); }
+    }
+    function guideFreed(){
+      if(guideStage > 2) return;
+      var freed = freedAppts();
+      if(!freed.length) return;
+      setGuide(3, fmt(L.g3, {yes:L.yes, no:L.no, time:esc(freed[0].time)}));
+      scrollToEl(q(".js-card-wait"));
+    }
 
-  /* ---------- Send reminders ---------- */
-  $("sendBtn").addEventListener("click", function(){
-    /* sync any un-blurred edits */
-    document.querySelectorAll("#apptList .appt-row").forEach(function(row, i){
-      if(!appts[i]) return;
-      appts[i].time = row.querySelector('[data-f="time"]').value || appts[i].time;
-      appts[i].name = row.querySelector('[data-f="name"]').value || appts[i].name;
-      appts[i].proc = row.querySelector('[data-f="proc"]').value || appts[i].proc;
-    });
-    sent = true;
-    $("sendBtn").disabled = true;
-    $("sendBtn").textContent = "Atgādinājumi nosūtīti ✓";
-    $("addApptBtn").classList.add("hidden");
-    $("clinicName").disabled = true;
-    $("clinicPhone").disabled = true;
-    appts.forEach(function(a){
-      a.status = "sent";
-      a.thread = [{who:"in", text:reminderText(a)}];
-    });
-    renderAppts();
-    $("card-dash").classList.remove("hidden");
-    updateStats();
-    setStep(3);
-    activeThread = {kind:"appt", id:appts[0].id};
-    renderTabs(); renderThread();
-    setGuide(2, GUIDE.g2);
-    scrollToEl($("threadTabs"));
-
-    /* Pre-scripted patient (Pēteris) replies NĒ on his own */
-    var auto = appts.filter(function(a){ return a.autoNo; })[0];
-    if(auto){
+    /* ---------- Phone threads ---------- */
+    function threadOwner(){
+      if(!activeThread) return null;
+      if(activeThread.kind==="appt") return appts.filter(function(a){return a.id===activeThread.id;})[0] || null;
+      return waitlist.filter(function(w){return w.id===activeThread.id;})[0] || null;
+    }
+    function renderTabs(){
+      var wrap = q(".js-thread-tabs"); wrap.innerHTML = "";
+      function dotCls(st){ return st==="ok"||st==="refill" ? "ok" : (st==="no" ? "no" : (st==="sent" ? "sent" : "")); }
+      appts.forEach(function(a){
+        if(!a.thread.length) return;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "ttab" + (activeThread && activeThread.kind==="appt" && activeThread.id===a.id ? " active" : "");
+        b.innerHTML = '<span class="dot ' + dotCls(a.status) + '"></span>' + esc(a.name) + " · " + esc(a.time);
+        b.addEventListener("click", function(){ activeThread = {kind:"appt", id:a.id}; renderTabs(); renderThread(); });
+        wrap.appendChild(b);
+      });
+      waitlist.forEach(function(w){
+        if(!w.thread.length) return;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "ttab" + (activeThread && activeThread.kind==="wait" && activeThread.id===w.id ? " active" : "");
+        b.innerHTML = '<span class="dot ' + (w.status==="booked" ? "ok" : "sent") + '"></span>' + esc(w.name) + " · " + esc(L.waitTab);
+        b.addEventListener("click", function(){ activeThread = {kind:"wait", id:w.id}; renderTabs(); renderThread(); });
+        wrap.appendChild(b);
+      });
+    }
+    function renderThread(){
+      var t = q(".js-thread"); t.innerHTML = "";
+      var owner = threadOwner();
+      if(!owner){
+        t.innerHTML = '<div class="msg sys">' + esc(L.threadSys) + '</div>';
+        q(".js-phone-title").textContent = L.phoneTitle;
+        q(".js-phone-sub").textContent = L.phoneSub;
+        q(".js-reply-bar").classList.add("hidden");
+        return;
+      }
+      q(".js-phone-title").textContent = owner.name;
+      q(".js-phone-sub").textContent = activeThread.kind==="wait" ? L.phoneSubWait : fmt(L.phoneSubAppt, {time:owner.time});
+      owner.thread.forEach(function(m){
+        var d = document.createElement("div");
+        d.className = "msg " + m.who;
+        d.textContent = m.text;
+        t.appendChild(d);
+      });
+      t.scrollTop = t.scrollHeight;
+      updateReplyBar();
+    }
+    function pushMsg(owner, who, text){
+      owner.thread.push({who:who, text:text});
+      if(threadOwner() === owner) renderThread();
+      renderTabs();
+    }
+    function showTyping(owner, cb, delay){
+      var isActive = threadOwner() === owner;
+      var tEl = null;
+      if(isActive){
+        tEl = document.createElement("div");
+        tEl.className = "typing"; tEl.innerHTML = "<i></i><i></i><i></i>";
+        q(".js-thread").appendChild(tEl);
+        q(".js-thread").scrollTop = q(".js-thread").scrollHeight;
+      }
       setTimeout(function(){
-        if(auto.answered) return;
-        showTyping(auto, function(){
+        if(tEl) tEl.remove();
+        cb();
+      }, delay || 1600);
+    }
+
+    /* ---------- Reply bar ---------- */
+    function updateReplyBar(){
+      var owner = threadOwner();
+      var bar = q(".js-reply-bar");
+      if(!owner || !sent || owner.answered){ bar.classList.add("hidden"); return; }
+      if(activeThread.kind==="wait" && owner.status!=="offered"){ bar.classList.add("hidden"); return; }
+      bar.classList.remove("hidden");
+      q(".js-reply-q").textContent = fmt(L.replyQ, {name:owner.name});
+    }
+    q(".js-reply-yes").addEventListener("click", function(){ answerActive(true); });
+    q(".js-reply-no").addEventListener("click", function(){ answerActive(false); });
+
+    function answerActive(yes){
+      var owner = threadOwner();
+      if(!owner || owner.answered) return;
+      if(activeThread.kind==="wait"){ answerWaitlist(owner, yes); return; }
+      answerAppt(owner, yes);
+    }
+    function answerAppt(a, yes){
+      a.answered = true;
+      pushMsg(a, "out", yes ? L.yes : L.no);
+      if(yes){
+        a.status = "ok";
+      } else {
+        a.status = "no";
+        setTimeout(function(){ pushMsg(a, "in", rebookText()); }, 700);
+        setStep(4);
+        renderWaitlist();
+        guideFreed();
+      }
+      renderAppts(); renderTabs(); updateStats(); updateReplyBar(); checkResult();
+    }
+
+    /* ---------- Send reminders ---------- */
+    q(".js-send-btn").addEventListener("click", function(){
+      qa(".js-appt-list .appt-row").forEach(function(row, i){
+        if(!appts[i]) return;
+        appts[i].time = row.querySelector('[data-f="time"]').value || appts[i].time;
+        appts[i].name = row.querySelector('[data-f="name"]').value || appts[i].name;
+        appts[i].proc = row.querySelector('[data-f="proc"]').value || appts[i].proc;
+      });
+      sent = true;
+      var btn = q(".js-send-btn");
+      btn.disabled = true;
+      btn.textContent = L.sendDone;
+      q(".js-add-appt").classList.add("hidden");
+      q(".js-clinic-name").disabled = true;
+      q(".js-clinic-phone").disabled = true;
+      appts.forEach(function(a){
+        a.status = "sent";
+        a.thread = [{who:"in", text:reminderText(a)}];
+      });
+      renderAppts();
+      q(".js-card-dash").classList.remove("hidden");
+      updateStats();
+      setStep(3);
+      activeThread = {kind:"appt", id:appts[0].id};
+      renderTabs(); renderThread();
+      setGuide(2, fmt(L.g2, {yes:L.yes, no:L.no}));
+      scrollToEl(q(".js-thread-tabs"));
+
+      var auto = appts.filter(function(a){ return a.autoNo; })[0];
+      if(auto){
+        setTimeout(function(){
           if(auto.answered) return;
-          answerAppt(auto, false);
-          if(!(activeThread && activeThread.kind==="appt" && activeThread.id===auto.id)){
-            /* gently point the presenter to the thread where it happened */
-            activeThread = {kind:"appt", id:auto.id};
-            renderTabs(); renderThread();
-          }
-        }, 1900);
-      }, 2600);
-    }
-  });
-
-  /* ---------- Waitlist ---------- */
-  function freedAppts(){ return appts.filter(function(a){ return a.status==="no"; }); }
-  function renderWaitlist(){
-    var freed = freedAppts();
-    var card = $("card-wait");
-    if(!freed.length){ card.classList.add("hidden"); return; }
-    card.classList.remove("hidden");
-    var wrap = $("waitList"); wrap.innerHTML = "";
-    waitlist.forEach(function(w){
-      var item = document.createElement("div");
-      item.className = "wait-item";
-      var btnTxt, disabled = "";
-      if(w.status==="booked"){ btnTxt = "✓ Laiks aizpildīts"; disabled = "disabled"; }
-      else if(w.status==="offered"){ btnTxt = "Piedāvājums nosūtīts…"; disabled = "disabled"; }
-      else { btnTxt = "Piedāvāt " + esc(freed[0].time) + " laiku"; }
-      item.innerHTML =
-        '<div class="avatar">' + esc(w.name.charAt(0)) + '</div>' +
-        '<div class="who"><b>' + esc(w.name) + '</b><span>' + esc(w.wants) + '</span></div>' +
-        '<button class="btn btn-offer btn-small' + (guideStage===3 && w.status==="waiting" ? " pulse" : "") + '" type="button" ' + disabled + '>' + btnTxt + '</button>';
-      var btn = item.querySelector("button");
-      if(w.status==="waiting"){
-        btn.addEventListener("click", function(){ offerToWaitlist(w, freed[0]); });
+          showTyping(auto, function(){
+            if(auto.answered) return;
+            answerAppt(auto, false);
+            if(!(activeThread && activeThread.kind==="appt" && activeThread.id===auto.id)){
+              activeThread = {kind:"appt", id:auto.id};
+              renderTabs(); renderThread();
+            }
+          }, 1900);
+        }, 2600);
       }
-      wrap.appendChild(item);
     });
-  }
-  function offerToWaitlist(w, a){
-    w.status = "offered";
-    w.offeredAppt = a.id;
-    w.thread = [{who:"in", text:offerText(a)}];
-    renderWaitlist();
-    activeThread = {kind:"wait", id:w.id};
-    renderTabs(); renderThread();
-    setGuide(4, GUIDE.g4);
-    scrollToEl($("threadTabs"));
-  }
-  function answerWaitlist(w, yes){
-    w.answered = true;
-    pushMsg(w, "out", yes ? "JĀ" : "NĒ");
-    if(yes){
-      w.status = "booked";
-      var a = appts.filter(function(x){ return x.id===w.offeredAppt; })[0];
-      if(a){
-        a.status = "refill";
-        a.refilledBy = w.name;
-        setTimeout(function(){ pushMsg(w, "in", "[" + clinicName() + "] Paldies! Jūsu vizīte ir rezervēta rīt, " + dateStr + " plkst. " + a.time + ". Gaidīsim Jūs!"); }, 700);
+
+    /* ---------- Waitlist ---------- */
+    function freedAppts(){ return appts.filter(function(a){ return a.status==="no"; }); }
+    function renderWaitlist(){
+      var freed = freedAppts();
+      var card = q(".js-card-wait");
+      if(!freed.length){ card.classList.add("hidden"); return; }
+      card.classList.remove("hidden");
+      var wrap = q(".js-wait-list"); wrap.innerHTML = "";
+      waitlist.forEach(function(w){
+        var item = document.createElement("div");
+        item.className = "wait-item";
+        var btnTxt, disabled = "";
+        if(w.status==="booked"){ btnTxt = L.offerBooked; disabled = "disabled"; }
+        else if(w.status==="offered"){ btnTxt = L.offerSent; disabled = "disabled"; }
+        else { btnTxt = fmt(L.offerBtn, {time:freed[0].time}); }
+        item.innerHTML =
+          '<div class="avatar">' + esc(w.name.charAt(0)) + '</div>' +
+          '<div class="who"><b>' + esc(w.name) + '</b><span>' + esc(w.wants) + '</span></div>' +
+          '<button class="btn btn-offer btn-small' + (guideStage===3 && w.status==="waiting" ? " pulse" : "") + '" type="button" ' + disabled + '>' + esc(btnTxt) + '</button>';
+        var btn = item.querySelector("button");
+        if(w.status==="waiting"){
+          btn.addEventListener("click", function(){ offerToWaitlist(w, freed[0]); });
+        }
+        wrap.appendChild(item);
+      });
+    }
+    function offerToWaitlist(w, a){
+      w.status = "offered";
+      w.offeredAppt = a.id;
+      w.thread = [{who:"in", text:offerText(a)}];
+      renderWaitlist();
+      activeThread = {kind:"wait", id:w.id};
+      renderTabs(); renderThread();
+      setGuide(4, fmt(L.g4, {yes:L.yes, no:L.no}));
+      scrollToEl(q(".js-thread-tabs"));
+    }
+    function answerWaitlist(w, yes){
+      w.answered = true;
+      pushMsg(w, "out", yes ? L.yes : L.no);
+      if(yes){
+        w.status = "booked";
+        var a = appts.filter(function(x){ return x.id===w.offeredAppt; })[0];
+        if(a){
+          a.status = "refill";
+          a.refilledBy = w.name;
+          setTimeout(function(){ pushMsg(w, "in", fmt(L.bookedMsg, {clinic:clinicName(), date:dateStr, time:a.time})); }, 700);
+        }
+        setStep(5);
+      } else {
+        w.status = "waiting";
+        w.answered = false;
+        setTimeout(function(){ pushMsg(w, "in", L.declineMsg); }, 700);
       }
-      setStep(5);
-    } else {
-      w.status = "waiting";
-      w.answered = false;
-      setTimeout(function(){ pushMsg(w, "in", "Saprotam, paldies par atbildi! Paziņosim, ja atbrīvosies cits laiks."); }, 700);
+      renderAppts(); renderWaitlist(); renderTabs(); updateStats(); updateReplyBar(); checkResult();
+      if(yes){
+        setGuide(5, L.g5);
+        setTimeout(function(){ scrollToEl(q(".js-result-banner")); }, 450);
+      }
     }
-    renderAppts(); renderWaitlist(); renderTabs(); updateStats(); updateReplyBar(); checkResult();
-    if(yes){
-      setGuide(5, GUIDE.g5);
-      setTimeout(function(){ scrollToEl($("resultBanner")); }, 450);
+
+    /* ---------- Stats & result ---------- */
+    function updateStats(){
+      q(".js-st-sent").textContent = sent ? appts.length : 0;
+      q(".js-st-ok").textContent = appts.filter(function(a){return a.status==="ok";}).length;
+      q(".js-st-free").textContent = freedAppts().length;
+      q(".js-st-refill").textContent = appts.filter(function(a){return a.status==="refill";}).length;
     }
+    function checkResult(){
+      var ok = appts.filter(function(a){return a.status==="ok";}).length;
+      var refill = appts.filter(function(a){return a.status==="refill";}).length;
+      var freed = freedAppts().length;
+      var banner = q(".js-result-banner");
+      if(refill>0 || (ok>0 && freed===0 && appts.every(function(a){return a.answered || a.status==="refill";}))){
+        banner.classList.remove("hidden");
+        q(".js-reset-btn").classList.remove("hidden");
+        var saved = ok + refill;
+        q(".js-result-text").textContent = refill>0
+          ? fmt(refill===1 ? L.resultRefill1 : L.resultRefillN, {n:refill})
+          : L.resultAllOk;
+        q(".js-money-saved").textContent = "€" + (saved*AVG_VISIT);
+        q(".js-money-detail").textContent = fmt(saved===1 ? L.moneyDetail1 : L.moneyDetailN, {n:saved, avg:AVG_VISIT});
+        q(".js-money-month").textContent = fmt(L.moneyMonth, {amount:saved*AVG_VISIT*20});
+        if(refill>0) setStep(5);
+      }
+    }
+    q(".js-reset-btn").addEventListener("click", function(){ location.reload(); });
+
+    /* ---------- Init ---------- */
+    renderAppts();
+    updateStats();
+    setGuide(1, L.g1);
   }
 
-  /* ---------- Stats & result ---------- */
-  function updateStats(){
-    $("stSent").textContent = sent ? appts.length : 0;
-    $("stOk").textContent = appts.filter(function(a){return a.status==="ok";}).length;
-    $("stFree").textContent = freedAppts().length;
-    $("stRefill").textContent = appts.filter(function(a){return a.status==="refill";}).length;
-  }
-  function checkResult(){
-    var ok = appts.filter(function(a){return a.status==="ok";}).length;
-    var refill = appts.filter(function(a){return a.status==="refill";}).length;
-    var freed = freedAppts().length;
-    var banner = $("resultBanner");
-    if(refill>0 || (ok>0 && freed===0 && appts.every(function(a){return a.answered || a.status==="refill";}))){
-      banner.classList.remove("hidden");
-      $("resetBtn").classList.remove("hidden");
-      var saved = ok + refill;
-      $("resultText").textContent = refill>0
-        ? refill + (refill===1 ? " atbrīvots laiks → aizpildīts" : " atbrīvoti laiki → aizpildīti") + " no gaidīšanas saraksta"
-        : "Visas vizītes apstiprinātas — neviens laiks nepaliek tukšs";
-      $("moneySaved").textContent = "€" + (saved*AVG_VISIT);
-      $("moneyDetail").textContent = saved + (saved===1 ? " saglabāta vizīte" : " saglabātas vizītes") + " × €" + AVG_VISIT + " (vidējā vizītes vērtība)";
-      $("moneyMonth").textContent = "Ja tā katru darba dienu: ≈ €" + (saved*AVG_VISIT*20) + " mēnesī";
-      if(refill>0) setStep(5);
-    }
-  }
-  $("resetBtn").addEventListener("click", function(){ location.reload(); });
-
-  /* ---------- Init ---------- */
-  renderAppts();
-  updateStats();
-  setGuide(1, GUIDE.g1);
+  Object.keys(I18N).forEach(initDemo);
 })();
 </script>
+
+<script>
+(function () {
+  var titles = {
+    lv: "TRILLIAN — SMS atgādinājumu demonstrācija",
+    en: "TRILLIAN — SMS reminder demo",
+    de: "TRILLIAN — SMS-Erinnerungs-Demo",
+    es: "TRILLIAN — Demostración de recordatorios por SMS",
+    fr: "TRILLIAN — Démonstration des rappels par SMS",
+    pl: "TRILLIAN — Demo przypomnień SMS",
+    tr: "TRILLIAN — SMS hatırlatma demosu",
+    et: "TRILLIAN — SMS-meeldetuletuste demo",
+    lt: "TRILLIAN — SMS priminimų demonstracija",
+    zh: "TRILLIAN — 短信提醒演示",
+    hi: "TRILLIAN — SMS रिमाइंडर डेमो"
+  };
+  var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
+  var prefix = nav.split('-')[0];
+  var lang = Object.prototype.hasOwnProperty.call(titles, prefix) ? prefix : 'en';
+  Object.keys(titles).forEach(function (code) {
+    var el = document.getElementById('lang-' + code);
+    if (el) el.hidden = code !== lang;
+  });
+  document.documentElement.lang = lang;
+  document.title = titles[lang];
+})();
+</script>
+
 </body>
 </html>
