@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRILLIAN — Mājaslapas un automatizācija maziem uzņēmumiem</title>
+<meta name="description" content="Mājaslapas, čatboti, pierakstu atgādinājumi un atsauksmju pārvaldība maziem uzņēmumiem. Dzīvi demo, fiksētas cenas, bezmaksas skice pirms maksājat.">
+<style>
+  :root{
+    --accent:#0b6e4f;
+    --accent-dark:#095a41;
+    --ink:#1c2420;
+    --muted:#5a665f;
+    --bg:#f6f7f6;
+    --card:#ffffff;
+    --line:#e2e7e4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{border-bottom:1px solid var(--line);background:#fff}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap}
+  .logo{font-size:1.5rem;font-weight:800;letter-spacing:.06em;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--accent)}
+  .header-tag{color:var(--muted);font-size:.98rem;max-width:520px}
+  .header-cta{white-space:nowrap}
+
+  /* Buttons */
+  .btn{display:inline-block;padding:13px 24px;border-radius:8px;font-weight:600;font-size:1rem;text-decoration:none;transition:background .15s ease}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark)}
+  .btn-outline{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+  .btn-outline:hover{background:#eef6f2}
+
+  /* Hero */
+  .hero{padding:64px 0 48px;text-align:left}
+  .hero h1{font-size:2.5rem;line-height:1.15;font-weight:800;max-width:760px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{margin-top:18px;font-size:1.15rem;color:var(--muted);max-width:680px}
+  .hero-cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+  .hero-note{margin-top:16px;font-size:.95rem;color:var(--muted)}
+
+  /* Sections */
+  section{padding:36px 0}
+  .section-title{font-size:1.7rem;font-weight:800;margin-bottom:8px}
+  .section-sub{color:var(--muted);margin-bottom:28px;max-width:680px}
+
+  /* Offer cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column}
+  .card .problem{font-size:.92rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+  .card h3{font-size:1.3rem;font-weight:800;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:1rem;flex-grow:1}
+  .card .price{margin:20px 0 16px;font-size:1.45rem;font-weight:800;color:var(--ink)}
+  .card .price small{display:block;font-size:.85rem;font-weight:500;color:var(--muted);margin-top:2px}
+  .card .btn{text-align:center}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 28px}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:1.05rem;margin-bottom:12px}
+  .step h4{font-size:1.1rem;font-weight:700;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:.98rem}
+
+  /* EN section */
+  .en{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .en ul{list-style:none}
+  .en li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+  .en li:last-child{border-bottom:none}
+  .en .offer-name{font-weight:700}
+  .en .offer-desc{color:var(--muted);font-weight:400}
+  .en .offer-price{font-weight:800;white-space:nowrap}
+  .en a{color:var(--accent);font-weight:600;text-decoration:none}
+  .en a:hover{text-decoration:underline}
+
+  /* Footer */
+  footer{padding:36px 0 44px;color:var(--muted);font-size:.95rem}
+  .footer-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  footer a{color:var(--accent);text-decoration:none;font-weight:600}
+  footer a:hover{text-decoration:underline}
+  .footer-logo{font-weight:800;letter-spacing:.06em;color:var(--ink)}
+
+  @media (max-width:640px){
+    .hero{padding:44px 0 32px}
+    .hero h1{font-size:1.9rem}
+    .header-tag{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="./index.html">TRILLIAN<span>.</span></a>
+    <p class="header-tag">Mājaslapas un automatizācija maziem uzņēmumiem — ar dzīviem demo, pirms maksājat.</p>
+    <a class="btn btn-primary header-cta" href="mailto:trillianautomation@gmail.com">Rakstīt mums</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Bezmaksas skice: redzi sava uzņēmuma jauno lapu, <em>pirms maksā kaut centu.</em></h1>
+    <p>Mēs uztaisām īsu skici ar jūsu uzņēmuma nosaukumu, bildēm un pakalpojumiem. Ja patīk — būvējam īsto lapu par fiksētu cenu. Ja nepatīk — neko neesat zaudējuši.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Rakstīt Facebook</a>
+      <a class="btn btn-outline" href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a>
+    </div>
+    <p class="hero-note">Zemāk — pieci pakalpojumi, kurus reāli pārdodam. Katram ir dzīvs demo: atveriet un izmēģiniet paši.</p>
+  </div>
+
+  <!-- Offers -->
+  <section>
+    <h2 class="section-title">Ko mēs taisām</h2>
+    <p class="section-sub">Problēma → risinājums → cena → dzīvs demo. Bez slēptām izmaksām un bez garām sarunām.</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="problem">Problēma: veca lapa, kurā neko nevar atrast</div>
+        <h3>Mājaslapas pārbūve</h3>
+        <p>Jauna, ātra un skaidra lapa ar jūsu pakalpojumiem, cenām un kontaktiem — tāda, kurā klients uzreiz saprot, ko piedāvājat un kā ar jums sazināties. Strādā arī telefonā.</p>
+        <div class="price">no €590<small>pilna versija — €990</small></div>
+        <a class="btn btn-primary" href="./clinic-site-demo.html">Skatīt dzīvo demo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problēma: klienti pierakstās un neatnāk</div>
+        <h3>Pierakstu atgādinājumi</h3>
+        <p>Dienu pirms vizītes klients saņem īsu SMS un atbild JĀ vai NĒ. Ja atbild NĒ — vieta laikus atbrīvojas nākamajam klientam. Mazāk tukšu laiku, mazāk zaudētas naudas.</p>
+        <div class="price">€149 / mēn<small>+ €250 uzstādīšana</small></div>
+        <a class="btn btn-primary" href="./noshow-demo.html">Skatīt dzīvo demo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problēma: lapas apmeklētāji pazūd bez pēdām</div>
+        <h3>Mājaslapas čatbots</h3>
+        <p>Čatbots jūsu lapā atbild uz klientu jautājumiem un savāc viņu kontaktus — vārds, tālrunis, vajadzība. Pieprasījumi nonāk jūsu e-pastā, arī ārpus darba laika.</p>
+        <div class="price">€250–450<small>vienreizēja uzstādīšana</small></div>
+        <a class="btn btn-primary" href="./chatbot-demo.html">Skatīt dzīvo demo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problēma: apmierināti klienti klusē, sliktās atsauksmes redz visi</div>
+        <h3>Google atsauksmju pārvaldība</h3>
+        <p>Pēc vizītes klients saņem SMS ar lūgumu atstāt atsauksmi. Uz katru atsauksmi sagatavojam atbildes melnrakstu — jūs tikai apstiprināt. Vairāk labu atsauksmju, vairāk jaunu klientu.</p>
+        <div class="price">€79 / mēn<small>bez uzstādīšanas maksas</small></div>
+        <a class="btn btn-primary" href="./review-demo.html">Skatīt dzīvo demo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problēma: pasūtījumi uz papīra — kļūdas un zaudēts laiks</div>
+        <h3>Detaļu pasūtījuma forma</h3>
+        <p>Mēbeļu un galdniecības uzņēmumiem: klients vai meistars ievada detaļu mērījumus formā, un sistēma automātiski saliek griešanas sarakstu CSV/XLS failā. Mazāk kļūdu, ātrākas tāmes.</p>
+        <div class="price">€450<small>pilots — 5 darba dienas</small></div>
+        <a class="btn btn-primary" href="./cutlist.html">Skatīt dzīvo demo</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <h2 class="section-title">Kā tas strādā</h2>
+    <p class="section-sub">Trīs soļi — un pirmajā jūs vēl neko nemaksājat.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Skice bez maksas</h4>
+        <p>Uzrakstiet mums Facebook vai e-pastā. Mēs uztaisām jūsu uzņēmuma jaunās lapas skici — ar jūsu nosaukumu, bildēm un pakalpojumiem.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>Apstiprināt</h4>
+        <p>Apskatāt skici un demo. Ja virziens patīk, vienojamies par fiksētu cenu un termiņu. Ja nepatīk — nekādu saistību.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>Uztaisām</h4>
+        <p>Lapu palaižam aptuveni 2 nedēļās, detaļu formas pilotu — 5 darba dienās. Maksājat pēc vienošanās, ar rēķinu.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- EN section -->
+<div class="en">
+  <div class="wrap">
+    <section>
+      <h2 class="section-title">In English</h2>
+      <p class="section-sub">Websites and automation for small businesses — every service has a live demo. Start with a free sketch of your new website: message us on <a href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Facebook</a> or at trillianautomation@gmail.com.</p>
+      <ul>
+        <li>
+          <span><span class="offer-name">Website rebuild</span> <span class="offer-desc">— a fast, clear site your customers actually understand.</span> <a href="./clinic-site-demo.html">Live demo</a></span>
+          <span class="offer-price">from $1,490</span>
+        </li>
+        <li>
+          <span><span class="offer-name">Appointment reminders</span> <span class="offer-desc">— SMS the day before, clients reply YES or NO, empty slots get refilled.</span> <a href="./noshow-demo.html">Live demo</a></span>
+          <span class="offer-price">$597/mo + $997 setup</span>
+        </li>
+        <li>
+          <span><span class="offer-name">Website chatbot</span> <span class="offer-desc">— answers visitors and captures their contact details into your inbox.</span> <a href="./chatbot-demo.html">Live demo</a></span>
+          <span class="offer-price">$750 setup</span>
+        </li>
+        <li>
+          <span><span class="offer-name">Google review management</span> <span class="offer-desc">— after-visit review requests and drafted replies for your approval.</span> <a href="./review-demo.html">Live demo</a></span>
+          <span class="offer-price">$149/mo</span>
+        </li>
+        <li>
+          <span><span class="offer-name">Panel order form for furniture makers</span> <span class="offer-desc">— measurements in, cutting list (CSV/XLS) out.</span> <a href="./cutlist.html">Live demo</a></span>
+          <span class="offer-price">fixed-price pilot</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap footer-in">
+    <span class="footer-logo">TRILLIAN</span>
+    <span><a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></span>
+    <span><a href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Facebook</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
