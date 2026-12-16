@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRILLIAN — Demonstrācija: Neviens klients nepazūd</title>
+<style>
+  :root{
+    --gold:#e3ac45; --gold-bright:#f0c35e; --gold-deep:#c98f2b;
+    --ink:#f4efe6; --muted:#c2bba9; --bg:#0a0a0c;
+    --card:rgba(255,255,255,.045); --card-border:rgba(227,172,69,.22);
+    --line:rgba(255,255,255,.09); --green:#37c978; --red:#e0655f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:radial-gradient(1100px 520px at 50% -160px, rgba(227,172,69,.14), rgba(227,172,69,0) 62%),var(--bg);
+    color:var(--ink);line-height:1.5;padding:0 0 44px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.02);padding:20px 0}
+  .brand{display:flex;align-items:center;gap:12px;max-width:1080px;margin:0 auto;padding:0 18px}
+  .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(160deg,var(--gold-bright),var(--gold-deep));
+    color:#211806;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;flex:0 0 auto}
+  .brand h1{font-size:21px;font-weight:800;letter-spacing:2px;line-height:1.1}
+  .brand p{font-size:13.5px;color:var(--muted);margin-top:2px}
+  .steps{max-width:1080px;margin:16px auto 0;padding:0 18px;display:flex;gap:6px;flex-wrap:wrap}
+  .step{flex:1 1 auto;min-width:110px;text-align:center;background:rgba(255,255,255,.05);color:var(--muted);
+    border-radius:999px;padding:7px 8px;font-size:12.5px;font-weight:600;border:1px solid var(--line);transition:all .25s}
+  .step .n{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;
+    background:rgba(255,255,255,.1);color:var(--muted);font-size:11.5px;font-weight:800;margin-right:5px;vertical-align:-4px}
+  .step.active{background:rgba(227,172,69,.16);color:var(--ink);border-color:var(--gold)}
+  .step.active .n{background:var(--gold);color:#211806}
+  .step.done{background:rgba(55,201,120,.14);color:#9fe8c0;border-color:rgba(55,201,120,.4)}
+  .step.done .n{background:var(--green);color:#06280f}
+  main{max-width:1080px;margin:0 auto;padding:16px 18px 0}
+  .guide{position:sticky;top:10px;z-index:60;background:linear-gradient(150deg,rgba(227,172,69,.20),rgba(227,172,69,.07));
+    border:1px solid var(--card-border);color:var(--ink);border-radius:16px;padding:15px 18px 16px;
+    box-shadow:0 10px 28px rgba(0,0,0,.5);margin-bottom:18px}
+  .guide .g-top{display:flex;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+  .g-count{background:linear-gradient(160deg,var(--gold-bright),var(--gold-deep));color:#211806;font-weight:800;
+    font-size:12.5px;border-radius:999px;padding:4px 12px;white-space:nowrap}
+  .g-title{font-weight:700;font-size:14.5px;color:var(--muted)}
+  .g-progress{display:flex;gap:5px;margin-bottom:11px}
+  .g-progress i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.18)}
+  .g-progress i.on{background:var(--gold)}
+  .guide p{font-size:15px;line-height:1.55}
+  .guide p b{color:var(--gold-bright)}
+  .guide .btn{margin-top:12px}
+  .btn{font:inherit;font-weight:700;cursor:pointer;border:none;border-radius:12px;padding:13px 22px;font-size:15.5px;
+    transition:all .15s;display:inline-block;text-align:center;text-decoration:none}
+  .btn-primary{background:linear-gradient(160deg,var(--gold-bright),var(--gold-deep));color:#211806;box-shadow:0 4px 16px rgba(227,172,69,.3)}
+  .btn-primary:hover{box-shadow:0 6px 24px rgba(227,172,69,.45)}
+  .btn-ghost{background:transparent;color:var(--gold);border:1.5px solid var(--card-border);width:100%}
+  .btn-ghost:hover{border-color:var(--gold)}
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(227,172,69,.5)}70%{box-shadow:0 0 0 13px rgba(227,172,69,0)}100%{box-shadow:0 0 0 0 rgba(227,172,69,0)}}
+  .pulse{animation:pulseRing 1.6s ease-out infinite}
+  .hidden{display:none!important}
+  .grid{display:grid;grid-template-columns:1fr;gap:22px}
+  @media(min-width:920px){.grid{grid-template-columns:.85fr 1.15fr;align-items:start}.phone-col{position:sticky;top:130px}}
+  .col-label{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:10px}
+  .board-col .col-label{text-align:left}
+  /* Phone */
+  .phone-wrap{display:flex;flex-direction:column;align-items:center}
+  .phone{width:100%;max-width:340px;background:#000;border:1px solid var(--card-border);border-radius:42px;padding:11px;
+    box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 30px rgba(227,172,69,.08)}
+  .screen{background:#141416;border-radius:33px;overflow:hidden;display:flex;flex-direction:column;height:520px}
+  .notch{height:24px;display:flex;justify-content:center;align-items:flex-start}
+  .notch i{display:block;width:110px;height:17px;background:#000;border-radius:0 0 12px 12px}
+  .phone-head{padding:8px 14px 10px;border-bottom:1px solid var(--line);text-align:center}
+  .phone-head b{font-size:14.5px;display:block}
+  .phone-head span{font-size:11.5px;color:var(--muted)}
+  .screen-body{flex:1;display:flex;flex-direction:column;position:relative}
+  /* Call view */
+  .callview{flex:1;display:flex;flex-direction:column;align-items:center;padding:34px 20px 24px;text-align:center}
+  .call-avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(160deg,var(--gold-bright),var(--gold-deep));
+    color:#211806;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;margin-bottom:16px}
+  .callview .c-name{font-size:19px;font-weight:700}
+  .callview .c-status{font-size:14px;color:var(--muted);margin-top:6px;min-height:21px}
+  .callview .c-status.missed{color:var(--red);font-weight:700}
+  .callview .c-time{margin-top:auto;font-size:12.5px;color:var(--muted)}
+  .call-btns{display:flex;gap:44px;margin-top:16px}
+  .call-btn{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px}
+  .call-btn.end{background:var(--red);color:#fff;transform:rotate(135deg)}
+  .call-btn.mute{background:rgba(255,255,255,.12);color:var(--ink)}
+  /* SMS thread */
+  .thread{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+  .msg{max-width:85%;padding:9px 12px;border-radius:16px;font-size:13.8px;line-height:1.45;
+    box-shadow:0 1px 2px rgba(0,0,0,.3);animation:pop .25s ease;white-space:pre-wrap;word-wrap:break-word}
+  @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .msg.in{background:rgba(255,255,255,.09);align-self:flex-start;border-bottom-left-radius:5px;color:var(--ink)}
+  .msg .sms-link{display:inline-block;margin-top:8px;background:linear-gradient(160deg,var(--gold-bright),var(--gold-deep));
+    color:#211806;font-weight:700;border-radius:9px;padding:8px 12px;font-size:13.5px}
+  .msg-time{align-self:flex-start;font-size:11px;color:var(--muted);margin:-2px 0 2px 4px}
+  .typing{align-self:flex-start;background:rgba(255,255,255,.09);border-radius:16px;border-bottom-left-radius:5px;padding:11px 14px}
+  .typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9a917e;margin-right:3px;animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s;margin-right:0}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  /* Booking view */
+  .bookview{flex:1;padding:18px 16px;overflow-y:auto}
+  .bookview h3{font-size:16px;margin-bottom:2px}
+  .bookview .b-clinic{color:var(--gold);font-weight:700;font-size:13.5px;margin-bottom:14px}
+  .bookview label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:12px 0 6px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font:inherit;font-size:14px;font-weight:700;cursor:pointer;border-radius:10px;padding:9px 14px;
+    background:rgba(255,255,255,.06);color:var(--ink);border:1.5px solid var(--line)}
+  .chip.sel{background:rgba(227,172,69,.2);border-color:var(--gold);color:var(--gold-bright)}
+  .bookview input{font:inherit;font-size:14.5px;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;
+    padding:9px 11px;background:rgba(255,255,255,.05);width:100%}
+  .bookview .btn{width:100%;margin-top:18px}
+  /* Done view */
+  .doneview{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+  .done-check{width:78px;height:78px;border-radius:50%;background:rgba(55,201,120,.16);border:2px solid var(--green);
+    color:var(--green);display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:16px}
+  .doneview h3{font-size:19px;margin-bottom:8px}
+  .doneview p{color:var(--muted);font-size:14px}
+  /* Board */
+  .board-head h2{font-size:19px;font-weight:800;margin-bottom:4px}
+  .board-head p{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:640px){.board{grid-template-columns:repeat(2,1fr)}}
+  .bcol{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:150px}
+  .bcol h4{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+    margin-bottom:10px;display:flex;align-items:center;gap:6px}
+  .bcol h4 .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+  .bcol[data-col="new"] h4 .dot{background:var(--gold)}
+  .bcol[data-col="contacted"] h4 .dot{background:#5ea8e8}
+  .bcol[data-col="booked"] h4 .dot{background:var(--green)}
+  .bcol[data-col="done"] h4 .dot{background:#9a917e}
+  .bcol-body{display:flex;flex-direction:column;gap:8px}
+  .bcol-body:empty::after{content:"—";color:rgba(255,255,255,.2);font-size:13px}
+  .lead-card{background:rgba(227,172,69,.10);border:1px solid var(--card-border);border-radius:10px;padding:10px 11px;animation:pop .3s ease}
+  .lead-card b{font-size:13.5px;display:block}
+  .lead-card span{font-size:12px;color:var(--muted);display:block;margin-top:2px;line-height:1.4}
+  .alert{margin-top:14px;background:linear-gradient(150deg,rgba(227,172,69,.28),rgba(227,172,69,.12));
+    border:1px solid var(--gold);border-radius:12px;padding:13px 16px;font-weight:700;font-size:14.5px;animation:pop .3s ease}
+  .alert span{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .result{margin-top:16px;background:linear-gradient(150deg,rgba(55,201,120,.20),rgba(55,201,120,.06));
+    border:1px solid rgba(55,201,120,.45);border-radius:16px;padding:20px;text-align:center}
+  .result .big{font-size:19px;font-weight:800;line-height:1.3}
+  .result p{color:var(--muted);font-size:14px;margin-top:8px}
+  .result .price{margin:14px 0 4px;font-size:1.4rem;font-weight:800;color:var(--gold)}
+  .result .cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .board-col .js-reset-btn{margin-top:14px}
+  footer{max-width:1080px;margin:24px auto 0;padding:0 18px;text-align:center;font-size:12.5px;color:#8a8172}
+  footer b{color:var(--muted);letter-spacing:1.5px}
+
+</style>
+</head>
+<body>
+
+<div id="lang-lv" lang="lv">
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>Neviens klients nepazūd — neatbildēto zvanu un pieprasījumu vākšanas demonstrācija</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Neatbildēts zvans</div>
+  <div class="step" data-step="2"><span class="n">2</span>SMS ar saiti</div>
+  <div class="step" data-step="3"><span class="n">3</span>Pieraksts</div>
+  <div class="step" data-step="4"><span class="n">4</span>Īpašnieka panelis</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Izmēģiniet paši — tas aizņems 2 minūtes</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+    <button class="btn btn-primary pulse js-next-btn" type="button"></button>
+  </section>
+
+  <div class="grid">
+    <div class="phone-col">
+      <div class="col-label">Klienta telefons</div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title"></b>
+              <span class="js-phone-sub"></span>
+            </div>
+            <div class="screen-body">
+              <div class="callview js-callview">
+                <div class="call-avatar">S</div>
+                <div class="c-name">Smaida zobārstniecība</div>
+                <div class="c-status js-call-status"></div>
+                <div class="call-btns">
+                  <div class="call-btn mute">🔇</div>
+                  <div class="call-btn end">📞</div>
+                </div>
+                <div class="c-time">19:42</div>
+              </div>
+              <div class="thread js-thread hidden"></div>
+              <div class="bookview js-bookview hidden">
+                <div class="b-clinic">Smaida zobārstniecība</div>
+                <h3>Pieraksts tiešsaistē</h3>
+                <label>Izvēlieties laiku (rīt):</label>
+                <div class="chips">
+              <button class="chip js-time-chip" type="button" data-t="9:00">9:00</button>
+              <button class="chip js-time-chip sel" type="button" data-t="10:30">10:30</button>
+              <button class="chip js-time-chip" type="button" data-t="14:00">14:00</button>
+                </div>
+                <label>Jūsu vārds</label>
+                <input type="text" class="js-book-name" value="Anna K.">
+                <label>Tālrunis</label>
+                <input type="tel" class="js-book-phone" value="+371 20 555 014">
+                <button class="btn btn-primary js-confirm-btn" type="button">Apstiprināt pierakstu</button>
+              </div>
+              <div class="doneview js-doneview hidden">
+                <div class="done-check">✓</div>
+                <h3>Pierakstīts! ✓</h3>
+                <p>Anna K. — rīt, plkst. 10:30. Atgādinājumu nosūtīsim dienu pirms vizītes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-col">
+      <div class="col-label">Uzņēmuma īpašnieka skats</div>
+      <div class="board-head">
+        <h2>Pieprasījumu panelis</h2>
+        <p>Katrs pieprasījums — vienā skatā. Statuss mainās automātiski.</p>
+      </div>
+      <div class="board">
+        <div class="bcol" data-col="new"><h4><span class="dot"></span>Jauns</h4><div class="bcol-body js-col-new"></div></div>
+        <div class="bcol" data-col="contacted"><h4><span class="dot"></span>Sazināts</h4><div class="bcol-body js-col-contacted"></div></div>
+        <div class="bcol" data-col="booked"><h4><span class="dot"></span>Pierakstīts</h4><div class="bcol-body js-col-booked"></div></div>
+        <div class="bcol" data-col="done"><h4><span class="dot"></span>Gatavs</h4><div class="bcol-body js-col-done"></div></div>
+      </div>
+      <div class="alert hidden js-alert">🔔 Jauns pieraksts! Anna K. — rīt, plkst. 10:30<span>Smaida zobārstniecība</span></div>
+      <section class="result hidden js-result">
+        <div class="big">1 neatbildēts zvans → 1 pieraksts</div>
+        <p>Bez sistēmas Anna būtu zvanījusi nākamajai klīnikai. Ar sistēmu viņa ir jūsu kliente — un īpašnieks neko nedarīja.</p>
+        <div class="price">€249 / mēn + €795 uzstādīšana</div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:trillianautomation@gmail.com">Gribu šo savam uzņēmumam</a>
+          <a class="btn btn-ghost" style="width:auto" href="./index.html">Visi pakalpojumi</a>
+        </div>
+      </section>
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Sākt demonstrāciju no jauna</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demonstrācija — īsziņas un zvani netiek veikti īstenībā, šī ir pakalpojuma simulācija.
+</footer>
+</div><!-- /lang-lv -->
+
+
+<div id="lang-en" lang="en" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>Never Miss a Lead — missed-call and enquiry capture demo</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Missed call</div>
+  <div class="step" data-step="2"><span class="n">2</span>Text-back</div>
+  <div class="step" data-step="3"><span class="n">3</span>Booking</div>
+  <div class="step" data-step="4"><span class="n">4</span>Owner board</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Try it yourself — it takes 2 minutes</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+    <button class="btn btn-primary pulse js-next-btn" type="button"></button>
+  </section>
+
+  <div class="grid">
+    <div class="phone-col">
+      <div class="col-label">The customer&#x27;s phone</div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title"></b>
+              <span class="js-phone-sub"></span>
+            </div>
+            <div class="screen-body">
+              <div class="callview js-callview">
+                <div class="call-avatar">S</div>
+                <div class="c-name">Smile Dental Clinic</div>
+                <div class="c-status js-call-status"></div>
+                <div class="call-btns">
+                  <div class="call-btn mute">🔇</div>
+                  <div class="call-btn end">📞</div>
+                </div>
+                <div class="c-time">19:42</div>
+              </div>
+              <div class="thread js-thread hidden"></div>
+              <div class="bookview js-bookview hidden">
+                <div class="b-clinic">Smile Dental Clinic</div>
+                <h3>Book online</h3>
+                <label>Choose a time (tomorrow):</label>
+                <div class="chips">
+              <button class="chip js-time-chip" type="button" data-t="9:00 AM">9:00 AM</button>
+              <button class="chip js-time-chip sel" type="button" data-t="10:30 AM">10:30 AM</button>
+              <button class="chip js-time-chip" type="button" data-t="2:00 PM">2:00 PM</button>
+                </div>
+                <label>Your name</label>
+                <input type="text" class="js-book-name" value="Anna K.">
+                <label>Phone</label>
+                <input type="tel" class="js-book-phone" value="+1 (555) 014-2287">
+                <button class="btn btn-primary js-confirm-btn" type="button">Confirm booking</button>
+              </div>
+              <div class="doneview js-doneview hidden">
+                <div class="done-check">✓</div>
+                <h3>Booked! ✓</h3>
+                <p>Anna K. — tomorrow, 10:30 AM. We&#x27;ll send a reminder the day before your visit.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-col">
+      <div class="col-label">The owner&#x27;s view</div>
+      <div class="board-head">
+        <h2>Enquiry board</h2>
+        <p>Every enquiry in one view. The status updates automatically.</p>
+      </div>
+      <div class="board">
+        <div class="bcol" data-col="new"><h4><span class="dot"></span>New</h4><div class="bcol-body js-col-new"></div></div>
+        <div class="bcol" data-col="contacted"><h4><span class="dot"></span>Contacted</h4><div class="bcol-body js-col-contacted"></div></div>
+        <div class="bcol" data-col="booked"><h4><span class="dot"></span>Booked</h4><div class="bcol-body js-col-booked"></div></div>
+        <div class="bcol" data-col="done"><h4><span class="dot"></span>Done</h4><div class="bcol-body js-col-done"></div></div>
+      </div>
+      <div class="alert hidden js-alert">🔔 New booking! Anna K. — tomorrow, 10:30 AM<span>Smile Dental Clinic</span></div>
+      <section class="result hidden js-result">
+        <div class="big">1 missed call → 1 booking</div>
+        <p>Without the system, Anna would have called the next clinic. With it, she is your client — and the owner did nothing.</p>
+        <div class="price">$297 / mo + $997 setup</div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:trillianautomation@gmail.com">I want this for my business</a>
+          <a class="btn btn-ghost" style="width:auto" href="./index.html">All services</a>
+        </div>
+      </section>
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Restart the demo</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demo — no real calls or texts are made; this is a simulation of the service.
+</footer>
+</div><!-- /lang-en -->
+
+
+<div id="lang-de" lang="de" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>Kein Kunde geht verloren — Demo zur Erfassung verpasster Anrufe und Anfragen</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Verpasster Anruf</div>
+  <div class="step" data-step="2"><span class="n">2</span>SMS-Antwort</div>
+  <div class="step" data-step="3"><span class="n">3</span>Buchung</div>
+  <div class="step" data-step="4"><span class="n">4</span>Inhaber-Übersicht</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Probieren Sie es selbst — es dauert 2 Minuten</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+    <button class="btn btn-primary pulse js-next-btn" type="button"></button>
+  </section>
+
+  <div class="grid">
+    <div class="phone-col">
+      <div class="col-label">Das Telefon der Kundin</div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title"></b>
+              <span class="js-phone-sub"></span>
+            </div>
+            <div class="screen-body">
+              <div class="callview js-callview">
+                <div class="call-avatar">Z</div>
+                <div class="c-name">Zahnklinik Lächeln</div>
+                <div class="c-status js-call-status"></div>
+                <div class="call-btns">
+                  <div class="call-btn mute">🔇</div>
+                  <div class="call-btn end">📞</div>
+                </div>
+                <div class="c-time">19:42</div>
+              </div>
+              <div class="thread js-thread hidden"></div>
+              <div class="bookview js-bookview hidden">
+                <div class="b-clinic">Zahnklinik Lächeln</div>
+                <h3>Online buchen</h3>
+                <label>Wählen Sie eine Zeit (morgen):</label>
+                <div class="chips">
+              <button class="chip js-time-chip" type="button" data-t="9:00">9:00</button>
+              <button class="chip js-time-chip sel" type="button" data-t="10:30">10:30</button>
+              <button class="chip js-time-chip" type="button" data-t="14:00">14:00</button>
+                </div>
+                <label>Ihr Name</label>
+                <input type="text" class="js-book-name" value="Anna K.">
+                <label>Telefon</label>
+                <input type="tel" class="js-book-phone" value="+49 170 555 0147">
+                <button class="btn btn-primary js-confirm-btn" type="button">Buchung bestätigen</button>
+              </div>
+              <div class="doneview js-doneview hidden">
+                <div class="done-check">✓</div>
+                <h3>Gebucht! ✓</h3>
+                <p>Anna K. — morgen, 10:30 Uhr. Wir senden am Tag vor Ihrem Termin eine Erinnerung.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-col">
+      <div class="col-label">Die Ansicht des Inhabers</div>
+      <div class="board-head">
+        <h2>Anfragen-Übersicht</h2>
+        <p>Jede Anfrage auf einen Blick. Der Status aktualisiert sich automatisch.</p>
+      </div>
+      <div class="board">
+        <div class="bcol" data-col="new"><h4><span class="dot"></span>Neu</h4><div class="bcol-body js-col-new"></div></div>
+        <div class="bcol" data-col="contacted"><h4><span class="dot"></span>Kontaktiert</h4><div class="bcol-body js-col-contacted"></div></div>
+        <div class="bcol" data-col="booked"><h4><span class="dot"></span>Gebucht</h4><div class="bcol-body js-col-booked"></div></div>
+        <div class="bcol" data-col="done"><h4><span class="dot"></span>Erledigt</h4><div class="bcol-body js-col-done"></div></div>
+      </div>
+      <div class="alert hidden js-alert">🔔 Neue Buchung! Anna K. — morgen, 10:30 Uhr<span>Zahnklinik Lächeln</span></div>
+      <section class="result hidden js-result">
+        <div class="big">1 verpasster Anruf → 1 Buchung</div>
+        <p>Ohne das System hätte Anna die nächste Praxis angerufen. Mit ihm ist sie Ihre Kundin — und der Inhaber musste nichts tun.</p>
+        <div class="price">297 $ / Monat + 997 $ Einrichtung</div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:trillianautomation@gmail.com">Ich will das für mein Unternehmen</a>
+          <a class="btn btn-ghost" style="width:auto" href="./index.html">Alle Leistungen</a>
+        </div>
+      </section>
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Demo von vorn starten</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demo — es werden keine echten Anrufe oder SMS getätigt; dies ist eine Simulation des Dienstes.
+</footer>
+</div><!-- /lang-de -->
+
+
+<div id="lang-es" lang="es" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>Ningún cliente se pierde — demo de captura de llamadas perdidas y consultas</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Llamada perdida</div>
+  <div class="step" data-step="2"><span class="n">2</span>SMS de respuesta</div>
+  <div class="step" data-step="3"><span class="n">3</span>Reserva</div>
+  <div class="step" data-step="4"><span class="n">4</span>Panel del dueño</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Pruébelo usted mismo — lleva 2 minutos</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+    <button class="btn btn-primary pulse js-next-btn" type="button"></button>
+  </section>
+
+  <div class="grid">
+    <div class="phone-col">
+      <div class="col-label">El teléfono de la clienta</div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title"></b>
+              <span class="js-phone-sub"></span>
+            </div>
+            <div class="screen-body">
+              <div class="callview js-callview">
+                <div class="call-avatar">C</div>
+                <div class="c-name">Clínica Dental Sonrisa</div>
+                <div class="c-status js-call-status"></div>
+                <div class="call-btns">
+                  <div class="call-btn mute">🔇</div>
+                  <div class="call-btn end">📞</div>
+                </div>
+                <div class="c-time">19:42</div>
+              </div>
+              <div class="thread js-thread hidden"></div>
+              <div class="bookview js-bookview hidden">
+                <div class="b-clinic">Clínica Dental Sonrisa</div>
+                <h3>Reservar en línea</h3>
+                <label>Elija una hora (mañana):</label>
+                <div class="chips">
+              <button class="chip js-time-chip" type="button" data-t="9:00">9:00</button>
+              <button class="chip js-time-chip sel" type="button" data-t="10:30">10:30</button>
+              <button class="chip js-time-chip" type="button" data-t="14:00">14:00</button>
+                </div>
+                <label>Su nombre</label>
+                <input type="text" class="js-book-name" value="Anna K.">
+                <label>Teléfono</label>
+                <input type="tel" class="js-book-phone" value="+34 655 501 428">
+                <button class="btn btn-primary js-confirm-btn" type="button">Confirmar reserva</button>
+              </div>
+              <div class="doneview js-doneview hidden">
+                <div class="done-check">✓</div>
+                <h3>¡Reservado! ✓</h3>
+                <p>Anna K. — mañana, 10:30. Le enviaremos un recordatorio el día antes de su visita.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-col">
+      <div class="col-label">La vista del dueño</div>
+      <div class="board-head">
+        <h2>Tablero de consultas</h2>
+        <p>Cada consulta en una sola vista. El estado se actualiza automáticamente.</p>
+      </div>
+      <div class="board">
+        <div class="bcol" data-col="new"><h4><span class="dot"></span>Nuevo</h4><div class="bcol-body js-col-new"></div></div>
+        <div class="bcol" data-col="contacted"><h4><span class="dot"></span>Contactado</h4><div class="bcol-body js-col-contacted"></div></div>
+        <div class="bcol" data-col="booked"><h4><span class="dot"></span>Reservado</h4><div class="bcol-body js-col-booked"></div></div>
+        <div class="bcol" data-col="done"><h4><span class="dot"></span>Hecho</h4><div class="bcol-body js-col-done"></div></div>
+      </div>
+      <div class="alert hidden js-alert">🔔 ¡Nueva reserva! Anna K. — mañana, 10:30<span>Clínica Dental Sonrisa</span></div>
+      <section class="result hidden js-result">
+        <div class="big">1 llamada perdida → 1 reserva</div>
+        <p>Sin el sistema, Anna habría llamado a la siguiente clínica. Con él, es su clienta — y el dueño no hizo nada.</p>
+        <div class="price">297 $ / mes + 997 $ de instalación</div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:trillianautomation@gmail.com">Quiero esto para mi negocio</a>
+          <a class="btn btn-ghost" style="width:auto" href="./index.html">Todos los servicios</a>
+        </div>
+      </section>
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Reiniciar la demo</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demo: no se hacen llamadas ni SMS reales; es una simulación del servicio.
+</footer>
+</div><!-- /lang-es -->
+
+
+<div id="lang-fr" lang="fr" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>Aucun client perdu — démo de capture des appels manqués et des demandes</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Appel manqué</div>
+  <div class="step" data-step="2"><span class="n">2</span>SMS de réponse</div>
+  <div class="step" data-step="3"><span class="n">3</span>Réservation</div>
+  <div class="step" data-step="4"><span class="n">4</span>Tableau du propriétaire</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Essayez vous-même — cela prend 2 minutes</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+    <button class="btn btn-primary pulse js-next-btn" type="button"></button>
+  </section>
+
+  <div class="grid">
+    <div class="phone-col">
+      <div class="col-label">Le téléphone de la cliente</div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title"></b>
+              <span class="js-phone-sub"></span>
+            </div>
+            <div class="screen-body">
+              <div class="callview js-callview">
+                <div class="call-avatar">C</div>
+                <div class="c-name">Clinique Dentaire Sourire</div>
+                <div class="c-status js-call-status"></div>
+                <div class="call-btns">
+                  <div class="call-btn mute">🔇</div>
+                  <div class="call-btn end">📞</div>
+                </div>
+                <div class="c-time">19:42</div>
+              </div>
+              <div class="thread js-thread hidden"></div>
+              <div class="bookview js-bookview hidden">
+                <div class="b-clinic">Clinique Dentaire Sourire</div>
+                <h3>Réserver en ligne</h3>
+                <label>Choisissez un horaire (demain) :</label>
+                <div class="chips">
+              <button class="chip js-time-chip" type="button" data-t="9:00">9:00</button>
+              <button class="chip js-time-chip sel" type="button" data-t="10:30">10:30</button>
+              <button class="chip js-time-chip" type="button" data-t="14:00">14:00</button>
+                </div>
+                <label>Votre nom</label>
+                <input type="text" class="js-book-name" value="Anna K.">
+                <label>Téléphone</label>
+                <input type="tel" class="js-book-phone" value="+33 6 55 50 14 28">
+                <button class="btn btn-primary js-confirm-btn" type="button">Confirmer la réservation</button>
+              </div>
+              <div class="doneview js-doneview hidden">
+                <div class="done-check">✓</div>
+                <h3>Réservé ! ✓</h3>
+                <p>Anna K. — demain, 10 h 30. Nous enverrons un rappel la veille de votre visite.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-col">
+      <div class="col-label">La vue du propriétaire</div>
+      <div class="board-head">
+        <h2>Tableau des demandes</h2>
+        <p>Chaque demande en un seul coup d&#x27;œil. Le statut se met à jour automatiquement.</p>
+      </div>
+      <div class="board">
+        <div class="bcol" data-col="new"><h4><span class="dot"></span>Nouveau</h4><div class="bcol-body js-col-new"></div></div>
+        <div class="bcol" data-col="contacted"><h4><span class="dot"></span>Contacté</h4><div class="bcol-body js-col-contacted"></div></div>
+        <div class="bcol" data-col="booked"><h4><span class="dot"></span>Réservé</h4><div class="bcol-body js-col-booked"></div></div>
+        <div class="bcol" data-col="done"><h4><span class="dot"></span>Terminé</h4><div class="bcol-body js-col-done"></div></div>
+      </div>
+      <div class="alert hidden js-alert">🔔 Nouvelle réservation ! Anna K. — demain, 10:30<span>Clinique Dentaire Sourire</span></div>
+      <section class="result hidden js-result">
+        <div class="big">1 appel manqué → 1 réservation</div>
+        <p>Sans le système, Anna aurait appelé la clinique suivante. Avec lui, elle est votre cliente — et le propriétaire n&#x27;a rien eu à faire.</p>
+        <div class="price">297 $ / mois + 997 $ d&#x27;installation</div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:trillianautomation@gmail.com">Je veux cela pour mon entreprise</a>
+          <a class="btn btn-ghost" style="width:auto" href="./index.html">Tous les services</a>
+        </div>
+      </section>
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Recommencer la démo</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Démo : aucun appel ni SMS réel n&#x27;est passé ; c&#x27;est une simulation du service.
+</footer>
+</div><!-- /lang-fr -->
+
+
+<div id="lang-pl" lang="pl" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>Żaden klient nie przepada — demo przechwytywania nieodebranych połączeń i zapytań</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Nieodebrane połączenie</div>
+  <div class="step" data-step="2"><span class="n">2</span>SMS zwrotny</div>
+  <div class="step" data-step="3"><span class="n">3</span>Rezerwacja</div>
+  <div class="step" data-step="4"><span class="n">4</span>Panel właściciela</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Wypróbuj sam — to zajmie 2 minuty</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+    <button class="btn btn-primary pulse js-next-btn" type="button"></button>
+  </section>
+
+  <div class="grid">
+    <div class="phone-col">
+      <div class="col-label">Telefon klientki</div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title"></b>
+              <span class="js-phone-sub"></span>
+            </div>
+            <div class="screen-body">
+              <div class="callview js-callview">
+                <div class="call-avatar">S</div>
+                <div class="c-name">Stomatologia Uśmiech</div>
+                <div class="c-status js-call-status"></div>
+                <div class="call-btns">
+                  <div class="call-btn mute">🔇</div>
+                  <div class="call-btn end">📞</div>
+                </div>
+                <div class="c-time">19:42</div>
+              </div>
+              <div class="thread js-thread hidden"></div>
+              <div class="bookview js-bookview hidden">
+                <div class="b-clinic">Stomatologia Uśmiech</div>
+                <h3>Rezerwacja online</h3>
+                <label>Wybierz godzinę (jutro):</label>
+                <div class="chips">
+              <button class="chip js-time-chip" type="button" data-t="9:00">9:00</button>
+              <button class="chip js-time-chip sel" type="button" data-t="10:30">10:30</button>
+              <button class="chip js-time-chip" type="button" data-t="14:00">14:00</button>
+                </div>
+                <label>Twoje imię</label>
+                <input type="text" class="js-book-name" value="Anna K.">
+                <label>Telefon</label>
+                <input type="tel" class="js-book-phone" value="+48 655 501 428">
+                <button class="btn btn-primary js-confirm-btn" type="button">Potwierdź rezerwację</button>
+              </div>
+              <div class="doneview js-doneview hidden">
+                <div class="done-check">✓</div>
+                <h3>Zarezerwowano! ✓</h3>
+                <p>Anna K. — jutro, 10:30. Wyślemy przypomnienie dzień przed wizytą.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-col">
+      <div class="col-label">Widok właściciela</div>
+      <div class="board-head">
+        <h2>Tablica zapytań</h2>
+        <p>Każde zapytanie w jednym miejscu. Status aktualizuje się automatycznie.</p>
+      </div>
+      <div class="board">
+        <div class="bcol" data-col="new"><h4><span class="dot"></span>Nowe</h4><div class="bcol-body js-col-new"></div></div>
+        <div class="bcol" data-col="contacted"><h4><span class="dot"></span>Skontaktowane</h4><div class="bcol-body js-col-contacted"></div></div>
+        <div class="bcol" data-col="booked"><h4><span class="dot"></span>Zarezerwowane</h4><div class="bcol-body js-col-booked"></div></div>
+        <div class="bcol" data-col="done"><h4><span class="dot"></span>Zakończone</h4><div class="bcol-body js-col-done"></div></div>
+      </div>
+      <div class="alert hidden js-alert">🔔 Nowa rezerwacja! Anna K. — jutro, 10:30<span>Stomatologia Uśmiech</span></div>
+      <section class="result hidden js-result">
+        <div class="big">1 nieodebrane połączenie → 1 rezerwacja</div>
+        <p>Bez systemu Anna zadzwoniłaby do następnej kliniki. Z nim jest Twoją klientką — a właściciel nie musiał nic robić.</p>
+        <div class="price">297 $ / mies. + 997 $ za wdrożenie</div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:trillianautomation@gmail.com">Chcę to dla swojej firmy</a>
+          <a class="btn btn-ghost" style="width:auto" href="./index.html">Wszystkie usługi</a>
+        </div>
+      </section>
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Zacznij demo od nowa</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demo — nie są wykonywane prawdziwe połączenia ani SMS-y; to symulacja usługi.
+</footer>
+</div><!-- /lang-pl -->
+
+
+<div id="lang-tr" lang="tr" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>Hiçbir müşteri kaybolmaz — cevapsız arama ve talep yakalama demosu</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Cevapsız arama</div>
+  <div class="step" data-step="2"><span class="n">2</span>SMS yanıtı</div>
+  <div class="step" data-step="3"><span class="n">3</span>Rezervasyon</div>
+  <div class="step" data-step="4"><span class="n">4</span>İşletme paneli</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Kendiniz deneyin — 2 dakika sürer</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+    <button class="btn btn-primary pulse js-next-btn" type="button"></button>
+  </section>
+
+  <div class="grid">
+    <div class="phone-col">
+      <div class="col-label">Müşterinin telefonu</div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title"></b>
+              <span class="js-phone-sub"></span>
+            </div>
+            <div class="screen-body">
+              <div class="callview js-callview">
+                <div class="call-avatar">G</div>
+                <div class="c-name">Gülümse Diş Kliniği</div>
+                <div class="c-status js-call-status"></div>
+                <div class="call-btns">
+                  <div class="call-btn mute">🔇</div>
+                  <div class="call-btn end">📞</div>
+                </div>
+                <div class="c-time">19:42</div>
+              </div>
+              <div class="thread js-thread hidden"></div>
+              <div class="bookview js-bookview hidden">
+                <div class="b-clinic">Gülümse Diş Kliniği</div>
+                <h3>Online rezervasyon</h3>
+                <label>Bir saat seçin (yarın):</label>
+                <div class="chips">
+              <button class="chip js-time-chip" type="button" data-t="9:00">9:00</button>
+              <button class="chip js-time-chip sel" type="button" data-t="10:30">10:30</button>
+              <button class="chip js-time-chip" type="button" data-t="14:00">14:00</button>
+                </div>
+                <label>Adınız</label>
+                <input type="text" class="js-book-name" value="Anna K.">
+                <label>Telefon</label>
+                <input type="tel" class="js-book-phone" value="+90 555 014 22 87">
+                <button class="btn btn-primary js-confirm-btn" type="button">Rezervasyonu onayla</button>
+              </div>
+              <div class="doneview js-doneview hidden">
+                <div class="done-check">✓</div>
+                <h3>Rezervasyon yapıldı! ✓</h3>
+                <p>Anna K. — yarın, 10:30. Ziyaretinizden bir gün önce hatırlatma göndereceğiz.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-col">
+      <div class="col-label">İşletme sahibinin görünümü</div>
+      <div class="board-head">
+        <h2>Talep panosu</h2>
+        <p>Her talep tek görünümde. Durum otomatik güncellenir.</p>
+      </div>
+      <div class="board">
+        <div class="bcol" data-col="new"><h4><span class="dot"></span>Yeni</h4><div class="bcol-body js-col-new"></div></div>
+        <div class="bcol" data-col="contacted"><h4><span class="dot"></span>İletişim kuruldu</h4><div class="bcol-body js-col-contacted"></div></div>
+        <div class="bcol" data-col="booked"><h4><span class="dot"></span>Rezervasyon yapıldı</h4><div class="bcol-body js-col-booked"></div></div>
+        <div class="bcol" data-col="done"><h4><span class="dot"></span>Tamamlandı</h4><div class="bcol-body js-col-done"></div></div>
+      </div>
+      <div class="alert hidden js-alert">🔔 Yeni rezervasyon! Anna K. — yarın, 10:30<span>Gülümse Diş Kliniği</span></div>
+      <section class="result hidden js-result">
+        <div class="big">1 cevapsız arama → 1 rezervasyon</div>
+        <p>Sistem olmasa Anna bir sonraki kliniği arardı. Sistemle artık sizin müşteriniz — ve işletme sahibi hiçbir şey yapmadı.</p>
+        <div class="price">297 $ / ay + 997 $ kurulum</div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:trillianautomation@gmail.com">Bunu işletmem için istiyorum</a>
+          <a class="btn btn-ghost" style="width:auto" href="./index.html">Tüm hizmetler</a>
+        </div>
+      </section>
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Demoyu yeniden başlat</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demo — gerçek arama veya SMS yapılmaz; bu, hizmetin bir simülasyonudur.
+</footer>
+</div><!-- /lang-tr -->
+
+
+<div id="lang-et" lang="et" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>Ükski klient ei kao — vastamata kõnede ja päringute püüdmise demo</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Vastamata kõne</div>
+  <div class="step" data-step="2"><span class="n">2</span>SMS-vastus</div>
+  <div class="step" data-step="3"><span class="n">3</span>Broneering</div>
+  <div class="step" data-step="4"><span class="n">4</span>Omaniku tahvel</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Proovige ise — see võtab 2 minutit</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+    <button class="btn btn-primary pulse js-next-btn" type="button"></button>
+  </section>
+
+  <div class="grid">
+    <div class="phone-col">
+      <div class="col-label">Kliendi telefon</div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title"></b>
+              <span class="js-phone-sub"></span>
+            </div>
+            <div class="screen-body">
+              <div class="callview js-callview">
+                <div class="call-avatar">N</div>
+                <div class="c-name">Naeratuse hambaravi</div>
+                <div class="c-status js-call-status"></div>
+                <div class="call-btns">
+                  <div class="call-btn mute">🔇</div>
+                  <div class="call-btn end">📞</div>
+                </div>
+                <div class="c-time">19:42</div>
+              </div>
+              <div class="thread js-thread hidden"></div>
+              <div class="bookview js-bookview hidden">
+                <div class="b-clinic">Naeratuse hambaravi</div>
+                <h3>Broneeri veebis</h3>
+                <label>Valige aeg (homme):</label>
+                <div class="chips">
+              <button class="chip js-time-chip" type="button" data-t="9:00">9:00</button>
+              <button class="chip js-time-chip sel" type="button" data-t="10:30">10:30</button>
+              <button class="chip js-time-chip" type="button" data-t="14:00">14:00</button>
+                </div>
+                <label>Teie nimi</label>
+                <input type="text" class="js-book-name" value="Anna K.">
+                <label>Telefon</label>
+                <input type="tel" class="js-book-phone" value="+372 5550 1428">
+                <button class="btn btn-primary js-confirm-btn" type="button">Kinnita broneering</button>
+              </div>
+              <div class="doneview js-doneview hidden">
+                <div class="done-check">✓</div>
+                <h3>Broneeritud! ✓</h3>
+                <p>Anna K. — homme, 10:30. Saadame meeldetuletuse päev enne visiiti.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-col">
+      <div class="col-label">Omaniku vaade</div>
+      <div class="board-head">
+        <h2>Päringute tahvel</h2>
+        <p>Iga päring ühes vaates. Staatus uueneb automaatselt.</p>
+      </div>
+      <div class="board">
+        <div class="bcol" data-col="new"><h4><span class="dot"></span>Uus</h4><div class="bcol-body js-col-new"></div></div>
+        <div class="bcol" data-col="contacted"><h4><span class="dot"></span>Kontakteeritud</h4><div class="bcol-body js-col-contacted"></div></div>
+        <div class="bcol" data-col="booked"><h4><span class="dot"></span>Broneeritud</h4><div class="bcol-body js-col-booked"></div></div>
+        <div class="bcol" data-col="done"><h4><span class="dot"></span>Valmis</h4><div class="bcol-body js-col-done"></div></div>
+      </div>
+      <div class="alert hidden js-alert">🔔 Uus broneering! Anna K. — homme, 10:30<span>Naeratuse hambaravi</span></div>
+      <section class="result hidden js-result">
+        <div class="big">1 vastamata kõne → 1 broneering</div>
+        <p>Ilma süsteemita oleks Anna helistanud järgmisesse kliinikusse. Süsteemiga on ta teie klient — ja omanik ei teinud midagi.</p>
+        <div class="price">297 $ / kuu + 997 $ seadistus</div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:trillianautomation@gmail.com">Tahan seda oma ettevõttele</a>
+          <a class="btn btn-ghost" style="width:auto" href="./index.html">Kõik teenused</a>
+        </div>
+      </section>
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Alusta demot uuesti</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demo — päris kõnesid ega sõnumeid ei tehta; see on teenuse simulatsioon.
+</footer>
+</div><!-- /lang-et -->
+
+
+<div id="lang-lt" lang="lt" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>Nė vienas klientas nedingsta — praleistų skambučių ir užklausų gaudymo demonstracija</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>Praleistas skambutis</div>
+  <div class="step" data-step="2"><span class="n">2</span>SMS atsakymas</div>
+  <div class="step" data-step="3"><span class="n">3</span>Rezervacija</div>
+  <div class="step" data-step="4"><span class="n">4</span>Savininko lenta</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">Išbandykite patys — tai užtruks 2 minutes</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+    <button class="btn btn-primary pulse js-next-btn" type="button"></button>
+  </section>
+
+  <div class="grid">
+    <div class="phone-col">
+      <div class="col-label">Klientės telefonas</div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title"></b>
+              <span class="js-phone-sub"></span>
+            </div>
+            <div class="screen-body">
+              <div class="callview js-callview">
+                <div class="call-avatar">Š</div>
+                <div class="c-name">Šypsenos odontologija</div>
+                <div class="c-status js-call-status"></div>
+                <div class="call-btns">
+                  <div class="call-btn mute">🔇</div>
+                  <div class="call-btn end">📞</div>
+                </div>
+                <div class="c-time">19:42</div>
+              </div>
+              <div class="thread js-thread hidden"></div>
+              <div class="bookview js-bookview hidden">
+                <div class="b-clinic">Šypsenos odontologija</div>
+                <h3>Registracija internetu</h3>
+                <label>Pasirinkite laiką (rytoj):</label>
+                <div class="chips">
+              <button class="chip js-time-chip" type="button" data-t="9:00">9:00</button>
+              <button class="chip js-time-chip sel" type="button" data-t="10:30">10:30</button>
+              <button class="chip js-time-chip" type="button" data-t="14:00">14:00</button>
+                </div>
+                <label>Jūsų vardas</label>
+                <input type="text" class="js-book-name" value="Anna K.">
+                <label>Telefonas</label>
+                <input type="tel" class="js-book-phone" value="+370 655 50142">
+                <button class="btn btn-primary js-confirm-btn" type="button">Patvirtinti rezervaciją</button>
+              </div>
+              <div class="doneview js-doneview hidden">
+                <div class="done-check">✓</div>
+                <h3>Užsakyta! ✓</h3>
+                <p>Anna K. — rytoj, 10:30. Priminimą atsiųsime dieną prieš vizitą.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-col">
+      <div class="col-label">Savininko vaizdas</div>
+      <div class="board-head">
+        <h2>Užklausų lenta</h2>
+        <p>Kiekviena užklausa vienoje vietoje. Būsena atsinaujina automatiškai.</p>
+      </div>
+      <div class="board">
+        <div class="bcol" data-col="new"><h4><span class="dot"></span>Nauja</h4><div class="bcol-body js-col-new"></div></div>
+        <div class="bcol" data-col="contacted"><h4><span class="dot"></span>Susisiekta</h4><div class="bcol-body js-col-contacted"></div></div>
+        <div class="bcol" data-col="booked"><h4><span class="dot"></span>Užsakyta</h4><div class="bcol-body js-col-booked"></div></div>
+        <div class="bcol" data-col="done"><h4><span class="dot"></span>Atlikta</h4><div class="bcol-body js-col-done"></div></div>
+      </div>
+      <div class="alert hidden js-alert">🔔 Nauja rezervacija! Anna K. — rytoj, 10:30<span>Šypsenos odontologija</span></div>
+      <section class="result hidden js-result">
+        <div class="big">1 praleistas skambutis → 1 rezervacija</div>
+        <p>Be sistemos Anna būtų skambinusi į kitą kliniką. Su sistema ji yra jūsų klientė — o savininkas nieko nedarė.</p>
+        <div class="price">297 $ / mėn. + 997 $ įdiegimas</div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:trillianautomation@gmail.com">Noriu to savo verslui</a>
+          <a class="btn btn-ghost" style="width:auto" href="./index.html">Visos paslaugos</a>
+        </div>
+      </section>
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ Pradėti demonstraciją iš naujo</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · Demonstracija — tikri skambučiai ir žinutės neatliekami; tai paslaugos simuliacija.
+</footer>
+</div><!-- /lang-lt -->
+
+
+<div id="lang-zh" lang="zh" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>不漏掉任何客户——未接来电与咨询捕获演示</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>未接来电</div>
+  <div class="step" data-step="2"><span class="n">2</span>短信回复</div>
+  <div class="step" data-step="3"><span class="n">3</span>预订</div>
+  <div class="step" data-step="4"><span class="n">4</span>店主看板</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">亲自试试——只需 2 分钟</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+    <button class="btn btn-primary pulse js-next-btn" type="button"></button>
+  </section>
+
+  <div class="grid">
+    <div class="phone-col">
+      <div class="col-label">顾客的手机</div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title"></b>
+              <span class="js-phone-sub"></span>
+            </div>
+            <div class="screen-body">
+              <div class="callview js-callview">
+                <div class="call-avatar">微</div>
+                <div class="c-name">微笑牙科诊所</div>
+                <div class="c-status js-call-status"></div>
+                <div class="call-btns">
+                  <div class="call-btn mute">🔇</div>
+                  <div class="call-btn end">📞</div>
+                </div>
+                <div class="c-time">19:42</div>
+              </div>
+              <div class="thread js-thread hidden"></div>
+              <div class="bookview js-bookview hidden">
+                <div class="b-clinic">微笑牙科诊所</div>
+                <h3>在线预订</h3>
+                <label>选择时间(明天):</label>
+                <div class="chips">
+              <button class="chip js-time-chip" type="button" data-t="9:00">9:00</button>
+              <button class="chip js-time-chip sel" type="button" data-t="10:30">10:30</button>
+              <button class="chip js-time-chip" type="button" data-t="14:00">14:00</button>
+                </div>
+                <label>您的姓名</label>
+                <input type="text" class="js-book-name" value="安娜 K.">
+                <label>电话</label>
+                <input type="tel" class="js-book-phone" value="+1 (555) 014-2287">
+                <button class="btn btn-primary js-confirm-btn" type="button">确认预订</button>
+              </div>
+              <div class="doneview js-doneview hidden">
+                <div class="done-check">✓</div>
+                <h3>预订成功!✓</h3>
+                <p>安娜 K. ——明天 10:30。我们会在就诊前一天发送提醒。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-col">
+      <div class="col-label">店主的视图</div>
+      <div class="board-head">
+        <h2>咨询看板</h2>
+        <p>每个咨询一目了然。状态自动更新。</p>
+      </div>
+      <div class="board">
+        <div class="bcol" data-col="new"><h4><span class="dot"></span>新咨询</h4><div class="bcol-body js-col-new"></div></div>
+        <div class="bcol" data-col="contacted"><h4><span class="dot"></span>已联系</h4><div class="bcol-body js-col-contacted"></div></div>
+        <div class="bcol" data-col="booked"><h4><span class="dot"></span>已预订</h4><div class="bcol-body js-col-booked"></div></div>
+        <div class="bcol" data-col="done"><h4><span class="dot"></span>已完成</h4><div class="bcol-body js-col-done"></div></div>
+      </div>
+      <div class="alert hidden js-alert">🔔 新预订!安娜 K. ——明天 10:30<span>微笑牙科诊所</span></div>
+      <section class="result hidden js-result">
+        <div class="big">1 个未接来电 → 1 次预订</div>
+        <p>没有这套系统,安娜会打给下一家诊所。有了它,她就是您的客户——而店主什么都不用做。</p>
+        <div class="price">$297 / 月 + $997 安装费</div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:trillianautomation@gmail.com">我想为我的企业使用</a>
+          <a class="btn btn-ghost" style="width:auto" href="./index.html">全部服务</a>
+        </div>
+      </section>
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ 重新开始演示</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · 演示——不会真正拨打电话或发送短信;这是对服务的模拟。
+</footer>
+</div><!-- /lang-zh -->
+
+
+<div id="lang-hi" lang="hi" hidden>
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TRILLIAN</h1>
+      <p>कोई ग्राहक न छूटे — छूटी कॉल और पूछताछ कैप्चर डेमो</p>
+    </div>
+  </div>
+</header>
+
+<div class="steps js-steps">
+  <div class="step active" data-step="1"><span class="n">1</span>छूटी हुई कॉल</div>
+  <div class="step" data-step="2"><span class="n">2</span>SMS जवाब</div>
+  <div class="step" data-step="3"><span class="n">3</span>बुकिंग</div>
+  <div class="step" data-step="4"><span class="n">4</span>मालिक बोर्ड</div>
+</div>
+
+<main>
+  <section class="guide">
+    <div class="g-top">
+      <span class="g-count js-g-count"></span>
+      <span class="g-title">खुद आज़माइए — सिर्फ़ 2 मिनट लगते हैं</span>
+    </div>
+    <div class="g-progress js-g-progress"><i class="on"></i><i></i><i></i><i></i></div>
+    <p class="js-g-text"></p>
+    <button class="btn btn-primary pulse js-next-btn" type="button"></button>
+  </section>
+
+  <div class="grid">
+    <div class="phone-col">
+      <div class="col-label">ग्राहक का फ़ोन</div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="screen">
+            <div class="notch"><i></i></div>
+            <div class="phone-head">
+              <b class="js-phone-title"></b>
+              <span class="js-phone-sub"></span>
+            </div>
+            <div class="screen-body">
+              <div class="callview js-callview">
+                <div class="call-avatar">स</div>
+                <div class="c-name">स्माइल डेंटल क्लिनिक</div>
+                <div class="c-status js-call-status"></div>
+                <div class="call-btns">
+                  <div class="call-btn mute">🔇</div>
+                  <div class="call-btn end">📞</div>
+                </div>
+                <div class="c-time">19:42</div>
+              </div>
+              <div class="thread js-thread hidden"></div>
+              <div class="bookview js-bookview hidden">
+                <div class="b-clinic">स्माइल डेंटल क्लिनिक</div>
+                <h3>ऑनलाइन बुक करें</h3>
+                <label>समय चुनें (कल):</label>
+                <div class="chips">
+              <button class="chip js-time-chip" type="button" data-t="9:00">9:00</button>
+              <button class="chip js-time-chip sel" type="button" data-t="10:30">10:30</button>
+              <button class="chip js-time-chip" type="button" data-t="14:00">14:00</button>
+                </div>
+                <label>आपका नाम</label>
+                <input type="text" class="js-book-name" value="अन्ना K.">
+                <label>फ़ोन</label>
+                <input type="tel" class="js-book-phone" value="+91 95550 14287">
+                <button class="btn btn-primary js-confirm-btn" type="button">बुकिंग की पुष्टि करें</button>
+              </div>
+              <div class="doneview js-doneview hidden">
+                <div class="done-check">✓</div>
+                <h3>बुक हो गया! ✓</h3>
+                <p>अन्ना K. — कल, 10:30। हम आपकी विज़िट से एक दिन पहले रिमाइंडर भेजेंगे।</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="board-col">
+      <div class="col-label">मालिक का दृश्य</div>
+      <div class="board-head">
+        <h2>पूछताछ बोर्ड</h2>
+        <p>हर पूछताछ एक ही जगह। स्थिति अपने-आप अपडेट होती है।</p>
+      </div>
+      <div class="board">
+        <div class="bcol" data-col="new"><h4><span class="dot"></span>नया</h4><div class="bcol-body js-col-new"></div></div>
+        <div class="bcol" data-col="contacted"><h4><span class="dot"></span>संपर्क किया</h4><div class="bcol-body js-col-contacted"></div></div>
+        <div class="bcol" data-col="booked"><h4><span class="dot"></span>बुक किया</h4><div class="bcol-body js-col-booked"></div></div>
+        <div class="bcol" data-col="done"><h4><span class="dot"></span>पूर्ण</h4><div class="bcol-body js-col-done"></div></div>
+      </div>
+      <div class="alert hidden js-alert">🔔 नई बुकिंग! अन्ना K. — कल, 10:30<span>स्माइल डेंटल क्लिनिक</span></div>
+      <section class="result hidden js-result">
+        <div class="big">1 छूटी कॉल → 1 बुकिंग</div>
+        <p>सिस्टम न होता, तो अन्ना अगले क्लिनिक को कॉल कर देती। इसके साथ वह आपकी ग्राहक है — और मालिक को कुछ नहीं करना पड़ा।</p>
+        <div class="price">$297 / माह + $997 सेटअप</div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:trillianautomation@gmail.com">मुझे यह अपने व्यवसाय के लिए चाहिए</a>
+          <a class="btn btn-ghost" style="width:auto" href="./index.html">सभी सेवाएँ</a>
+        </div>
+      </section>
+      <button class="btn btn-ghost hidden js-reset-btn" type="button">↺ डेमो फिर से शुरू करें</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <b>TRILLIAN</b> · डेमो — कोई असली कॉल या SMS नहीं किया जाता; यह सेवा का सिमुलेशन है।
+</footer>
+</div><!-- /lang-hi -->
+
+
+
+<script>
+(function () {
+  "use strict";
+  var I18N = {
+  "lv": {
+    "stepCount": "Solis %d no 4",
+    "next": "Tālāk",
+    "guide": [
+      "Ir vakars, plkst. 19:42. Klīnika jau slēgta, bet kliente Anna zvana — viņai sāp zobs. <b>Neviens nepaceļ klausuli.</b> Bez sistēmas viņa tūlīt zvanītu nākamajai klīnikai. Spiediet “Tālāk” un skatieties, kas notiek.",
+      "30 sekundes pēc neatbildētā zvana Anna automātiski saņem SMS ar pieraksta saiti. Īpašnieka panelī pieprasījums pārvietojas uz kolonnu “Sazināts”. Spiediet “Tālāk”.",
+      "Anna atver saiti un pierakstās uz rītdienu, plkst. 10:30 — bez zvana un bez gaidīšanas. Spiediet “Apstiprināt pierakstu” telefonā vai “Tālāk”.",
+      "Gatavs! Pieraksts nonāk kolonnā “Pierakstīts”, un īpašnieks uzreiz saņem paziņojumu. Viens neatbildēts zvans pārvērtās par pierakstu — īpašniekam neko nedarot."
+    ],
+    "clinic": "Smaida zobārstniecība",
+    "custName": "Anna K.",
+    "custPhone": "+371 20 555 014",
+    "callCalling": "Zvana…",
+    "callMissed": "Neatbildēja",
+    "callEnded": "Zvans beidzies · 19:42",
+    "phoneSms": "Īsziņas",
+    "smsText": "Sveiki! Atvainojiet, ka neatbildējām uz jūsu zvanu. Pierakstīties varat šeit — izvēlieties sev ērtu laiku:",
+    "smsLink": "Pierakstīties tiešsaistē →",
+    "smsTime": "19:43",
+    "bookHead": "Pieraksts tiešsaistē",
+    "leadNew": "Neatbildēts zvans · 19:42",
+    "leadContacted": "SMS nosūtīts · saite atvērta",
+    "leadBooked": "Pieraksts: rīt 10:30"
+  },
+  "en": {
+    "stepCount": "Step %d of 4",
+    "next": "Next",
+    "guide": [
+      "It's the evening, 7:42 PM. The clinic is already closed, but Anna calls — she has a toothache. <b>Nobody answers.</b> Without a system, she would call the next clinic right away. Press “Next” and watch what happens.",
+      "30 seconds after the missed call, Anna automatically gets a text with a booking link. On the owner's board, the enquiry moves to “Contacted”. Press “Next”.",
+      "Anna opens the link and books tomorrow at 10:30 AM — no call, no waiting. Press “Confirm booking” on the phone or “Next”.",
+      "Done! The booking lands in “Booked”, and the owner instantly gets an alert. One missed call turned into a booking — with zero effort from the owner."
+    ],
+    "clinic": "Smile Dental Clinic",
+    "custName": "Anna K.",
+    "custPhone": "+1 (555) 014-2287",
+    "callCalling": "Calling…",
+    "callMissed": "No answer",
+    "callEnded": "Call ended · 7:42 PM",
+    "phoneSms": "Messages",
+    "smsText": "Hi! Sorry we missed your call. You can book here — pick a time that suits you:",
+    "smsLink": "Book online →",
+    "smsTime": "7:43 PM",
+    "bookHead": "Book online",
+    "leadNew": "Missed call · 7:42 PM",
+    "leadContacted": "Text sent · link opened",
+    "leadBooked": "Booking: tomorrow 10:30 AM"
+  },
+  "de": {
+    "stepCount": "Schritt %d von 4",
+    "next": "Weiter",
+    "guide": [
+      "Es ist Abend, 19:42 Uhr. Die Praxis ist schon geschlossen, aber Anna ruft an — sie hat Zahnschmerzen. <b>Niemand hebt ab.</b> Ohne System würde sie sofort die nächste Praxis anrufen. Klicken Sie auf “Weiter” und sehen Sie, was passiert.",
+      "30 Sekunden nach dem verpassten Anruf erhält Anna automatisch eine SMS mit einem Buchungslink. In der Übersicht des Inhabers wandert die Anfrage nach “Kontaktiert”. Klicken Sie auf “Weiter”.",
+      "Anna öffnet den Link und bucht morgen um 10:30 Uhr — ohne Anruf, ohne Wartezeit. Klicken Sie auf “Buchung bestätigen” im Telefon oder auf “Weiter”.",
+      "Fertig! Die Buchung landet bei “Gebucht”, und der Inhaber erhält sofort eine Benachrichtigung. Aus einem verpassten Anruf wurde eine Buchung — ganz ohne Zutun des Inhabers."
+    ],
+    "clinic": "Zahnklinik Lächeln",
+    "custName": "Anna K.",
+    "custPhone": "+49 170 555 0147",
+    "callCalling": "Wird angerufen…",
+    "callMissed": "Keine Antwort",
+    "callEnded": "Anruf beendet · 19:42",
+    "phoneSms": "Nachrichten",
+    "smsText": "Hallo! Entschuldigung, dass wir Ihren Anruf verpasst haben. Buchen Sie hier — wählen Sie eine passende Zeit:",
+    "smsLink": "Online buchen →",
+    "smsTime": "19:43",
+    "bookHead": "Online buchen",
+    "leadNew": "Verpasster Anruf · 19:42",
+    "leadContacted": "SMS gesendet · Link geöffnet",
+    "leadBooked": "Buchung: morgen 10:30"
+  },
+  "es": {
+    "stepCount": "Paso %d de 4",
+    "next": "Siguiente",
+    "guide": [
+      "Es de noche, 19:42. La clínica ya está cerrada, pero Anna llama — le duele un diente. <b>Nadie contesta.</b> Sin un sistema, llamaría enseguida a la siguiente clínica. Pulse “Siguiente” y vea qué ocurre.",
+      "30 segundos después de la llamada perdida, Anna recibe automáticamente un SMS con un enlace de reserva. En el tablero del dueño, la consulta pasa a “Contactado”. Pulse “Siguiente”.",
+      "Anna abre el enlace y reserva mañana a las 10:30 — sin llamada y sin espera. Pulse “Confirmar reserva” en el teléfono o “Siguiente”.",
+      "¡Listo! La reserva llega a “Reservado” y el dueño recibe un aviso al instante. Una llamada perdida se convirtió en una reserva — sin que el dueño hiciera nada."
+    ],
+    "clinic": "Clínica Dental Sonrisa",
+    "custName": "Anna K.",
+    "custPhone": "+34 655 501 428",
+    "callCalling": "Llamando…",
+    "callMissed": "Sin respuesta",
+    "callEnded": "Llamada finalizada · 19:42",
+    "phoneSms": "Mensajes",
+    "smsText": "¡Hola! Sentimos no haber contestado su llamada. Reserve aquí — elija la hora que le convenga:",
+    "smsLink": "Reservar en línea →",
+    "smsTime": "19:43",
+    "bookHead": "Reservar en línea",
+    "leadNew": "Llamada perdida · 19:42",
+    "leadContacted": "SMS enviado · enlace abierto",
+    "leadBooked": "Reserva: mañana 10:30"
+  },
+  "fr": {
+    "stepCount": "Étape %d sur 4",
+    "next": "Suivant",
+    "guide": [
+      "C'est le soir, 19 h 42. La clinique est déjà fermée, mais Anna appelle — elle a mal aux dents. <b>Personne ne répond.</b> Sans système, elle appellerait aussitôt la clinique suivante. Cliquez sur “Suivant” et regardez ce qui se passe.",
+      "30 secondes après l'appel manqué, Anna reçoit automatiquement un SMS avec un lien de réservation. Sur le tableau du propriétaire, la demande passe à “Contacté”. Cliquez sur “Suivant”.",
+      "Anna ouvre le lien et réserve demain à 10 h 30 — sans appel, sans attente. Cliquez sur “Confirmer la réservation” sur le téléphone ou sur “Suivant”.",
+      "Terminé ! La réservation arrive dans “Réservé” et le propriétaire reçoit aussitôt une alerte. Un appel manqué est devenu une réservation — sans aucun effort du propriétaire."
+    ],
+    "clinic": "Clinique Dentaire Sourire",
+    "custName": "Anna K.",
+    "custPhone": "+33 6 55 50 14 28",
+    "callCalling": "Appel en cours…",
+    "callMissed": "Sans réponse",
+    "callEnded": "Appel terminé · 19:42",
+    "phoneSms": "Messages",
+    "smsText": "Bonjour ! Désolés d'avoir manqué votre appel. Réservez ici — choisissez l'horaire qui vous convient :",
+    "smsLink": "Réserver en ligne →",
+    "smsTime": "19:43",
+    "bookHead": "Réserver en ligne",
+    "leadNew": "Appel manqué · 19:42",
+    "leadContacted": "SMS envoyé · lien ouvert",
+    "leadBooked": "Réservation : demain 10:30"
+  },
+  "pl": {
+    "stepCount": "Krok %d z 4",
+    "next": "Dalej",
+    "guide": [
+      "Jest wieczór, 19:42. Klinika jest już zamknięta, ale Anna dzwoni — boli ją ząb. <b>Nikt nie odbiera.</b> Bez systemu od razu zadzwoniłaby do następnej kliniki. Kliknij “Dalej” i zobacz, co się stanie.",
+      "30 sekund po nieodebranym połączeniu Anna automatycznie otrzymuje SMS z linkiem do rezerwacji. Na tablicy właściciela zapytanie przechodzi do “Skontaktowane”. Kliknij “Dalej”.",
+      "Anna otwiera link i rezerwuje jutro na 10:30 — bez telefonu i bez czekania. Kliknij “Potwierdź rezerwację” w telefonie lub “Dalej”.",
+      "Gotowe! Rezerwacja trafia do “Zarezerwowane”, a właściciel od razu otrzymuje powiadomienie. Jedno nieodebrane połączenie zamieniło się w rezerwację — bez żadnego wysiłku właściciela."
+    ],
+    "clinic": "Stomatologia Uśmiech",
+    "custName": "Anna K.",
+    "custPhone": "+48 655 501 428",
+    "callCalling": "Dzwonię…",
+    "callMissed": "Brak odpowiedzi",
+    "callEnded": "Połączenie zakończone · 19:42",
+    "phoneSms": "Wiadomości",
+    "smsText": "Dzień dobry! Przepraszamy, że nie odebraliśmy połączenia. Zarezerwuj wizytę tutaj — wybierz dogodną godzinę:",
+    "smsLink": "Rezerwuj online →",
+    "smsTime": "19:43",
+    "bookHead": "Rezerwacja online",
+    "leadNew": "Nieodebrane połączenie · 19:42",
+    "leadContacted": "SMS wysłany · link otwarty",
+    "leadBooked": "Rezerwacja: jutro 10:30"
+  },
+  "tr": {
+    "stepCount": "Adım %d / 4",
+    "next": "İleri",
+    "guide": [
+      "Akşam, saat 19:42. Klinik çoktan kapandı ama Anna arıyor — dişi ağrıyor. <b>Kimse cevap vermiyor.</b> Sistem olmasa hemen bir sonraki kliniği arardı. “İleri”ye basın ve ne olduğunu izleyin.",
+      "Cevapsız aramadan 30 saniye sonra Anna, rezervasyon bağlantısı içeren bir SMS'i otomatik olarak alır. İşletme sahibinin panosunda talep “İletişim kuruldu” bölümüne taşınır. “İleri”ye basın.",
+      "Anna bağlantıyı açar ve yarın 10:30'a rezervasyon yapar — arama yok, bekleme yok. Telefondaki “Rezervasyonu onayla”ya veya “İleri”ye basın.",
+      "Tamamdır! Rezervasyon “Rezervasyon yapıldı” bölümüne düşer ve işletme sahibi anında bildirim alır. Bir cevapsız arama, sahibin hiç çaba harcamadan rezervasyona dönüştü."
+    ],
+    "clinic": "Gülümse Diş Kliniği",
+    "custName": "Anna K.",
+    "custPhone": "+90 555 014 22 87",
+    "callCalling": "Aranıyor…",
+    "callMissed": "Cevap yok",
+    "callEnded": "Arama bitti · 19:42",
+    "phoneSms": "Mesajlar",
+    "smsText": "Merhaba! Aramanızı kaçırdığımız için üzgünüz. Buradan rezervasyon yapabilirsiniz — size uygun saati seçin:",
+    "smsLink": "Online rezervasyon →",
+    "smsTime": "19:43",
+    "bookHead": "Online rezervasyon",
+    "leadNew": "Cevapsız arama · 19:42",
+    "leadContacted": "SMS gönderildi · bağlantı açıldı",
+    "leadBooked": "Rezervasyon: yarın 10:30"
+  },
+  "et": {
+    "stepCount": "Samm %d / 4",
+    "next": "Edasi",
+    "guide": [
+      "On õhtu, kell 19:42. Kliinik on juba suletud, aga Anna helistab — tal valutab hammas. <b>Keegi ei vasta.</b> Ilma süsteemita helistaks ta kohe järgmisesse kliinikusse. Vajutage “Edasi” ja vaadake, mis juhtub.",
+      "30 sekundit pärast vastamata kõnet saab Anna automaatselt SMS-i broneerimislingiga. Omaniku tahvlil liigub päring jaotisse “Kontakteeritud”. Vajutage “Edasi”.",
+      "Anna avab lingi ja broneerib homseks kell 10:30 — ilma kõne ja ootamiseta. Vajutage telefonis “Kinnita broneering” või “Edasi”.",
+      "Valmis! Broneering jõuab jaotisse “Broneeritud” ja omanik saab kohe teavituse. Üks vastamata kõne muutus broneeringuks — omaniku vaevata."
+    ],
+    "clinic": "Naeratuse hambaravi",
+    "custName": "Anna K.",
+    "custPhone": "+372 5550 1428",
+    "callCalling": "Helistab…",
+    "callMissed": "Ei vastanud",
+    "callEnded": "Kõne lõppes · 19:42",
+    "phoneSms": "Sõnumid",
+    "smsText": "Tere! Vabandame, et ei vastanud teie kõnele. Broneerige siin — valige sobiv aeg:",
+    "smsLink": "Broneeri veebis →",
+    "smsTime": "19:43",
+    "bookHead": "Broneeri veebis",
+    "leadNew": "Vastamata kõne · 19:42",
+    "leadContacted": "SMS saadetud · link avatud",
+    "leadBooked": "Broneering: homme 10:30"
+  },
+  "lt": {
+    "stepCount": "Žingsnis %d iš 4",
+    "next": "Toliau",
+    "guide": [
+      "Vakaras, 19:42. Klinika jau uždaryta, bet Anna skambina — jai skauda dantį. <b>Niekas neatsiliepia.</b> Be sistemos ji iškart skambintų į kitą kliniką. Spauskite “Toliau” ir žiūrėkite, kas vyks.",
+      "Po 30 sekundžių nuo praleisto skambučio Anna automatiškai gauna SMS su rezervacijos nuoroda. Savininko lentoje užklausa pereina į “Susisiekta”. Spauskite “Toliau”.",
+      "Anna atidaro nuorodą ir užsisako rytojui, 10:30 — be skambučio ir be laukimo. Spauskite telefone “Patvirtinti rezervaciją” arba “Toliau”.",
+      "Atlikta! Rezervacija patenka į “Užsakyta”, o savininkas iškart gauna pranešimą. Vienas praleistas skambutis virto rezervacija — savininkui nieko nedarant."
+    ],
+    "clinic": "Šypsenos odontologija",
+    "custName": "Anna K.",
+    "custPhone": "+370 655 50142",
+    "callCalling": "Skambina…",
+    "callMissed": "Neatsiliepė",
+    "callEnded": "Skambutis baigtas · 19:42",
+    "phoneSms": "Žinutės",
+    "smsText": "Sveiki! Atsiprašome, kad neatsiliepėme į jūsų skambutį. Užsiregistruokite čia — pasirinkite patogų laiką:",
+    "smsLink": "Registruotis internetu →",
+    "smsTime": "19:43",
+    "bookHead": "Registracija internetu",
+    "leadNew": "Praleistas skambutis · 19:42",
+    "leadContacted": "SMS išsiųstas · nuoroda atidaryta",
+    "leadBooked": "Rezervacija: rytoj 10:30"
+  },
+  "zh": {
+    "stepCount": "第 %d 步,共 4 步",
+    "next": "下一步",
+    "guide": [
+      "晚上 7:42。诊所已经关门,但安娜打来电话——她牙疼。<b>没有人接听。</b>如果没有这套系统,她会立刻打给下一家诊所。点击“下一步”,看看会发生什么。",
+      "未接来电 30 秒后,安娜会自动收到一条带预订链接的短信。在店主看板上,该咨询会移动到“已联系”。点击“下一步”。",
+      "安娜打开链接,预订了明天上午 10:30——无需打电话,无需等待。点击手机上的“确认预订”或“下一步”。",
+      "完成!预订进入“已预订”,店主立即收到提醒。一个未接来电变成了一次预订——店主什么都不用做。"
+    ],
+    "clinic": "微笑牙科诊所",
+    "custName": "安娜 K.",
+    "custPhone": "+1 (555) 014-2287",
+    "callCalling": "正在呼叫…",
+    "callMissed": "无人接听",
+    "callEnded": "通话结束 · 19:42",
+    "phoneSms": "短信",
+    "smsText": "您好!很抱歉没接到您的电话。您可以在这里预订——选择方便的时间:",
+    "smsLink": "在线预订 →",
+    "smsTime": "19:43",
+    "bookHead": "在线预订",
+    "leadNew": "未接来电 · 19:42",
+    "leadContacted": "短信已发送 · 链接已打开",
+    "leadBooked": "预订:明天 10:30"
+  },
+  "hi": {
+    "stepCount": "चरण %d / 4",
+    "next": "आगे",
+    "guide": [
+      "शाम के 7:42 बजे हैं। क्लिनिक बंद हो चुका है, लेकिन अन्ना कॉल करती है — उसके दाँत में दर्द है। <b>कोई जवाब नहीं देता।</b> सिस्टम न हो, तो वह तुरंत अगले क्लिनिक को कॉल कर देती। “आगे” दबाइए और देखिए क्या होता है।",
+      "छूटी कॉल के 30 सेकंड बाद अन्ना को बुकिंग लिंक वाला SMS अपने-आप मिल जाता है। मालिक के बोर्ड पर पूछताछ “संपर्क किया” में चली जाती है। “आगे” दबाइए।",
+      "अन्ना लिंक खोलती है और कल 10:30 की बुकिंग कर लेती है — न कॉल, न इंतज़ार। फ़ोन पर “बुकिंग की पुष्टि करें” या “आगे” दबाइए।",
+      "हो गया! बुकिंग “बुक किया” में आ जाती है और मालिक को तुरंत अलर्ट मिलता है। एक छूटी कॉल बुकिंग में बदल गई — मालिक को कुछ किए बिना।"
+    ],
+    "clinic": "स्माइल डेंटल क्लिनिक",
+    "custName": "अन्ना K.",
+    "custPhone": "+91 95550 14287",
+    "callCalling": "कॉल हो रही है…",
+    "callMissed": "कोई जवाब नहीं",
+    "callEnded": "कॉल समाप्त · 19:42",
+    "phoneSms": "संदेश",
+    "smsText": "नमस्ते! आपकी कॉल न उठा पाने के लिए खेद है। यहाँ बुक करें — अपनी सुविधा का समय चुनें:",
+    "smsLink": "ऑनलाइन बुक करें →",
+    "smsTime": "19:43",
+    "bookHead": "ऑनलाइन बुक करें",
+    "leadNew": "छूटी कॉल · 19:42",
+    "leadContacted": "SMS भेजा · लिंक खोला",
+    "leadBooked": "बुकिंग: कल 10:30"
+  }
+};
+  var STEP_COUNT = 4;
+
+  function initDemo(lang) {
+    var root = document.getElementById("lang-" + lang);
+    if (!root) return;
+    var L = I18N[lang];
+    function q(sel) { return root.querySelector(sel); }
+    function qa(sel) { return root.querySelectorAll(sel); }
+
+    var step = 0; // 0 = intro (step 1 in progress), then 1..4 completed stages
+    var leadCard = null;
+
+    var gCount = q(".js-g-count"), gText = q(".js-g-text"),
+        nextBtn = q(".js-next-btn"), progress = qa(".js-g-progress i"),
+        stepPills = qa(".js-steps .step"),
+        phoneTitle = q(".js-phone-title"), phoneSub = q(".js-phone-sub"),
+        callView = q(".js-callview"), callStatus = q(".js-call-status"),
+        thread = q(".js-thread"), bookView = q(".js-bookview"),
+        doneView = q(".js-doneview"), confirmBtn = q(".js-confirm-btn"),
+        alertBox = q(".js-alert"), result = q(".js-result"),
+        resetBtn = q(".js-reset-btn");
+
+    function setGuide() {
+      var idx = Math.min(step, STEP_COUNT - 1);
+      gCount.textContent = L.stepCount.replace("%d", String(idx + 1));
+      gText.innerHTML = L.guide[idx];
+      progress.forEach(function (bar, i) { bar.classList.toggle("on", i <= step); });
+      stepPills.forEach(function (pill, i) {
+        pill.classList.toggle("done", i < step);
+        pill.classList.toggle("active", i === step);
+      });
+      nextBtn.textContent = L.next + " →";
+    }
+
+    function showPhone(view) {
+      [callView, thread, bookView, doneView].forEach(function (v) { v.classList.add("hidden"); });
+      view.classList.remove("hidden");
+      if (view === callView) { phoneTitle.textContent = L.custName; phoneSub.textContent = L.custPhone; }
+      if (view === thread) { phoneTitle.textContent = L.clinic; phoneSub.textContent = L.phoneSms; }
+      if (view === bookView || view === doneView) { phoneTitle.textContent = L.clinic; phoneSub.textContent = L.bookHead; }
+    }
+
+    function makeLead(detail) {
+      var card = document.createElement("div");
+      card.className = "lead-card";
+      var b = document.createElement("b"); b.textContent = L.custName;
+      var s = document.createElement("span"); s.className = "js-lead-detail"; s.textContent = detail;
+      card.appendChild(b); card.appendChild(s);
+      return card;
+    }
+    function moveLead(colSel, detail) {
+      var col = q(colSel);
+      if (!leadCard) { leadCard = makeLead(detail); }
+      leadCard.querySelector(".js-lead-detail").textContent = detail;
+      col.appendChild(leadCard);
+    }
+
+    function stage1() { // missed call registered
+      callStatus.textContent = L.callMissed + " · " + L.callEnded;
+      callStatus.classList.add("missed");
+      moveLead(".js-col-new", L.leadNew);
+    }
+    function stage2() { // text-back sent
+      showPhone(thread);
+      thread.innerHTML = "";
+      var typing = document.createElement("div");
+      typing.className = "typing"; typing.innerHTML = "<i></i><i></i><i></i>";
+      thread.appendChild(typing);
+      setTimeout(function () {
+        typing.remove();
+        var msg = document.createElement("div");
+        msg.className = "msg in"; msg.textContent = L.smsText;
+        var link = document.createElement("span");
+        link.className = "sms-link"; link.textContent = L.smsLink;
+        msg.appendChild(document.createElement("br")); msg.appendChild(link);
+        thread.appendChild(msg);
+        var t = document.createElement("div");
+        t.className = "msg-time"; t.textContent = L.smsTime;
+        thread.appendChild(t);
+        thread.scrollTop = thread.scrollHeight;
+      }, 750);
+      moveLead(".js-col-contacted", L.leadContacted);
+    }
+    function stage3() { // booking page
+      showPhone(bookView);
+    }
+    function stage4() { // booked + owner alert
+      showPhone(doneView);
+      moveLead(".js-col-booked", L.leadBooked);
+      alertBox.classList.remove("hidden");
+      result.classList.remove("hidden");
+      resetBtn.classList.remove("hidden");
+      nextBtn.classList.add("hidden");
+    }
+
+    function advance() {
+      if (step >= STEP_COUNT) return;
+      step += 1;
+      if (step === 1) stage1();
+      else if (step === 2) stage2();
+      else if (step === 3) stage3();
+      else if (step === 4) stage4();
+      setGuide();
+      if (step < STEP_COUNT) { nextBtn.classList.add("pulse"); }
+    }
+
+    function reset() {
+      step = 0;
+      leadCard = null;
+      qa(".bcol-body").forEach(function (c) { c.innerHTML = ""; });
+      thread.innerHTML = "";
+      callStatus.textContent = L.callCalling;
+      callStatus.classList.remove("missed");
+      alertBox.classList.add("hidden");
+      result.classList.add("hidden");
+      resetBtn.classList.add("hidden");
+      nextBtn.classList.remove("hidden");
+      showPhone(callView);
+      setGuide();
+    }
+
+    qa(".js-time-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        qa(".js-time-chip").forEach(function (c) { c.classList.remove("sel"); });
+        chip.classList.add("sel");
+      });
+    });
+    nextBtn.addEventListener("click", function () { nextBtn.classList.remove("pulse"); advance(); });
+    confirmBtn.addEventListener("click", function () { if (step === 3) advance(); });
+    resetBtn.addEventListener("click", reset);
+
+    callStatus.textContent = L.callCalling;
+    showPhone(callView);
+    setGuide();
+  }
+
+  Object.keys(I18N).forEach(initDemo);
+})();
+</script>
+
+
+<script>
+(function () {
+  var titles = {
+  "lv": "TRILLIAN — Demonstrācija: Neviens klients nepazūd",
+  "en": "TRILLIAN — Never Miss a Lead demo",
+  "de": "TRILLIAN — Demo: Kein Kunde geht verloren",
+  "es": "TRILLIAN — Demo: Ningún cliente se pierde",
+  "fr": "TRILLIAN — Démo : Aucun client perdu",
+  "pl": "TRILLIAN — Demo: Żaden klient nie przepada",
+  "tr": "TRILLIAN — Demo: Hiçbir müşteri kaybolmaz",
+  "et": "TRILLIAN — Demo: Ükski klient ei kao",
+  "lt": "TRILLIAN — Demonstracija: Nė vienas klientas nedingsta",
+  "zh": "TRILLIAN — 演示:不漏掉任何客户",
+  "hi": "TRILLIAN — डेमो: कोई ग्राहक न छूटे"
+};
+  var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
+  var prefix = nav.split('-')[0];
+  var lang = Object.prototype.hasOwnProperty.call(titles, prefix) ? prefix : 'en';
+  Object.keys(titles).forEach(function (code) {
+    var el = document.getElementById('lang-' + code);
+    if (el) el.hidden = code !== lang;
+  });
+  document.documentElement.lang = lang;
+  document.title = titles[lang];
+})();
+</script>
+
+
+</body>
+</html>
