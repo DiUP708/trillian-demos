@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRILLIAN — Mājaslapas un automatizācija maziem uzņēmumiem</title>
+<meta name="description" content="Mājaslapas, čatboti, pierakstu atgādinājumi un atsauksmju pārvaldība maziem uzņēmumiem. Dzīvi demo, fiksētas cenas, bezmaksas skice pirms maksājat.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TRILLIAN">
+<meta property="og:title" content="TRILLIAN — Mājaslapas un automatizācija maziem uzņēmumiem">
+<meta property="og:description" content="Bezmaksas skice: redzi sava uzņēmuma jauno lapu, pirms maksā kaut centu. Dzīvi demo un fiksētas cenas.">
+<meta property="og:url" content="https://diup708.github.io/trillian-demos/demos/index.html">
+<meta property="og:image" content="https://diup708.github.io/trillian-demos/demos/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --gold:#e3ac45;
+    --gold-bright:#f0c35e;
+    --gold-deep:#c98f2b;
+    --ink:#f4efe6;
+    --muted:#c2bba9;
+    --bg:#0a0a0c;
+    --bg-band:#101013;
+    --card:rgba(255,255,255,.045);
+    --card-border:rgba(227,172,69,.22);
+    --line:rgba(255,255,255,.09);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(1100px 520px at 50% -160px, rgba(227,172,69,.14), rgba(227,172,69,0) 62%),
+      var(--bg);
+    color:var(--ink);line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap}
+  .logo{font-size:1.5rem;font-weight:800;letter-spacing:.06em;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--gold)}
+  .header-tag{color:var(--muted);font-size:.98rem;max-width:520px}
+  .header-cta{white-space:nowrap}
+
+  /* Buttons */
+  .btn{display:inline-block;padding:13px 24px;border-radius:8px;font-weight:700;font-size:1rem;text-decoration:none;transition:box-shadow .18s ease,transform .18s ease,background .18s ease}
+  .btn-primary{background:linear-gradient(160deg,var(--gold-bright),var(--gold-deep));color:#211806;box-shadow:0 4px 18px rgba(227,172,69,.22)}
+  .btn-primary:hover{box-shadow:0 6px 26px rgba(227,172,69,.42);transform:translateY(-1px)}
+  .btn-outline{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+  .btn-outline:hover{background:rgba(227,172,69,.1)}
+
+  /* Hero */
+  .hero{padding:72px 0 52px;text-align:left;animation:rise .7s ease both}
+  .hero-rule{width:72px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--gold-bright),var(--gold-deep));margin-bottom:26px;box-shadow:0 0 18px rgba(227,172,69,.5)}
+  .hero h1{font-size:clamp(2.1rem,5.4vw,3.3rem);line-height:1.12;font-weight:800;letter-spacing:-.01em;max-width:800px}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{margin-top:20px;font-size:1.15rem;color:var(--muted);max-width:680px}
+  .hero-cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+  .hero-note{margin-top:18px;font-size:.95rem;color:var(--muted)}
+  .hero-visual{margin-top:42px;border:1px solid var(--card-border);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4),0 0 44px rgba(227,172,69,.12)}
+  .hero-visual img{display:block;width:100%;height:auto}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* Sections */
+  section{padding:40px 0}
+  .section-title{font-size:1.8rem;font-weight:800;margin-bottom:8px}
+  .section-sub{color:var(--muted);margin-bottom:30px;max-width:680px}
+
+  /* Offer cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .card{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--card-border);border-radius:14px;padding:28px;display:flex;flex-direction:column;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+  .card:hover{border-color:rgba(227,172,69,.55);box-shadow:0 14px 38px rgba(0,0,0,.5),0 0 26px rgba(227,172,69,.13);transform:translateY(-3px)}
+  .card .problem{font-size:.92rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+  .card h3{font-size:1.3rem;font-weight:800;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:1rem;flex-grow:1}
+  .card .price{margin:20px 0 16px;font-size:1.5rem;font-weight:800;color:var(--gold)}
+  .card .price small{display:block;font-size:.85rem;font-weight:500;color:var(--muted);margin-top:2px}
+  .card .btn{text-align:center}
+  .card .custom{margin-top:16px;font-size:.95rem;color:var(--ink);background:rgba(227,172,69,.09);border:1px solid var(--card-border);border-radius:10px;padding:12px 14px}
+  .card .examples{margin:0 0 16px;padding-top:16px;border-top:1px solid var(--line)}
+  .card .examples .ex-label{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:8px}
+  .card .examples a{display:inline-block;color:var(--gold);font-weight:600;font-size:.95rem;text-decoration:none;margin:0 12px 6px 0}
+  .card .examples a:hover{text-decoration:underline}
+  .hero-custom{margin-top:16px;font-size:1.05rem;color:var(--ink);max-width:680px}
+  .hero-custom strong{color:var(--gold)}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .step{background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:14px;padding:24px 28px}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(160deg,var(--gold-bright),var(--gold-deep));color:#211806;font-weight:800;font-size:1.05rem;margin-bottom:12px;box-shadow:0 3px 12px rgba(227,172,69,.3)}
+  .step h4{font-size:1.1rem;font-weight:700;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:.98rem}
+
+  /* Footer */
+  footer{padding:38px 0 46px;color:var(--muted);font-size:.95rem}
+  .footer-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  footer a{color:var(--gold);text-decoration:none;font-weight:600}
+  footer a:hover{text-decoration:underline}
+  .footer-logo{font-weight:800;letter-spacing:.06em;color:var(--ink)}
+
+  @media (max-width:640px){
+    .hero{padding:48px 0 34px}
+    .header-tag{display:none}
+    .hero-visual{margin-top:32px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== LATVIEŠU VERSIJA ==================== -->
+<div id="lang-lv" lang="lv">
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="./index.html">TRILLIAN<span>.</span></a>
+    <p class="header-tag">Mājaslapas un automatizācija maziem uzņēmumiem — ar dzīviem demo, pirms maksājat.</p>
+    <a class="btn btn-primary header-cta" href="mailto:trillianautomation@gmail.com">Rakstīt mums</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-rule"></div>
+    <h1>Bezmaksas skice: redzi sava uzņēmuma jauno lapu, <em>pirms maksā kaut centu.</em></h1>
+    <p>Mēs uztaisām īsu skici ar jūsu uzņēmuma nosaukumu, bildēm un pakalpojumiem. Ja patīk — būvējam īsto lapu par fiksētu cenu. Ja nepatīk — neko neesat zaudējuši.</p>
+    <p class="hero-custom"><strong>Viss ir pilnībā maināms</strong> — krāsas, bildes, teksti, sadaļas un funkcijas. Tu pasaki, ko gribi, — mēs izdarām tieši tā, kā tev vajag. Un arī tavā valodā: ja tavi klienti runā vāciski, angliski vai jebkurā citā valodā — lapu uztaisīsim tieši tajā valodā.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Rakstīt Facebook</a>
+      <a class="btn btn-outline" href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a>
+    </div>
+    <p class="hero-note">Zemāk — četri pakalpojumi, kurus reāli pārdodam. Katram ir dzīvs demo: atveriet un izmēģiniet paši.</p>
+    <figure class="hero-visual">
+      <img src="./og-cover.png" alt="TRILLIAN — mājaslapas un automatizācija maziem uzņēmumiem" width="1200" height="630">
+    </figure>
+  </div>
+
+  <!-- Offers -->
+  <section>
+    <h2 class="section-title">Ko mēs taisām</h2>
+    <p class="section-sub">Problēma → risinājums → cena → dzīvs demo. Bez slēptām izmaksām un bez garām sarunām.</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="problem">Problēma: veca lapa, kurā neko nevar atrast</div>
+        <h3>Mājaslapas pārbūve</h3>
+        <p>Jauna, ātra un skaidra lapa ar jūsu pakalpojumiem, cenām un kontaktiem — tāda, kurā klients uzreiz saprot, ko piedāvājat un kā ar jums sazināties. Strādā arī telefonā.</p>
+        <div class="custom">Viss ir pilnībā maināms — krāsas, bildes, teksti, sadaļas un funkcijas. Tu pasaki, ko gribi, — mēs izdarām tieši tā, kā tev vajag.</div>
+        <div class="price">no €590<small>pilna versija — €990</small></div>
+        <div class="examples">
+          <div class="ex-label">Mūsu piemēri:</div>
+          <a href="./clinic-site-demo.html">Zobārstniecība</a>
+          <a href="./example-restaurant.html">Restorāns</a>
+          <a href="./example-salon.html">Skaistumkopšanas salons</a>
+          <a href="./example-builder.html">Būvniecība un remonts</a>
+        </div>
+        <a class="btn btn-primary" href="./clinic-site-demo.html">Skatīt dzīvo demo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problēma: klienti pierakstās un neatnāk</div>
+        <h3>Pierakstu atgādinājumi</h3>
+        <p>Dienu pirms vizītes klients saņem īsu SMS un atbild JĀ vai NĒ. Ja atbild NĒ — vieta laikus atbrīvojas nākamajam klientam. Mazāk tukšu laiku, mazāk zaudētas naudas.</p>
+        <div class="price">€149 / mēn<small>+ €250 uzstādīšana</small></div>
+        <a class="btn btn-primary" href="./noshow-demo.html">Skatīt dzīvo demo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problēma: lapas apmeklētāji pazūd bez pēdām</div>
+        <h3>Mājaslapas čatbots</h3>
+        <p>Čatbots jūsu lapā atbild uz klientu jautājumiem un savāc viņu kontaktus — vārds, tālrunis, vajadzība. Pieprasījumi nonāk jūsu e-pastā, arī ārpus darba laika.</p>
+        <div class="price">€250–450<small>vienreizēja uzstādīšana</small></div>
+        <a class="btn btn-primary" href="./chatbot-demo.html">Skatīt dzīvo demo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problēma: apmierināti klienti klusē, sliktās atsauksmes redz visi</div>
+        <h3>Google atsauksmju pārvaldība</h3>
+        <p>Pēc vizītes klients saņem SMS ar lūgumu atstāt atsauksmi. Uz katru atsauksmi sagatavojam atbildes melnrakstu — jūs tikai apstiprināt. Vairāk labu atsauksmju, vairāk jaunu klientu.</p>
+        <div class="price">€79 / mēn<small>bez uzstādīšanas maksas</small></div>
+        <a class="btn btn-primary" href="./review-demo.html">Skatīt dzīvo demo</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <h2 class="section-title">Kā tas strādā</h2>
+    <p class="section-sub">Trīs soļi — un pirmajā jūs vēl neko nemaksājat.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Skice bez maksas</h4>
+        <p>Uzrakstiet mums Facebook vai e-pastā. Mēs uztaisām jūsu uzņēmuma jaunās lapas skici — ar jūsu nosaukumu, bildēm un pakalpojumiem.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>Apstiprināt</h4>
+        <p>Apskatāt skici un demo. Ja virziens patīk, vienojamies par fiksētu cenu un termiņu. Ja nepatīk — nekādu saistību.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>Uztaisām</h4>
+        <p>Lapu palaižam aptuveni 2 nedēļās. Maksājat pēc vienošanās, ar rēķinu.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span class="footer-logo">TRILLIAN</span>
+    <span><a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></span>
+    <span><a href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Facebook</a></span>
+  </div>
+</footer>
+
+</div><!-- /lang-lv -->
+
+<!-- ==================== ENGLISH VERSION ==================== -->
+<div id="lang-en" lang="en" hidden>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="./index.html">TRILLIAN<span>.</span></a>
+    <p class="header-tag">Websites and automation for small businesses — with live demos, before you pay.</p>
+    <a class="btn btn-primary header-cta" href="mailto:trillianautomation@gmail.com">Contact us</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-rule"></div>
+    <h1>Free sketch: see your business's new website, <em>before you pay a cent.</em></h1>
+    <p>We make a short sketch with your business name, photos and services. If you like it — we build the real website for a fixed price. If you don't — you've lost nothing.</p>
+    <p class="hero-custom"><strong>Everything is fully customizable</strong> — colors, images, texts, sections and features. You say what you want — we build exactly that. And in your language too: if your customers speak German, English or any other language — we build the site in exactly that language.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Message us on Facebook</a>
+      <a class="btn btn-outline" href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a>
+    </div>
+    <p class="hero-note">Below are the four services we actually sell. Each one has a live demo: open it and try it yourself.</p>
+    <figure class="hero-visual">
+      <img src="./og-cover.png" alt="TRILLIAN — websites and automation for small businesses" width="1200" height="630">
+    </figure>
+  </div>
+
+  <!-- Offers -->
+  <section>
+    <h2 class="section-title">What we build</h2>
+    <p class="section-sub">Problem → solution → price → live demo. No hidden costs and no long sales calls.</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="problem">Problem: an old website where nothing can be found</div>
+        <h3>Website rebuild</h3>
+        <p>A new, fast and clear website with your services, prices and contacts — one where a customer immediately understands what you offer and how to reach you. Works on phones too.</p>
+        <div class="custom">Everything is fully customizable — colors, images, texts, sections and features. You say what you want — we build exactly that.</div>
+        <div class="price">from $1,490<small>fixed price — agreed before we start</small></div>
+        <div class="examples">
+          <div class="ex-label">Our examples:</div>
+          <a href="./clinic-site-demo.html">Dentistry</a>
+          <a href="./example-restaurant.html">Restaurant</a>
+          <a href="./example-salon.html">Beauty salon</a>
+          <a href="./example-builder.html">Construction &amp; renovations</a>
+        </div>
+        <a class="btn btn-primary" href="./clinic-site-demo.html">View live demo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problem: clients book and don't show up</div>
+        <h3>Appointment reminders</h3>
+        <p>The day before the visit, your client gets a short SMS and replies YES or NO. If they reply NO — the slot frees up in time for the next client. Fewer empty slots, less lost money.</p>
+        <div class="price">$597 / mo<small>+ $997 setup</small></div>
+        <a class="btn btn-primary" href="./noshow-demo.html">View live demo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problem: website visitors vanish without a trace</div>
+        <h3>Website chatbot</h3>
+        <p>A chatbot on your site answers visitor questions and collects their contacts — name, phone, what they need. Requests land in your email, even outside working hours.</p>
+        <div class="price">$750<small>one-time setup</small></div>
+        <a class="btn btn-primary" href="./chatbot-demo.html">View live demo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problem: happy clients stay silent, bad reviews are seen by everyone</div>
+        <h3>Google review management</h3>
+        <p>After the visit, the client gets an SMS asking for a review. We draft a reply to every review — you just approve it. More good reviews, more new clients.</p>
+        <div class="price">$149 / mo<small>no setup fee</small></div>
+        <a class="btn btn-primary" href="./review-demo.html">View live demo</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <h2 class="section-title">How it works</h2>
+    <p class="section-sub">Three steps — and at the first one you don't pay anything yet.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Free sketch</h4>
+        <p>Message us on Facebook or by email. We make a sketch of your business's new website — with your name, photos and services.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>You approve</h4>
+        <p>You look at the sketch and the demo. If you like the direction, we agree on a fixed price and a timeline. If not — no obligations.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>We build it</h4>
+        <p>We launch the site in about 2 weeks. You pay as agreed, with an invoice.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span class="footer-logo">TRILLIAN</span>
+    <span><a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></span>
+    <span><a href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Facebook</a></span>
+  </div>
+</footer>
+
+</div><!-- /lang-en -->
+
+<!-- ==================== DEUTSCHE VERSION ==================== -->
+<div id="lang-de" lang="de" hidden>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="./index.html">TRILLIAN<span>.</span></a>
+    <p class="header-tag">Websites und Automatisierung für kleine Unternehmen — mit Live-Demos, bevor Sie zahlen.</p>
+    <a class="btn btn-primary header-cta" href="mailto:trillianautomation@gmail.com">Kontakt aufnehmen</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-rule"></div>
+    <h1>Kostenlose Skizze: Sehen Sie die neue Website Ihres Unternehmens, <em>bevor Sie einen Cent zahlen.</em></h1>
+    <p>Wir erstellen eine kurze Skizze mit Ihrem Firmennamen, Ihren Fotos und Ihren Leistungen. Wenn sie Ihnen gefällt — bauen wir die echte Website zum Festpreis. Wenn nicht — haben Sie nichts verloren.</p>
+    <p class="hero-custom"><strong>Alles ist vollständig anpassbar</strong> — Farben, Bilder, Texte, Bereiche und Funktionen. Sie sagen, was Sie wollen — wir bauen genau das. Und auch in Ihrer Sprache: Wenn Ihre Kunden Deutsch, Englisch oder eine andere Sprache sprechen — wir bauen die Website genau in dieser Sprache.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Nachricht auf Facebook</a>
+      <a class="btn btn-outline" href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a>
+    </div>
+    <p class="hero-note">Unten sehen Sie die vier Leistungen, die wir tatsächlich verkaufen. Jede hat eine Live-Demo: Öffnen Sie sie und probieren Sie sie selbst aus.</p>
+    <figure class="hero-visual">
+      <img src="./og-cover.png" alt="TRILLIAN — Websites und Automatisierung für kleine Unternehmen" width="1200" height="630">
+    </figure>
+  </div>
+
+  <!-- Offers -->
+  <section>
+    <h2 class="section-title">Was wir bauen</h2>
+    <p class="section-sub">Problem → Lösung → Preis → Live-Demo. Keine versteckten Kosten und keine langen Verkaufsgespräche.</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="problem">Problem: eine alte Website, auf der man nichts findet</div>
+        <h3>Website-Neugestaltung</h3>
+        <p>Eine neue, schnelle und übersichtliche Website mit Ihren Leistungen, Preisen und Kontaktdaten — auf der ein Kunde sofort versteht, was Sie anbieten und wie er Sie erreicht. Funktioniert auch auf dem Handy.</p>
+        <div class="custom">Alles ist vollständig anpassbar — Farben, Bilder, Texte, Bereiche und Funktionen. Sie sagen, was Sie wollen — wir bauen genau das.</div>
+        <div class="price">ab 1.490 $<small>Festpreis — vor Beginn vereinbart</small></div>
+        <div class="examples">
+          <div class="ex-label">Unsere Beispiele:</div>
+          <a href="./clinic-site-demo.html">Zahnarztpraxis</a>
+          <a href="./example-restaurant.html">Restaurant</a>
+          <a href="./example-salon.html">Schönheitssalon</a>
+          <a href="./example-builder.html">Bau &amp; Renovierung</a>
+        </div>
+        <a class="btn btn-primary" href="./clinic-site-demo.html">Live-Demo ansehen</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problem: Kunden buchen und erscheinen nicht</div>
+        <h3>Terminerinnerungen</h3>
+        <p>Am Tag vor dem Termin erhält Ihr Kunde eine kurze SMS und antwortet mit JA oder NEIN. Antwortet er mit NEIN — wird der Termin rechtzeitig für den nächsten Kunden frei. Weniger Leerlauf, weniger verlorenes Geld.</p>
+        <div class="price">597 $ / Monat<small>+ 997 $ Einrichtung</small></div>
+        <a class="btn btn-primary" href="./noshow-demo.html">Live-Demo ansehen</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problem: Website-Besucher verschwinden spurlos</div>
+        <h3>Website-Chatbot</h3>
+        <p>Ein Chatbot auf Ihrer Website beantwortet Besucherfragen und sammelt ihre Kontaktdaten — Name, Telefon, Anliegen. Die Anfragen landen in Ihrem E-Mail-Postfach, auch außerhalb der Arbeitszeiten.</p>
+        <div class="price">750 $<small>einmalige Einrichtung</small></div>
+        <a class="btn btn-primary" href="./chatbot-demo.html">Live-Demo ansehen</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problem: Zufriedene Kunden schweigen, schlechte Bewertungen sehen alle</div>
+        <h3>Verwaltung Ihrer Google-Bewertungen</h3>
+        <p>Nach dem Termin erhält der Kunde eine SMS mit der Bitte um eine Bewertung. Wir entwerfen eine Antwort auf jede Bewertung — Sie geben sie nur noch frei. Mehr gute Bewertungen, mehr neue Kunden.</p>
+        <div class="price">149 $ / Monat<small>keine Einrichtungsgebühr</small></div>
+        <a class="btn btn-primary" href="./review-demo.html">Live-Demo ansehen</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <h2 class="section-title">So funktioniert es</h2>
+    <p class="section-sub">Drei Schritte — und beim ersten zahlen Sie noch nichts.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Kostenlose Skizze</h4>
+        <p>Schreiben Sie uns auf Facebook oder per E-Mail. Wir erstellen eine Skizze der neuen Website Ihres Unternehmens — mit Ihrem Namen, Ihren Fotos und Ihren Leistungen.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>Sie geben frei</h4>
+        <p>Sie sehen sich die Skizze und die Demo an. Wenn Ihnen die Richtung gefällt, vereinbaren wir einen Festpreis und einen Zeitplan. Wenn nicht — keine Verpflichtungen.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>Wir bauen sie</h4>
+        <p>Wir bringen die Website in etwa 2 Wochen online. Sie zahlen wie vereinbart, mit Rechnung.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span class="footer-logo">TRILLIAN</span>
+    <span><a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></span>
+    <span><a href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Facebook</a></span>
+  </div>
+</footer>
+
+</div><!-- /lang-de -->
+
+<!-- ==================== VERSIÓN EN ESPAÑOL ==================== -->
+<div id="lang-es" lang="es" hidden>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="./index.html">TRILLIAN<span>.</span></a>
+    <p class="header-tag">Sitios web y automatización para pequeñas empresas — con demos en vivo, antes de pagar.</p>
+    <a class="btn btn-primary header-cta" href="mailto:trillianautomation@gmail.com">Contáctanos</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-rule"></div>
+    <h1>Boceto gratuito: vea el nuevo sitio web de su empresa, <em>antes de pagar un solo centavo.</em></h1>
+    <p>Creamos un boceto breve con el nombre de su empresa, sus fotos y sus servicios. Si le gusta — construimos el sitio web real por un precio fijo. Si no le gusta — no ha perdido nada.</p>
+    <p class="hero-custom"><strong>Todo es totalmente personalizable</strong> — colores, imágenes, textos, secciones y funciones. Usted dice lo que quiere — nosotros construimos exactamente eso. Y también en su idioma: si sus clientes hablan español, inglés o cualquier otro idioma — construimos el sitio exactamente en ese idioma.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Escríbanos por Facebook</a>
+      <a class="btn btn-outline" href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a>
+    </div>
+    <p class="hero-note">Abajo están los cuatro servicios que realmente vendemos. Cada uno tiene una demo en vivo: ábrala y pruébela usted mismo.</p>
+    <figure class="hero-visual">
+      <img src="./og-cover.png" alt="TRILLIAN — sitios web y automatización para pequeñas empresas" width="1200" height="630">
+    </figure>
+  </div>
+
+  <!-- Offers -->
+  <section>
+    <h2 class="section-title">Lo que construimos</h2>
+    <p class="section-sub">Problema → solución → precio → demo en vivo. Sin costos ocultos ni largas llamadas de ventas.</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="problem">Problema: un sitio viejo donde no se encuentra nada</div>
+        <h3>Renovación de sitios web</h3>
+        <p>Un sitio web nuevo, rápido y claro con sus servicios, precios y contactos — uno donde el cliente entiende al instante qué ofrece usted y cómo contactarlo. Funciona también en el teléfono.</p>
+        <div class="custom">Todo es totalmente personalizable — colores, imágenes, textos, secciones y funciones. Usted dice lo que quiere — nosotros construimos exactamente eso.</div>
+        <div class="price">desde 1.490 $<small>precio fijo — acordado antes de empezar</small></div>
+        <div class="examples">
+          <div class="ex-label">Nuestros ejemplos:</div>
+          <a href="./clinic-site-demo.html">Odontología</a>
+          <a href="./example-restaurant.html">Restaurante</a>
+          <a href="./example-salon.html">Salón de belleza</a>
+          <a href="./example-builder.html">Construcción y reformas</a>
+        </div>
+        <a class="btn btn-primary" href="./clinic-site-demo.html">Ver demo en vivo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problema: los clientes reservan y no aparecen</div>
+        <h3>Recordatorios de citas</h3>
+        <p>El día antes de la visita, su cliente recibe un SMS breve y responde SÍ o NO. Si responde NO — el horario queda libre a tiempo para el siguiente cliente. Menos horarios vacíos, menos dinero perdido.</p>
+        <div class="price">597 $ / mes<small>+ 997 $ de instalación</small></div>
+        <a class="btn btn-primary" href="./noshow-demo.html">Ver demo en vivo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problema: los visitantes del sitio desaparecen sin dejar rastro</div>
+        <h3>Chatbot para su sitio web</h3>
+        <p>Un chatbot en su sitio responde las preguntas de los visitantes y recoge sus datos de contacto — nombre, teléfono y qué necesitan. Las solicitudes llegan a su correo, incluso fuera del horario laboral.</p>
+        <div class="price">750 $<small>instalación única</small></div>
+        <a class="btn btn-primary" href="./chatbot-demo.html">Ver demo en vivo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problema: los clientes contentos callan, las malas reseñas las ven todos</div>
+        <h3>Gestión de reseñas de Google</h3>
+        <p>Después de la visita, el cliente recibe un SMS pidiéndole una reseña. Preparamos un borrador de respuesta para cada reseña — usted solo tiene que aprobarlo. Más reseñas buenas, más clientes nuevos.</p>
+        <div class="price">149 $ / mes<small>sin costo de instalación</small></div>
+        <a class="btn btn-primary" href="./review-demo.html">Ver demo en vivo</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <h2 class="section-title">Cómo funciona</h2>
+    <p class="section-sub">Tres pasos — y en el primero todavía no paga nada.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Boceto gratuito</h4>
+        <p>Escríbanos por Facebook o por correo. Creamos un boceto del nuevo sitio web de su empresa — con su nombre, sus fotos y sus servicios.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>Usted lo aprueba</h4>
+        <p>Revisa el boceto y la demo. Si le gusta la dirección, acordamos un precio fijo y un plazo. Si no — sin ningún compromiso.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>Lo construimos</h4>
+        <p>Publicamos el sitio en unas 2 semanas. Usted paga según lo acordado, con factura.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span class="footer-logo">TRILLIAN</span>
+    <span><a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></span>
+    <span><a href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Facebook</a></span>
+  </div>
+</footer>
+
+</div><!-- /lang-es -->
+
+<!-- ==================== VERSION FRANÇAISE ==================== -->
+<div id="lang-fr" lang="fr" hidden>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="./index.html">TRILLIAN<span>.</span></a>
+    <p class="header-tag">Sites web et automatisation pour les petites entreprises — avec des démos en direct, avant de payer.</p>
+    <a class="btn btn-primary header-cta" href="mailto:trillianautomation@gmail.com">Contactez-nous</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-rule"></div>
+    <h1>Aperçu gratuit : découvrez le nouveau site web de votre entreprise, <em>avant de payer le moindre centime.</em></h1>
+    <p>Nous créons un bref aperçu avec le nom de votre entreprise, vos photos et vos services. S'il vous plaît — nous construisons le vrai site web à prix fixe. Sinon — vous n'avez rien perdu.</p>
+    <p class="hero-custom"><strong>Tout est entièrement personnalisable</strong> — couleurs, images, textes, sections et fonctionnalités. Vous dites ce que vous voulez — nous construisons exactement cela. Et dans votre langue aussi : si vos clients parlent français, anglais ou toute autre langue — nous construisons le site exactement dans cette langue.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Écrivez-nous sur Facebook</a>
+      <a class="btn btn-outline" href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a>
+    </div>
+    <p class="hero-note">Ci-dessous, les quatre services que nous vendons réellement. Chacun dispose d'une démo en direct : ouvrez-la et essayez-la vous-même.</p>
+    <figure class="hero-visual">
+      <img src="./og-cover.png" alt="TRILLIAN — sites web et automatisation pour les petites entreprises" width="1200" height="630">
+    </figure>
+  </div>
+
+  <!-- Offers -->
+  <section>
+    <h2 class="section-title">Ce que nous construisons</h2>
+    <p class="section-sub">Problème → solution → prix → démo en direct. Pas de frais cachés ni de longs appels de vente.</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="problem">Problème : un vieux site où l'on ne trouve rien</div>
+        <h3>Refonte de site web</h3>
+        <p>Un site web nouveau, rapide et clair avec vos services, vos prix et vos contacts — un site où le client comprend immédiatement ce que vous proposez et comment vous joindre. Fonctionne aussi sur téléphone.</p>
+        <div class="custom">Tout est entièrement personnalisable — couleurs, images, textes, sections et fonctionnalités. Vous dites ce que vous voulez — nous construisons exactement cela.</div>
+        <div class="price">à partir de 1 490 $<small>prix fixe — convenu avant de commencer</small></div>
+        <div class="examples">
+          <div class="ex-label">Nos exemples :</div>
+          <a href="./clinic-site-demo.html">Dentisterie</a>
+          <a href="./example-restaurant.html">Restaurant</a>
+          <a href="./example-salon.html">Salon de beauté</a>
+          <a href="./example-builder.html">Construction et rénovation</a>
+        </div>
+        <a class="btn btn-primary" href="./clinic-site-demo.html">Voir la démo en direct</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problème : les clients réservent et ne viennent pas</div>
+        <h3>Rappels de rendez-vous</h3>
+        <p>La veille de la visite, votre client reçoit un court SMS et répond OUI ou NON. S'il répond NON — le créneau se libère à temps pour le client suivant. Moins de créneaux vides, moins d'argent perdu.</p>
+        <div class="price">597 $ / mois<small>+ 997 $ d'installation</small></div>
+        <a class="btn btn-primary" href="./noshow-demo.html">Voir la démo en direct</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problème : les visiteurs du site disparaissent sans laisser de trace</div>
+        <h3>Chatbot pour site web</h3>
+        <p>Un chatbot sur votre site répond aux questions des visiteurs et recueille leurs coordonnées — nom, téléphone et ce qu'il leur faut. Les demandes arrivent dans votre boîte e-mail, même en dehors des heures de travail.</p>
+        <div class="price">750 $<small>installation unique</small></div>
+        <a class="btn btn-primary" href="./chatbot-demo.html">Voir la démo en direct</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problème : les clients satisfaits se taisent, les mauvais avis sont vus par tous</div>
+        <h3>Gestion des avis Google</h3>
+        <p>Après la visite, le client reçoit un SMS lui demandant un avis. Nous préparons un brouillon de réponse pour chaque avis — vous n'avez qu'à l'approuver. Plus de bons avis, plus de nouveaux clients.</p>
+        <div class="price">149 $ / mois<small>sans frais d'installation</small></div>
+        <a class="btn btn-primary" href="./review-demo.html">Voir la démo en direct</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <h2 class="section-title">Comment ça marche</h2>
+    <p class="section-sub">Trois étapes — et à la première, vous ne payez encore rien.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Aperçu gratuit</h4>
+        <p>Écrivez-nous sur Facebook ou par e-mail. Nous créons un aperçu du nouveau site web de votre entreprise — avec votre nom, vos photos et vos services.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>Vous approuvez</h4>
+        <p>Vous regardez l'aperçu et la démo. Si la direction vous plaît, nous convenons d'un prix fixe et d'un délai. Sinon — aucun engagement.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>Nous le construisons</h4>
+        <p>Nous mettons le site en ligne en environ 2 semaines. Vous payez comme convenu, avec facture.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span class="footer-logo">TRILLIAN</span>
+    <span><a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></span>
+    <span><a href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Facebook</a></span>
+  </div>
+</footer>
+
+</div><!-- /lang-fr -->
+
+<!-- ==================== WERSJA POLSKA ==================== -->
+<div id="lang-pl" lang="pl" hidden>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="./index.html">TRILLIAN<span>.</span></a>
+    <p class="header-tag">Strony internetowe i automatyzacja dla małych firm — z wersjami demo na żywo, zanim zapłacisz.</p>
+    <a class="btn btn-primary header-cta" href="mailto:trillianautomation@gmail.com">Napisz do nas</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-rule"></div>
+    <h1>Darmowy szkic: zobacz nową stronę swojej firmy, <em>zanim zapłacisz choćby grosz.</em></h1>
+    <p>Tworzymy krótki szkic z nazwą Twojej firmy, zdjęciami i usługami. Jeśli Ci się spodoba — budujemy prawdziwą stronę za stałą cenę. Jeśli nie — nic nie straciłeś.</p>
+    <p class="hero-custom"><strong>Wszystko można w pełni dostosować</strong> — kolory, zdjęcia, teksty, sekcje i funkcje. Mówisz, czego chcesz — my budujemy dokładnie to. I to w Twoim języku: jeśli Twoi klienci mówią po polsku, angielsku lub w jakimkolwiek innym języku — zbudujemy stronę dokładnie w tym języku.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Napisz na Facebooku</a>
+      <a class="btn btn-outline" href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a>
+    </div>
+    <p class="hero-note">Poniżej znajdują się cztery usługi, które naprawdę sprzedajemy. Każda ma wersję demo na żywo: otwórz ją i wypróbuj sam.</p>
+    <figure class="hero-visual">
+      <img src="./og-cover.png" alt="TRILLIAN — strony internetowe i automatyzacja dla małych firm" width="1200" height="630">
+    </figure>
+  </div>
+
+  <!-- Offers -->
+  <section>
+    <h2 class="section-title">Co budujemy</h2>
+    <p class="section-sub">Problem → rozwiązanie → cena → demo na żywo. Bez ukrytych kosztów i bez długich rozmów sprzedażowych.</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="problem">Problem: stara strona, na której nic nie da się znaleźć</div>
+        <h3>Przebudowa strony internetowej</h3>
+        <p>Nowa, szybka i przejrzysta strona z Twoimi usługami, cenami i danymi kontaktowymi — taka, na której klient od razu rozumie, co oferujesz i jak się z Tobą skontaktować. Działa także na telefonie.</p>
+        <div class="custom">Wszystko można w pełni dostosować — kolory, zdjęcia, teksty, sekcje i funkcje. Mówisz, czego chcesz — my budujemy dokładnie to.</div>
+        <div class="price">od 1 490 $<small>stała cena — ustalona przed rozpoczęciem</small></div>
+        <div class="examples">
+          <div class="ex-label">Nasze przykłady:</div>
+          <a href="./clinic-site-demo.html">Stomatologia</a>
+          <a href="./example-restaurant.html">Restauracja</a>
+          <a href="./example-salon.html">Salon kosmetyczny</a>
+          <a href="./example-builder.html">Budownictwo i remonty</a>
+        </div>
+        <a class="btn btn-primary" href="./clinic-site-demo.html">Zobacz demo na żywo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problem: klienci umawiają się i nie przychodzą</div>
+        <h3>Przypomnienia o wizytach</h3>
+        <p>Dzień przed wizytą klient otrzymuje krótki SMS i odpowiada TAK lub NIE. Jeśli odpowie NIE — termin zwalnia się na czas dla kolejnego klienta. Mniej pustych terminów, mniej straconych pieniędzy.</p>
+        <div class="price">597 $ / mies.<small>+ 997 $ za wdrożenie</small></div>
+        <a class="btn btn-primary" href="./noshow-demo.html">Zobacz demo na żywo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problem: odwiedzający stronę znikają bez śladu</div>
+        <h3>Chatbot na stronę internetową</h3>
+        <p>Chatbot na Twojej stronie odpowiada na pytania odwiedzających i zbiera ich dane kontaktowe — imię, telefon i to, czego potrzebują. Zgłoszenia trafiają na Twój e-mail, także poza godzinami pracy.</p>
+        <div class="price">750 $<small>jednorazowe wdrożenie</small></div>
+        <a class="btn btn-primary" href="./chatbot-demo.html">Zobacz demo na żywo</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problem: zadowoleni klienci milczą, a złe opinie widzą wszyscy</div>
+        <h3>Zarządzanie opiniami w Google</h3>
+        <p>Po wizycie klient otrzymuje SMS z prośbą o opinię. Dla każdej opinii przygotowujemy szkic odpowiedzi — Ty tylko ją zatwierdzasz. Więcej dobrych opinii, więcej nowych klientów.</p>
+        <div class="price">149 $ / mies.<small>bez opłaty wdrożeniowej</small></div>
+        <a class="btn btn-primary" href="./review-demo.html">Zobacz demo na żywo</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <h2 class="section-title">Jak to działa</h2>
+    <p class="section-sub">Trzy kroki — a przy pierwszym jeszcze nic nie płacisz.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Darmowy szkic</h4>
+        <p>Napisz do nas na Facebooku lub e-mailem. Tworzymy szkic nowej strony Twojej firmy — z jej nazwą, zdjęciami i usługami.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>Akceptujesz</h4>
+        <p>Oglądasz szkic i demo. Jeśli kierunek Ci się podoba, ustalamy stałą cenę i termin. Jeśli nie — żadnych zobowiązań.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>Budujemy</h4>
+        <p>Uruchamiamy stronę w około 2 tygodnie. Płacisz zgodnie z ustaleniami, na podstawie faktury.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span class="footer-logo">TRILLIAN</span>
+    <span><a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></span>
+    <span><a href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Facebook</a></span>
+  </div>
+</footer>
+
+</div><!-- /lang-pl -->
+
+<!-- ==================== TÜRKÇE SÜRÜM ==================== -->
+<div id="lang-tr" lang="tr" hidden>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="./index.html">TRILLIAN<span>.</span></a>
+    <p class="header-tag">Küçük işletmeler için web siteleri ve otomasyon — ödeme yapmadan önce canlı demolarla.</p>
+    <a class="btn btn-primary header-cta" href="mailto:trillianautomation@gmail.com">Bize ulaşın</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-rule"></div>
+    <h1>Ücretsiz taslak: işletmenizin yeni web sitesini, <em>tek kuruş ödemeden önce görün.</em></h1>
+    <p>İşletmenizin adı, fotoğrafları ve hizmetleriyle kısa bir taslak hazırlıyoruz. Beğenirseniz — gerçek web sitesini sabit fiyatla yapıyoruz. Beğenmezseniz — hiçbir şey kaybetmediniz.</p>
+    <p class="hero-custom"><strong>Her şey tamamen özelleştirilebilir</strong> — renkler, görseller, metinler, bölümler ve özellikler. Siz ne istediğinizi söyleyin — biz tam olarak onu yapalım. Üstelik sizin dilinizde: müşterileriniz Türkçe, İngilizce veya başka bir dil konuşuyorsa — siteyi tam olarak o dilde yapıyoruz.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Facebook'tan yazın</a>
+      <a class="btn btn-outline" href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a>
+    </div>
+    <p class="hero-note">Aşağıda gerçekten sattığımız dört hizmet yer alıyor. Her birinin canlı demosu var: açın ve kendiniz deneyin.</p>
+    <figure class="hero-visual">
+      <img src="./og-cover.png" alt="TRILLIAN — küçük işletmeler için web siteleri ve otomasyon" width="1200" height="630">
+    </figure>
+  </div>
+
+  <!-- Offers -->
+  <section>
+    <h2 class="section-title">Ne yapıyoruz</h2>
+    <p class="section-sub">Sorun → çözüm → fiyat → canlı demo. Gizli maliyet yok, uzun satış görüşmeleri yok.</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="problem">Sorun: hiçbir şeyin bulunamadığı eski bir site</div>
+        <h3>Web sitesi yenileme</h3>
+        <p>Hizmetleriniz, fiyatlarınız ve iletişim bilgilerinizle yeni, hızlı ve anlaşılır bir web sitesi — müşterinin ne sunduğunuzu ve size nasıl ulaşacağını hemen anladığı bir site. Telefonlarda da çalışır.</p>
+        <div class="custom">Her şey tamamen özelleştirilebilir — renkler, görseller, metinler, bölümler ve özellikler. Siz ne istediğinizi söyleyin — biz tam olarak onu yapalım.</div>
+        <div class="price">1.490 $'dan başlayan<small>sabit fiyat — başlamadan önce anlaşılır</small></div>
+        <div class="examples">
+          <div class="ex-label">Örneklerimiz:</div>
+          <a href="./clinic-site-demo.html">Diş hekimliği</a>
+          <a href="./example-restaurant.html">Restoran</a>
+          <a href="./example-salon.html">Güzellik salonu</a>
+          <a href="./example-builder.html">İnşaat ve tadilat</a>
+        </div>
+        <a class="btn btn-primary" href="./clinic-site-demo.html">Canlı demoyu gör</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Sorun: müşteriler randevu alıp gelmiyor</div>
+        <h3>Randevu hatırlatmaları</h3>
+        <p>Ziyaretten bir gün önce müşteriniz kısa bir SMS alır ve EVET ya da HAYIR diye yanıtlar. HAYIR derse — o saat bir sonraki müşteri için zamanında boşalır. Daha az boş saat, daha az kayıp para.</p>
+        <div class="price">597 $ / ay<small>+ 997 $ kurulum</small></div>
+        <a class="btn btn-primary" href="./noshow-demo.html">Canlı demoyu gör</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Sorun: site ziyaretçileri iz bırakmadan kayboluyor</div>
+        <h3>Web sitesi sohbet botu</h3>
+        <p>Sitenizdeki sohbet botu ziyaretçilerin sorularını yanıtlar ve iletişim bilgilerini toplar — ad, telefon ve ihtiyaçları. Talepler, çalışma saatleri dışında bile e-postanıza düşer.</p>
+        <div class="price">750 $<small>tek seferlik kurulum</small></div>
+        <a class="btn btn-primary" href="./chatbot-demo.html">Canlı demoyu gör</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Sorun: memnun müşteriler susuyor, kötü yorumları herkes görüyor</div>
+        <h3>Google yorum yönetimi</h3>
+        <p>Ziyaretten sonra müşteri, yorum bırakmasını isteyen bir SMS alır. Her yoruma bir yanıt taslağı hazırlıyoruz — siz sadece onaylıyorsunuz. Daha çok iyi yorum, daha çok yeni müşteri.</p>
+        <div class="price">149 $ / ay<small>kurulum ücreti yok</small></div>
+        <a class="btn btn-primary" href="./review-demo.html">Canlı demoyu gör</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <h2 class="section-title">Nasıl çalışır</h2>
+    <p class="section-sub">Üç adım — ve ilk adımda henüz hiçbir şey ödemiyorsunuz.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Ücretsiz taslak</h4>
+        <p>Bize Facebook'tan veya e-postayla yazın. İşletmenizin yeni web sitesinin bir taslağını hazırlıyoruz — adınız, fotoğraflarınız ve hizmetlerinizle.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>Onaylarsınız</h4>
+        <p>Taslağa ve demoya bakarsınız. Yönü beğenirseniz sabit bir fiyat ve takvim üzerinde anlaşırız. Beğenmezseniz — hiçbir yükümlülük yok.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>Yapıyoruz</h4>
+        <p>Siteyi yaklaşık 2 haftada yayına alıyoruz. Anlaşıldığı gibi, faturayla ödersiniz.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span class="footer-logo">TRILLIAN</span>
+    <span><a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></span>
+    <span><a href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Facebook</a></span>
+  </div>
+</footer>
+
+</div><!-- /lang-tr -->
+
+<!-- ==================== EESTI VERSIOON ==================== -->
+<div id="lang-et" lang="et" hidden>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="./index.html">TRILLIAN<span>.</span></a>
+    <p class="header-tag">Veebilehed ja automatiseerimine väikeettevõtetele — elus demodega, enne kui maksate.</p>
+    <a class="btn btn-primary header-cta" href="mailto:trillianautomation@gmail.com">Võta ühendust</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-rule"></div>
+    <h1>Tasuta visand: näe oma ettevõtte uut veebilehte, <em>enne kui maksad sentigi.</em></h1>
+    <p>Teeme lühikese visandi teie ettevõtte nime, fotode ja teenustega. Kui meeldib — ehitame päris veebilehe fikseeritud hinnaga. Kui ei meeldi — te pole midagi kaotanud.</p>
+    <p class="hero-custom"><strong>Kõik on täielikult kohandatav</strong> — värvid, pildid, tekstid, jaotised ja funktsioonid. Teie ütlete, mida soovite — meie ehitame täpselt selle. Ja ka teie keeles: kui teie kliendid räägivad eesti, inglise või mõnda muud keelt — ehitame lehe täpselt selles keeles.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Kirjuta Facebookis</a>
+      <a class="btn btn-outline" href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a>
+    </div>
+    <p class="hero-note">Allpool on neli teenust, mida me päriselt müüme. Igal neist on elus demo: avage ja proovige ise.</p>
+    <figure class="hero-visual">
+      <img src="./og-cover.png" alt="TRILLIAN — veebilehed ja automatiseerimine väikeettevõtetele" width="1200" height="630">
+    </figure>
+  </div>
+
+  <!-- Offers -->
+  <section>
+    <h2 class="section-title">Mida me ehitame</h2>
+    <p class="section-sub">Probleem → lahendus → hind → elus demo. Ilma varjatud kuludeta ja ilma pikkade müügikõnedeta.</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="problem">Probleem: vana leht, kust midagi ei leia</div>
+        <h3>Veebilehe uuendamine</h3>
+        <p>Uus, kiire ja selge veebileht teie teenuste, hindade ja kontaktidega — selline, kus klient saab kohe aru, mida pakute ja kuidas teiega ühendust võtta. Töötab ka telefonis.</p>
+        <div class="custom">Kõik on täielikult kohandatav — värvid, pildid, tekstid, jaotised ja funktsioonid. Teie ütlete, mida soovite — meie ehitame täpselt selle.</div>
+        <div class="price">alates 1 490 $<small>fikseeritud hind — kokku lepitud enne alustamist</small></div>
+        <div class="examples">
+          <div class="ex-label">Meie näited:</div>
+          <a href="./clinic-site-demo.html">Hambaravi</a>
+          <a href="./example-restaurant.html">Restoran</a>
+          <a href="./example-salon.html">Ilusalong</a>
+          <a href="./example-builder.html">Ehitus ja remont</a>
+        </div>
+        <a class="btn btn-primary" href="./clinic-site-demo.html">Vaata elus demot</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Probleem: kliendid broneerivad ega ilmu kohale</div>
+        <h3>Broneeringu meeldetuletused</h3>
+        <p>Päev enne külastust saab klient lühikese SMS-i ja vastab JAH või EI. Kui vastab EI — vabaneb aeg õigeaegselt järgmise kliendi jaoks. Vähem tühje aegu, vähem kaotatud raha.</p>
+        <div class="price">597 $ / kuu<small>+ 997 $ seadistus</small></div>
+        <a class="btn btn-primary" href="./noshow-demo.html">Vaata elus demot</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Probleem: lehe külastajad kaovad jäljetult</div>
+        <h3>Veebilehe vestlusrobot</h3>
+        <p>Teie lehel olev vestlusrobot vastab külastajate küsimustele ja kogub nende kontaktid — nimi, telefon ja vajadus. Päringud jõuavad teie e-posti, ka väljaspool tööaega.</p>
+        <div class="price">750 $<small>ühekordne seadistus</small></div>
+        <a class="btn btn-primary" href="./chatbot-demo.html">Vaata elus demot</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Probleem: rahulolevad kliendid vaikivad, halbu arvustusi näevad kõik</div>
+        <h3>Google'i arvustuste haldus</h3>
+        <p>Pärast külastust saab klient SMS-i palvega jätta arvustus. Valmistame igale arvustusele vastuse mustandi — teie ainult kinnitate. Rohkem häid arvustusi, rohkem uusi kliente.</p>
+        <div class="price">149 $ / kuu<small>seadistustasuta</small></div>
+        <a class="btn btn-primary" href="./review-demo.html">Vaata elus demot</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <h2 class="section-title">Kuidas see töötab</h2>
+    <p class="section-sub">Kolm sammu — ja esimesel sammul te veel midagi ei maksa.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Tasuta visand</h4>
+        <p>Kirjutage meile Facebookis või e-posti teel. Teeme teie ettevõtte uue veebilehe visandi — teie nime, fotode ja teenustega.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>Kinnitate</h4>
+        <p>Vaatate visandit ja demot. Kui suund meeldib, lepime kokku fikseeritud hinna ja ajakava. Kui ei meeldi — mingeid kohustusi pole.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>Ehitame</h4>
+        <p>Käivitame lehe umbes 2 nädalaga. Maksate kokkulepitu järgi, arve alusel.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span class="footer-logo">TRILLIAN</span>
+    <span><a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></span>
+    <span><a href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Facebook</a></span>
+  </div>
+</footer>
+
+</div><!-- /lang-et -->
+
+<!-- ==================== LIETUVIŠKA VERSIJA ==================== -->
+<div id="lang-lt" lang="lt" hidden>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="./index.html">TRILLIAN<span>.</span></a>
+    <p class="header-tag">Svetainės ir automatizavimas mažoms įmonėms — su gyvomis demonstracijomis, prieš jums mokant.</p>
+    <a class="btn btn-primary header-cta" href="mailto:trillianautomation@gmail.com">Susisiekite</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-rule"></div>
+    <h1>Nemokamas eskizas: pamatykite naują savo įmonės svetainę, <em>dar prieš sumokėdami nors centą.</em></h1>
+    <p>Parengiame trumpą eskizą su jūsų įmonės pavadinimu, nuotraukomis ir paslaugomis. Jei patiks — sukursime tikrą svetainę už fiksuotą kainą. Jei nepatiks — nieko neprarasite.</p>
+    <p class="hero-custom"><strong>Viską galima visiškai pritaikyti</strong> — spalvas, paveikslėlius, tekstus, skiltis ir funkcijas. Jūs pasakote, ko norite, — mes sukuriame būtent tai. Ir jūsų kalba: jei jūsų klientai kalba lietuviškai, angliškai ar bet kuria kita kalba — svetainę sukursime būtent ta kalba.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Parašykite „Facebook“</a>
+      <a class="btn btn-outline" href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a>
+    </div>
+    <p class="hero-note">Žemiau — keturios paslaugos, kurias iš tikrųjų parduodame. Kiekviena turi gyvą demonstraciją: atidarykite ir išbandykite patys.</p>
+    <figure class="hero-visual">
+      <img src="./og-cover.png" alt="TRILLIAN — svetainės ir automatizavimas mažoms įmonėms" width="1200" height="630">
+    </figure>
+  </div>
+
+  <!-- Offers -->
+  <section>
+    <h2 class="section-title">Ką mes kuriame</h2>
+    <p class="section-sub">Problema → sprendimas → kaina → gyva demonstracija. Jokių paslėptų išlaidų ir ilgų pardavimo pokalbių.</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="problem">Problema: sena svetainė, kurioje nieko neįmanoma rasti</div>
+        <h3>Svetainės atnaujinimas</h3>
+        <p>Nauja, greita ir aiški svetainė su jūsų paslaugomis, kainomis ir kontaktais — tokia, kurioje klientas iš karto supranta, ką siūlote ir kaip su jumis susisiekti. Veikia ir telefone.</p>
+        <div class="custom">Viską galima visiškai pritaikyti — spalvas, paveikslėlius, tekstus, skiltis ir funkcijas. Jūs pasakote, ko norite, — mes sukuriame būtent tai.</div>
+        <div class="price">nuo 1 490 $<small>fiksuota kaina — sutarta prieš pradedant</small></div>
+        <div class="examples">
+          <div class="ex-label">Mūsų pavyzdžiai:</div>
+          <a href="./clinic-site-demo.html">Odontologija</a>
+          <a href="./example-restaurant.html">Restoranas</a>
+          <a href="./example-salon.html">Grožio salonas</a>
+          <a href="./example-builder.html">Statyba ir remontas</a>
+        </div>
+        <a class="btn btn-primary" href="./clinic-site-demo.html">Žiūrėti gyvą demonstraciją</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problema: klientai užsiregistruoja ir neatvyksta</div>
+        <h3>Vizito priminimai</h3>
+        <p>Dieną prieš vizitą klientas gauna trumpą SMS ir atsako TAIP arba NE. Jei atsako NE — laikas laiku atsilaisvina kitam klientui. Mažiau tuščių laikų, mažiau prarastų pinigų.</p>
+        <div class="price">597 $ / mėn.<small>+ 997 $ įdiegimas</small></div>
+        <a class="btn btn-primary" href="./noshow-demo.html">Žiūrėti gyvą demonstraciją</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problema: svetainės lankytojai dingsta be pėdsakų</div>
+        <h3>Svetainės pokalbių robotas</h3>
+        <p>Pokalbių robotas jūsų svetainėje atsako į lankytojų klausimus ir renka jų kontaktus — vardą, telefoną ir poreikį. Užklausos atkeliauja į jūsų el. paštą, net ir po darbo valandų.</p>
+        <div class="price">750 $<small>vienkartinis įdiegimas</small></div>
+        <a class="btn btn-primary" href="./chatbot-demo.html">Žiūrėti gyvą demonstraciją</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">Problema: patenkinti klientai tyli, o blogus atsiliepimus mato visi</div>
+        <h3>„Google“ atsiliepimų valdymas</h3>
+        <p>Po vizito klientas gauna SMS su prašymu palikti atsiliepimą. Kiekvienam atsiliepimui parengiame atsakymo juodraštį — jums tereikia jį patvirtinti. Daugiau gerų atsiliepimų, daugiau naujų klientų.</p>
+        <div class="price">149 $ / mėn.<small>be įdiegimo mokesčio</small></div>
+        <a class="btn btn-primary" href="./review-demo.html">Žiūrėti gyvą demonstraciją</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <h2 class="section-title">Kaip tai veikia</h2>
+    <p class="section-sub">Trys žingsniai — ir pirmajame dar nieko nemokate.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>Nemokamas eskizas</h4>
+        <p>Parašykite mums „Facebook“ arba el. paštu. Parengsime jūsų įmonės naujos svetainės eskizą — su jūsų pavadinimu, nuotraukomis ir paslaugomis.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>Patvirtinate</h4>
+        <p>Peržiūrite eskizą ir demonstraciją. Jei kryptis patinka, sutariame fiksuotą kainą ir terminą. Jei ne — jokių įsipareigojimų.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>Sukuriame</h4>
+        <p>Svetainę paleidžiame maždaug per 2 savaites. Mokate pagal susitarimą, pagal sąskaitą.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span class="footer-logo">TRILLIAN</span>
+    <span><a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></span>
+    <span><a href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Facebook</a></span>
+  </div>
+</footer>
+
+</div><!-- /lang-lt -->
+
+<!-- ==================== 简体中文版本 ==================== -->
+<div id="lang-zh" lang="zh" hidden>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="./index.html">TRILLIAN<span>.</span></a>
+    <p class="header-tag">为小型企业打造网站与自动化服务——付款之前,先看真实演示。</p>
+    <a class="btn btn-primary header-cta" href="mailto:trillianautomation@gmail.com">联系我们</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-rule"></div>
+    <h1>免费草图:在您花一分钱之前,<em>先看到您企业的新网站。</em></h1>
+    <p>我们会用您企业的名称、照片和服务制作一份简短的草图。如果您满意——我们以固定价格为您建成真正的网站。如果不满意——您没有任何损失。</p>
+    <p class="hero-custom"><strong>一切都可以完全定制</strong>——颜色、图片、文字、栏目和功能。您说想要什么,我们就照着做。而且使用您的语言:如果您的客户说中文、英文或任何其他语言,我们就用那种语言来建站。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">在 Facebook 上联系我们</a>
+      <a class="btn btn-outline" href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a>
+    </div>
+    <p class="hero-note">下面是我们真正在销售的四项服务。每项都有真实演示:打开来亲自试试。</p>
+    <figure class="hero-visual">
+      <img src="./og-cover.png" alt="TRILLIAN——为小型企业打造的网站与自动化服务" width="1200" height="630">
+    </figure>
+  </div>
+
+  <!-- Offers -->
+  <section>
+    <h2 class="section-title">我们能为您做什么</h2>
+    <p class="section-sub">问题 → 解决方案 → 价格 → 真实演示。没有隐藏费用,也没有冗长的销售电话。</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="problem">问题:网站太旧,什么都找不到</div>
+        <h3>网站改版</h3>
+        <p>一个全新、快速、清晰的网站,包含您的服务、价格和联系方式——客户一眼就能明白您提供什么、如何联系您。在手机上同样好用。</p>
+        <div class="custom">一切都可以完全定制——颜色、图片、文字、栏目和功能。您说想要什么,我们就照着做。</div>
+        <div class="price">$1,490 起<small>固定价格——开工前商定</small></div>
+        <div class="examples">
+          <div class="ex-label">我们的案例:</div>
+          <a href="./clinic-site-demo.html">牙科诊所</a>
+          <a href="./example-restaurant.html">餐厅</a>
+          <a href="./example-salon.html">美容院</a>
+          <a href="./example-builder.html">建筑与装修</a>
+        </div>
+        <a class="btn btn-primary" href="./clinic-site-demo.html">查看真实演示</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">问题:客户预约了却不出现</div>
+        <h3>预约提醒</h3>
+        <p>就诊前一天,您的客户会收到一条简短短信,回复"是"或"否"。如果回复"否",该时段就能及时让给下一位客户。空档更少,损失更少。</p>
+        <div class="price">$597 / 月<small>+ $997 安装费</small></div>
+        <a class="btn btn-primary" href="./noshow-demo.html">查看真实演示</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">问题:网站访客来无影去无踪</div>
+        <h3>网站聊天机器人</h3>
+        <p>您网站上的聊天机器人会回答访客的问题,并收集他们的联系方式——姓名、电话和需求。咨询会发送到您的邮箱,即使在非工作时间也不例外。</p>
+        <div class="price">$750<small>一次性安装</small></div>
+        <a class="btn btn-primary" href="./chatbot-demo.html">查看真实演示</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">问题:满意的客户保持沉默,差评却人人都看得见</div>
+        <h3>Google 评价管理</h3>
+        <p>就诊后,客户会收到一条短信,请他留下评价。我们为每条评价准备回复草稿——您只需确认即可。好评更多,新客户更多。</p>
+        <div class="price">$149 / 月<small>无安装费</small></div>
+        <a class="btn btn-primary" href="./review-demo.html">查看真实演示</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <h2 class="section-title">流程是怎样的</h2>
+    <p class="section-sub">三个步骤——而第一步您还不用付任何费用。</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>免费草图</h4>
+        <p>通过 Facebook 或电子邮件联系我们。我们会为您企业的新网站制作草图——包含您的名称、照片和服务。</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>由您确认</h4>
+        <p>您查看草图和演示。如果您喜欢这个方向,我们就商定固定价格和工期。如果不喜欢——没有任何义务。</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>我们来建成</h4>
+        <p>我们大约在 2 周内上线网站。您按约定付款,并开具发票。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span class="footer-logo">TRILLIAN</span>
+    <span><a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></span>
+    <span><a href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Facebook</a></span>
+  </div>
+</footer>
+
+</div><!-- /lang-zh -->
+
+<!-- ==================== हिन्दी संस्करण ==================== -->
+<div id="lang-hi" lang="hi" hidden>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="./index.html">TRILLIAN<span>.</span></a>
+    <p class="header-tag">छोटे व्यवसायों के लिए वेबसाइट और ऑटोमेशन — भुगतान से पहले लाइव डेमो के साथ।</p>
+    <a class="btn btn-primary header-cta" href="mailto:trillianautomation@gmail.com">संपर्क करें</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-rule"></div>
+    <h1>मुफ़्त स्केच: एक भी पैसा देने से पहले, <em>अपने व्यवसाय की नई वेबसाइट देखें।</em></h1>
+    <p>हम आपके व्यवसाय के नाम, फ़ोटो और सेवाओं के साथ एक छोटा स्केच बनाते हैं। पसंद आए — तो हम तय कीमत पर असली वेबसाइट बनाते हैं। पसंद न आए — तो आपका कुछ नहीं गया।</p>
+    <p class="hero-custom"><strong>सब कुछ पूरी तरह कस्टमाइज़ किया जा सकता है</strong> — रंग, तस्वीरें, टेक्स्ट, सेक्शन और फ़ीचर। आप बताइए आपको क्या चाहिए — हम बिल्कुल वैसा ही बनाते हैं। और आपकी भाषा में भी: अगर आपके ग्राहक हिंदी, अंग्रेज़ी या कोई और भाषा बोलते हैं — हम वेबसाइट ठीक उसी भाषा में बनाते हैं।</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Facebook पर संदेश भेजें</a>
+      <a class="btn btn-outline" href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a>
+    </div>
+    <p class="hero-note">नीचे वे चार सेवाएँ हैं जो हम वास्तव में बेचते हैं। हर एक का लाइव डेमो है: खोलिए और खुद आज़माइए।</p>
+    <figure class="hero-visual">
+      <img src="./og-cover.png" alt="TRILLIAN — छोटे व्यवसायों के लिए वेबसाइट और ऑटोमेशन" width="1200" height="630">
+    </figure>
+  </div>
+
+  <!-- Offers -->
+  <section>
+    <h2 class="section-title">हम क्या बनाते हैं</h2>
+    <p class="section-sub">समस्या → समाधान → कीमत → लाइव डेमो। कोई छिपी लागत नहीं और कोई लंबी सेल्स कॉल नहीं।</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="problem">समस्या: एक पुरानी वेबसाइट जिसमें कुछ मिलता ही नहीं</div>
+        <h3>वेबसाइट का नवीनीकरण</h3>
+        <p>आपकी सेवाओं, कीमतों और संपर्क जानकारी के साथ एक नई, तेज़ और स्पष्ट वेबसाइट — ऐसी, जिसमें ग्राहक तुरंत समझ जाए कि आप क्या देते हैं और आपसे कैसे संपर्क करें। फ़ोन पर भी चलती है।</p>
+        <div class="custom">सब कुछ पूरी तरह कस्टमाइज़ किया जा सकता है — रंग, तस्वीरें, टेक्स्ट, सेक्शन और फ़ीचर। आप बताइए आपको क्या चाहिए — हम बिल्कुल वैसा ही बनाते हैं।</div>
+        <div class="price">$1,490 से शुरू<small>तय कीमत — शुरू करने से पहले तय</small></div>
+        <div class="examples">
+          <div class="ex-label">हमारे उदाहरण:</div>
+          <a href="./clinic-site-demo.html">दंत चिकित्सा</a>
+          <a href="./example-restaurant.html">रेस्तरां</a>
+          <a href="./example-salon.html">ब्यूटी सैलून</a>
+          <a href="./example-builder.html">निर्माण और नवीनीकरण</a>
+        </div>
+        <a class="btn btn-primary" href="./clinic-site-demo.html">लाइव डेमो देखें</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">समस्या: ग्राहक बुकिंग करते हैं और आते नहीं</div>
+        <h3>अपॉइंटमेंट रिमाइंडर</h3>
+        <p>विज़िट से एक दिन पहले आपके ग्राहक को एक छोटा SMS मिलता है और वह हाँ या ना में जवाब देता है। अगर जवाब ना हो — तो वह समय अगले ग्राहक के लिए समय पर खाली हो जाता है। कम खाली समय, कम नुकसान।</p>
+        <div class="price">$597 / माह<small>+ $997 सेटअप</small></div>
+        <a class="btn btn-primary" href="./noshow-demo.html">लाइव डेमो देखें</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">समस्या: वेबसाइट पर आने वाले बिना कोई निशान छोड़े गायब हो जाते हैं</div>
+        <h3>वेबसाइट चैटबॉट</h3>
+        <p>आपकी साइट पर लगा चैटबॉट आगंतुकों के सवालों के जवाब देता है और उनकी संपर्क जानकारी इकट्ठा करता है — नाम, फ़ोन और उनकी ज़रूरत। अनुरोध आपके ईमेल पर आते हैं, काम के घंटों के बाहर भी।</p>
+        <div class="price">$750<small>एकमुश्त सेटअप</small></div>
+        <a class="btn btn-primary" href="./chatbot-demo.html">लाइव डेमो देखें</a>
+      </div>
+
+      <div class="card">
+        <div class="problem">समस्या: खुश ग्राहक चुप रहते हैं, खराब समीक्षाएँ सबको दिखती हैं</div>
+        <h3>Google समीक्षा प्रबंधन</h3>
+        <p>विज़िट के बाद ग्राहक को समीक्षा छोड़ने का SMS मिलता है। हम हर समीक्षा के जवाब का मसौदा तैयार करते हैं — आपको बस उसे मंज़ूर करना है। ज़्यादा अच्छी समीक्षाएँ, ज़्यादा नए ग्राहक।</p>
+        <div class="price">$149 / माह<small>कोई सेटअप शुल्क नहीं</small></div>
+        <a class="btn btn-primary" href="./review-demo.html">लाइव डेमो देखें</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <h2 class="section-title">यह कैसे काम करता है</h2>
+    <p class="section-sub">तीन कदम — और पहले कदम पर आपको अभी कुछ भी नहीं देना है।</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h4>मुफ़्त स्केच</h4>
+        <p>हमें Facebook या ईमेल पर संदेश भेजें। हम आपके व्यवसाय की नई वेबसाइट का स्केच बनाते हैं — आपके नाम, फ़ोटो और सेवाओं के साथ।</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h4>आप मंज़ूरी देते हैं</h4>
+        <p>आप स्केच और डेमो देखते हैं। दिशा पसंद आए, तो हम तय कीमत और समय-सीमा पर सहमत होते हैं। न आए — तो कोई बाध्यता नहीं।</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h4>हम बनाते हैं</h4>
+        <p>हम लगभग 2 हफ़्तों में साइट लॉन्च करते हैं। आप तय अनुसार, इनवॉइस के साथ भुगतान करते हैं।</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span class="footer-logo">TRILLIAN</span>
+    <span><a href="mailto:trillianautomation@gmail.com">trillianautomation@gmail.com</a></span>
+    <span><a href="https://www.facebook.com/trillianautomation" target="_blank" rel="noopener">Facebook</a></span>
+  </div>
+</footer>
+
+</div><!-- /lang-hi -->
+
+<script>
+(function () {
+  var titles = {
+    lv: 'TRILLIAN — Mājaslapas un automatizācija maziem uzņēmumiem',
+    en: 'TRILLIAN — Websites and automation for small businesses',
+    de: 'TRILLIAN — Websites und Automatisierung für kleine Unternehmen',
+    es: 'TRILLIAN — Sitios web y automatización para pequeñas empresas',
+    fr: 'TRILLIAN — Sites web et automatisation pour les petites entreprises',
+    pl: 'TRILLIAN — Strony internetowe i automatyzacja dla małych firm',
+    tr: 'TRILLIAN — Küçük işletmeler için web siteleri ve otomasyon',
+    et: 'TRILLIAN — Veebilehed ja automatiseerimine väikeettevõtetele',
+    lt: 'TRILLIAN — Svetainės ir automatizavimas mažoms įmonėms',
+    zh: 'TRILLIAN — 为小型企业打造的网站与自动化服务',
+    hi: 'TRILLIAN — छोटे व्यवसायों के लिए वेबसाइट और ऑटोमेशन'
+  };
+  var nav = (navigator.language || navigator.userLanguage || '').toLowerCase();
+  var prefix = nav.split('-')[0];
+  var lang = Object.prototype.hasOwnProperty.call(titles, prefix) ? prefix : 'en';
+  Object.keys(titles).forEach(function (code) {
+    var el = document.getElementById('lang-' + code);
+    if (el) el.hidden = code !== lang;
+  });
+  document.documentElement.lang = lang;
+  document.title = titles[lang];
+})();
+</script>
+
+</body>
+</html>
