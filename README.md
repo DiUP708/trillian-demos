@@ -30,3 +30,4 @@ Vanilla HTML/CSS/JS + [three.js](https://threejs.org) (r128). No build step, no 
 ### Work with us
 Pricing & contact → [hire.html](https://diup708.github.io/trillian-demos/demos/hire.html) ·
 **trillianautomation@gmail.com**
+Gallery v3 (toggle-fixed) published to demos/ on 2026-12-16.
