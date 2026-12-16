@@ -89,7 +89,7 @@
     box-shadow:0 1px 2px rgba(0,0,0,.3);animation:pop .25s ease;white-space:pre-wrap;word-wrap:break-word}
   @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
   .msg.in{background:rgba(255,255,255,.09);align-self:flex-start;border-bottom-left-radius:5px;color:var(--ink)}
-  .msg .sms-link{display:inline-block;margin-top:8px;background:linear-gradient(160deg,var(--gold-bright),var(--gold-deep));
+  .msg .sms-link{display:inline-block;margin-top:8px;cursor:pointer;background:linear-gradient(160deg,var(--gold-bright),var(--gold-deep));
     color:#211806;font-weight:700;border-radius:9px;padding:8px 12px;font-size:13.5px}
   .msg-time{align-self:flex-start;font-size:11px;color:var(--muted);margin:-2px 0 2px 4px}
   .typing{align-self:flex-start;background:rgba(255,255,255,.09);border-radius:16px;border-bottom-left-radius:5px;padding:11px 14px}
@@ -1714,6 +1714,7 @@
         msg.className = "msg in"; msg.textContent = L.smsText;
         var link = document.createElement("span");
         link.className = "sms-link"; link.textContent = L.smsLink;
+        link.addEventListener("click", function () { if (step === 2) nextBtn.click(); });
         msg.appendChild(document.createElement("br")); msg.appendChild(link);
         thread.appendChild(msg);
         var t = document.createElement("div");
